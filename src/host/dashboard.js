@@ -161,7 +161,7 @@ export function dashboardView(ctx) {
       : r || (web && !p.fileCreatedAt) ? null : !p.fileCreatedAt ? button('Datei speichern', guarded(() => saveOne(ctx, p.id)), { size: 'sm', icon: 'download', key: `save-${p.id}` })
         : !p.sentAt ? button('Als verschickt markieren', () => set(p.id, { sentAt: new Date().toISOString() }), { size: 'sm', icon: 'check', key: `sent-${p.id}` })
           : button('Erinnerung senden', () => (web ? linkDialog : messageDialog)(ctx, p.id), { kind: 'primary', size: 'sm', icon: 'chat', key: `rem-${p.id}` });
-    return h('li', { class: `person is-${st.key}`, style: { '--person': p.color } },
+    return h('li', { class: `person is-${st.key} ${ctx.ui.fresh?.includes(p.id) ? 'is-fresh' : ''}`, style: { '--person': p.color } },
       h('div', { class: 'person-head' }, avatar(p, initials[p.id]), h('div', null, h('h3', null, names[p.id]), h('p', { class: 'person-state' }, icon({ ready: 'check', returned: 'check', problem: 'warn', sent: 'share', created: 'download', missing: 'list', none: 'clock' }[st.key], 16), ` ${st.label}`)),
         button(`Optionen für ${names[p.id]}`, () => personMenu(p), { icon: 'dots', iconOnly: true, kind: 'ghost', key: `menu-${p.id}` })),
       h('p', { class: 'hint' }, r ? `${plural(E.answeredCount(r), 'Antwort', 'Antworten')} · Fassung ${r.revision} · importiert ${formatDate(r.importedAt, true)}` : st.hint + (a ? ` · ${plural(a.questions.length, 'Frage', 'Fragen')}` : '')),

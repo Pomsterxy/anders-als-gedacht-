@@ -1,5 +1,6 @@
 // Gemeinsame Bedienelemente beider Anwendungen.
 import { h, refocus } from './dom.js';
+import { acknowledge } from './motion.js';
 import { icon } from './icons.js';
 
 export function button(label, onClick, { kind = 'secondary', icon: ic, key, disabled, title, size, type = 'button', cls = '', iconOnly, pressed, after } = {}) {
@@ -54,6 +55,7 @@ export function openDialog({ title, body, actions = [], wide, dismissable = true
       box.replaceChildren(...[typeof body === 'function' ? body(api) : body].flat(Infinity).filter(Boolean));
       foot.replaceChildren(...(typeof actions === 'function' ? actions(api) : actions).filter(Boolean));
       box.scrollTop = top;
+      acknowledge(dialog);
       if (key) refocus(dialog.querySelector(`[data-key="${CSS.escape(key)}"]`));
     },
     element: dialog,

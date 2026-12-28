@@ -1,0 +1,70 @@
+/* Kartenspiel zum Anfassen: Kanten, Stapel und kurze Reaktionen auf Berührung.
+   Bewegung beantwortet immer eine Handlung. Die Regeln am Ende von base.css schalten sie auf Wunsch ab. */
+
+/* Kanten: Was man drücken kann, liegt erhöht auf dem Tisch */
+.btn-primary { --edge-color: #46308A; } .btn-yellow { --edge-color: #C98F1B; } .btn-danger { --edge-color: #74163A; } .btn-dark { --edge-color: #140D20; } .btn-sm, .btn-icon { --edge: 2px; }
+.btn-xl { --edge: 5px; } .btn-lg { --edge: 4px; }
+.answer:not(.is-disabled), .step { box-shadow: 0 3px 0 #D3C8E6; transition: background-color .14s, border-color .14s, color .14s, box-shadow .08s; } .answer:has(input:checked), .answer.is-on { box-shadow: 0 3px 0 #4A3392; } .answer:active, .step:active { box-shadow: 0 0 0 transparent; }
+.panel, .person, .profile, .home-link, .event-list li, .install, .lib, .summary, .big-steps li { box-shadow: 0 3px 0 #DDD3EE; } .dialog :is(.summary, .home-link) { box-shadow: none; }
+.profile-party { box-shadow: 0 4px 0 #E8C673; } .profile-friends { box-shadow: 0 4px 0 #B9A6E4; } .profile-cozy { box-shadow: 0 4px 0 #9FCFCD; } .profile-deep { box-shadow: 0 4px 0 #DDA9BF; }
+.profile, .home-link { transition: transform .1s, box-shadow .1s, border-color .15s; } .profile:active, .home-link:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
+
+/* Gewählte Antwort: Karte wird ausgespielt */
+.answer:has(input:checked), .answer.is-on { background: var(--violet); border-color: var(--violet); color: #fff; } .answer:has(input:checked) .icon { color: var(--yellow); }
+.answer.is-on .rank-no { background: var(--yellow); color: var(--ink); } .answer input:focus-visible { outline: none; }
+.or { background: var(--yellow); color: var(--ink); width: 58px; height: 34px; border-radius: 10px; display: grid; place-items: center; transform: rotate(-5deg); margin-block: -14px; z-index: 1; font-size: .98rem; }
+.step { transition: background-color .14s, border-color .14s, color .14s, box-shadow .08s; } .step:has(~ .step input:checked) { background: #DCD0F7; border-color: #A98EF2; }
+
+/* Fragekarte liegt auf dem Stapel ihres Themas */
+.p-main { overflow-x: clip; }
+.is-stacked { position: relative; isolation: isolate; background: none; } .is-stacked::before, .is-stacked::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; } .is-stacked::before { background: var(--cat); transform: rotate(-1.5deg) translateY(5px); z-index: -2; } .is-stacked::after { background: #fff; box-shadow: 0 3px 0 #20172f14; }
+.p-hero { overflow: visible; box-shadow: 0 5px 0 #140D20; } .p-hero.done { box-shadow: 0 5px 0 #C98F1B; }
+
+/* Fortschritt als Kartenreihe */
+.deck { grid-column: 1 / -1; display: flex; gap: 3px; height: 18px; align-items: center; } .deck span { flex: 1; min-width: 0; max-width: 40px; height: 10px; border-radius: 3px; background: #D3C8E6; transition: background-color .2s, height .2s; } .deck .is-answered { background: var(--violet); } .deck .is-skipped, .deck .is-withdrawn { background: none; box-shadow: inset 0 0 0 2px #A79BC0; } .deck .is-now { height: 18px; box-shadow: 0 0 0 2px var(--yellow); }
+
+/* Personen als kleine Spielkarten */
+.person .avatar, .people .avatar { transform: rotate(-4deg); box-shadow: 0 3px 0 #20172f26; }
+.home-link:nth-child(1) > .icon { background: #FFE7B0; } .home-link:nth-child(2) > .icon { background: #DCD0F7; } .home-link:nth-child(3) > .icon { background: #CFE9E8; } .home-links .home-link > .icon { box-sizing: content-box; padding: 9px; border-radius: 12px; color: var(--ink); transform: rotate(-4deg); } .home-links .home-link { align-items: center; }
+.flap { box-shadow: 0 6px 0 #46308A; } .reveal { box-shadow: 0 6px 0 #C98F1B; } .reveal.is-static { box-shadow: 0 6px 0 #46308A; }
+
+/* Handy: Navigation am Daumen */
+.nav-home { display: none !important; }
+@media (max-width: 760px) {
+  body:not([data-route=spiel], [data-route=erfassen]) .top { flex-wrap: nowrap; } .nav-home { display: flex !important; }
+  .top nav { position: fixed; z-index: 10; inset: auto 0 0; margin: 0; width: auto; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: #fff; border-top: 1px solid var(--line); padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); }
+  .top nav a, body[data-route=start] .top nav a { flex-direction: column; justify-content: center; gap: 2px; min-height: 50px; padding: 4px 2px; font-size: .84rem; color: var(--soft); white-space: nowrap; } .top nav a .icon { display: block !important; width: 24px; height: 24px; }
+  .top nav a[aria-current], body[data-route=start] .top nav a[aria-current] { color: #4F3596; background: var(--tint); } body[data-route=start] .top nav a:hover { background: var(--tint); } body[data-route=start] .top nav :focus-visible { outline-color: var(--focus); }
+  .brand span { display: inline; } .page, .home { padding-bottom: 120px; }
+}
+/* Beim Tippen auf Touchgeräten gehört der Platz der Tastatur */
+@media (max-width: 760px) and (pointer: coarse) { body:has(main :is(input[type=text], input[type=search], textarea):focus) .top nav { visibility: hidden; } }
+
+.burst { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; } .burst span { position: absolute; width: 16px; height: 23px; border-radius: 4px; }
+
+/* Bewegung */
+.answer:has(input:checked) .icon, .answer.is-on .rank-no { animation: pop .28s cubic-bezier(.3, 1.6, .5, 1); }
+.step:has(input:checked) span { animation: pop .28s cubic-bezier(.3, 1.6, .5, 1); }
+.deal-next { animation: deal .34s cubic-bezier(.2, .85, .3, 1); } .deal-back { animation: deal-back .3s cubic-bezier(.2, .85, .3, 1); } .deal-swap { animation: turn .38s cubic-bezier(.2, .8, .3, 1); }
+.after-answer:not(.is-off) > * { animation: rise .25s cubic-bezier(.2, .8, .3, 1); }
+.toggle.is-touched input:checked + .toggle-track::after { animation: knob-on .2s ease-out; } .toggle.is-touched input:not(:checked) + .toggle-track::after { animation: knob-off .2s ease-out; }
+.is-touched input[type=radio], .check.is-touched input { animation: pop .28s cubic-bezier(.3, 1.6, .5, 1); } .btn.is-touched[aria-pressed] > .icon { animation: pop .28s cubic-bezier(.3, 1.6, .5, 1); }
+.is-opening > summary ~ * { animation: rise .24s cubic-bezier(.2, .8, .3, 1); }
+.toast { animation: toast .26s cubic-bezier(.2, .9, .3, 1.1); }
+.dialog[open] { animation: lift .24s cubic-bezier(.2, .85, .3, 1); } .dialog[open]::backdrop { animation: shade .2s ease-out; }
+@media (max-width: 560px) { .dialog[open] { animation-name: sheet; animation-duration: .3s; } }
+.person.is-fresh .avatar { animation: turn .5s .1s cubic-bezier(.2, .8, .3, 1) backwards; } .person.is-fresh .person-state .icon { animation: pop .35s .45s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+.hc-q { animation: drop .5s cubic-bezier(.2, .8, .3, 1.1) backwards; }
+.reveal.is-fresh .g-compare li, .reveal.is-fresh .g-rank li { animation: turn .4s cubic-bezier(.2, .8, .3, 1) backwards; }
+.reveal.is-fresh li:nth-child(1) { animation-delay: .18s; } .reveal.is-fresh li:nth-child(2) { animation-delay: .26s; } .reveal.is-fresh li:nth-child(3) { animation-delay: .34s; } .reveal.is-fresh li:nth-child(4) { animation-delay: .42s; } .reveal.is-fresh li:nth-child(5) { animation-delay: .5s; } .reveal.is-fresh li:nth-child(n+6) { animation-delay: .58s; }
+.reveal.is-fresh .is-chosen .icon, .reveal.is-fresh .author .avatar { animation: pop .4s .3s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+
+@keyframes pop { from { transform: scale(.4); } } @keyframes rise { from { transform: translateY(-8px); opacity: 0; } }
+@keyframes deal { from { transform: translateX(46%) rotate(5deg); opacity: 0; } } @keyframes deal-back { from { transform: translateX(-46%) rotate(-5deg); opacity: 0; } } @keyframes turn { from { transform: perspective(900px) rotateY(88deg); } }
+@keyframes knob-on { from { transform: none; } } @keyframes knob-off { from { transform: translateX(20px); } }
+@keyframes toast { from { transform: translateY(16px) scale(.96); opacity: 0; } } @keyframes lift { from { transform: translateY(14px) scale(.98); opacity: 0; } } @keyframes sheet { from { transform: translateY(60%); } } @keyframes shade { from { opacity: 0; } }
+@keyframes drop { from { transform: translateY(-40px) rotate(-20deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, ::backdrop { animation: none !important; } }
+html[data-motion=off] ::backdrop { animation: none !important; }
+@media (forced-colors: active) { .deck span { border: 1px solid; } .deck .is-answered { background: Highlight; } .answer:has(input:checked), .step:has(input:checked) { border-width: 4px; } }

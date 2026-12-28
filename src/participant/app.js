@@ -7,6 +7,10 @@ import { INTENSITIES, LIMITS } from '../core/schemas.js';
 import { fileSlug, formatDate, plural } from '../core/utils.js';
 import { copyText, download, openWhatsapp, pickFiles, readFiles, sendText, shareable, shareFile } from '../transfer/file-io.js';
 import { answerUrl, encodeAnswers } from '../transfer/link.js';
+import { cardBurst } from '../ui/motion.js';
+
+/** Jedes Thema hat seine eigene Kartenfarbe */
+const CARD_COLORS = { alltag: '#FFC857', humor: '#F39AB9', dilemmata: '#A98EF2', hypothetisch: '#8DBEEA', persoenlichkeit: '#7FD1C7', freundschaft: '#FFAE7A', kindheit: '#F7D98A', reisen: '#6FC3DF', werte: '#B7A5E8', zukunft: '#8FD6A8', gefuehle: '#F2A0A0', gruppe: '#FFC857' };
 import * as D from './draft.js';
 
 /** mode: 'file' (eigene Datei), 'link' (Web-App über persönlichen Link) oder 'host' (Gastgebergerät) */
@@ -21,6 +25,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
   let timer = null;
   let restored = false;
   let dirtyExport = false;
+  let deal = ''; // Richtung, aus der die nächste Karte kommt
 
   if (!host) {
     const saved = storage.read(key);
@@ -45,26 +50,28 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
   window.addEventListener('beforeunload', beforeUnload);
 
   function set(next, { silent } = {}) { draft = next; dirtyExport = true; persistSoon(); if (!silent) render(); }
-  function go(next) { view = next; partial = null; persist(); render(); focusHeading(root); }
+  function go(next) { view = next; partial = null; persist(); render(); focusHeading(root); if (next === 'done') cardBurst(root.querySelector('.p-hero')); }
   const visible = () => draft.slots.map((s, i) => ({ s, i })).filter((x) => x.s.current);
 
   /* ---------- Rahmen ---------- */
   function shell(content, footer) {
     const p = D.progress(draft);
-    const pct = p.total ? Math.round(((p.answered + p.skipped) / p.total) * 100) : 100;
     return [
       h('header', { class: 'p-head' }, h('div', { class: 'p-brand' }, logoMark(32), h('div', null, h('strong', null, pkg.eventName), h('span', null, `Fragebogen für ${pkg.participantName}`))), status,
-        view !== 'welcome' && h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': p.total, 'aria-valuenow': p.answered + p.skipped, 'aria-label': `${p.answered + p.skipped} von ${p.total} Fragen bearbeitet` }, h('span', { style: { width: `${pct}%` } }))),
+        view !== 'welcome' && h('div', { class: 'deck', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': p.total, 'aria-valuenow': p.answered + p.skipped, 'aria-label': `${p.answered + p.skipped} von ${p.total} Fragen bearbeitet` }, deckCards())),
       h('main', { class: 'p-main', id: 'main' }, content),
       footer && h('footer', { class: 'p-foot' }, footer),
     ];
   }
 
+  /** Eine kleine Karte pro Frage: beantwortet, ausgelassen, offen; die aktuelle ragt heraus */
+  const cardState = (s, i) => `is-${D.answerOf(draft, s.current).status}${view === 'questions' && i === draft.index ? ' is-now' : ''}`;
+  const deckCards = () => visible().map(({ s, i }) => h('span', { class: cardState(s, i) }));
   function paintProgress() {
-    const bar = root.querySelector('.p-head .progress'); if (!bar) return;
+    const bar = root.querySelector('.deck'); if (!bar) return;
     const p = D.progress(draft); const n = p.answered + p.skipped;
     bar.setAttribute('aria-valuenow', n); bar.setAttribute('aria-label', `${n} von ${p.total} Fragen bearbeitet`);
-    bar.firstElementChild.style.width = `${p.total ? Math.round((n / p.total) * 100) : 100}%`;
+    visible().forEach(({ s, i }, at) => { if (bar.children[at]) bar.children[at].className = cardState(s, i); });
   }
 
   /* ---------- Begrüßung ---------- */
@@ -91,7 +98,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
       h('ul', { class: 'facts' }, h('li', null, icon('skip', 20), 'Du kannst jede Frage überspringen, tauschen oder später zurückziehen.'), h('li', null, icon('eye', 20), host ? 'Deine Antworten erscheinen erst im Spiel, wenn sie bewusst aufgedeckt werden.' : 'Alle hören deine Antworten erst beim Spieleabend.'),
         h('li', null, icon('lock', 20), host ? 'Danach verschwindet deine Eingabe. Andere Antworten siehst du hier nicht.' : link ? 'Alles bleibt auf deinem Gerät, bis du deine Antworten am Ende selbst verschickst.' : 'Alles bleibt auf deinem Gerät, bis du die Antwortdatei selbst verschickst. Sie ist nicht verschlüsselt.')),
       comfortForm(comfortState, render),
-    ], [button('Los geht’s', () => { saveComfort(comfortState); draft.index = visible()[0]?.i ?? 0; go('questions'); }, { kind: 'primary', size: 'lg', icon: 'next', after: true })]);
+    ], [button('Los geht’s', () => { saveComfort(comfortState); draft.index = visible()[0]?.i ?? 0; deal = 'deal-next'; go('questions'); }, { kind: 'primary', size: 'lg', icon: 'next', after: true })]);
   }
 
   /* ---------- Frage ---------- */
@@ -102,6 +109,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     if (at >= list.length) return go('own');
     if (at < 0) return go('welcome');
     draft.index = list[at].i;
+    deal = delta > 0 ? 'deal-next' : 'deal-back';
     return go('questions');
   }
 
@@ -126,7 +134,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     const nextButton = () => { const now = D.answerOf(draft, id).status; return button(pos === list.length ? 'Zum Abschluss' : 'Weiter', () => step(1), { kind: now === 'answered' ? 'primary' : 'secondary', size: 'lg', icon: 'next', after: true, key: 'weiter' }); };
     const footNext = h('div', { class: 'foot-next' }, nextButton());
     const extra = h('div', { class: 'after-answer' });
-    const paintFoot = () => { footNext.replaceChildren(nextButton()); paintExtra(); };
+    const paintFoot = () => { const ok = D.answerOf(draft, id).status === 'answered'; const btn = footNext.firstElementChild; btn.classList.toggle('btn-primary', ok); btn.classList.toggle('btn-secondary', !ok); paintExtra(); };
     const paintExtra = () => {
       const now = D.answerOf(draft, id);
       const on = now.status === 'answered';
@@ -143,13 +151,14 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
       ].filter(Boolean));
     };
     paintExtra();
+    const dealt = deal; deal = '';
     const canReplace = Boolean(D.replaceQuestion(pkg, draft, draft.index));
     return shell([
       h('div', { class: 'q-meta' }, h('span', null, `Frage ${pos} von ${list.length}`), h('span', { class: 'q-cat' }, pkg.categories[q.category]), tag),
-      h('section', { class: 'q-card' }, h('h1', { id: 'q-title', class: q.promptSelf.length > 110 ? 'is-long' : '' }, q.promptSelf),
+      h('section', { class: `q-card is-stacked ${dealt}`, style: { '--cat': CARD_COLORS[q.category] || '#A98EF2' } }, h('h1', { id: 'q-title', class: q.promptSelf.length > 110 ? 'is-long' : '' }, q.promptSelf),
         answerInput(q, partial ? { order: partial } : answered ? a.value : null, onChange, { roster: pkg.roster || [], labelledby: 'q-title' })),
       h('div', { class: 'q-tools' }, button('Überspringen', () => { draft = D.skipAnswer(draft, id); dirtyExport = true; step(1); }, { kind: 'ghost', icon: 'skip' }),
-        button('Andere Frage', () => { const n = D.replaceQuestion(pkg, draft, draft.index); if (n) { partial = null; set(n); focusHeading(root); announce('Neue Frage'); } }, { kind: 'ghost', icon: 'swap', disabled: !canReplace, title: canReplace ? '' : 'Es gibt keine weitere passende Ersatzfrage' }),
+        button('Andere Frage', () => { const n = D.replaceQuestion(pkg, draft, draft.index); if (n) { partial = null; deal = 'deal-swap'; set(n); focusHeading(root); announce('Neue Frage'); } }, { kind: 'ghost', icon: 'swap', disabled: !canReplace, title: canReplace ? '' : 'Es gibt keine weitere passende Ersatzfrage' }),
         button('Übersicht', () => go('overview'), { kind: 'ghost', icon: 'list' })),
       !canReplace && h('p', { class: 'hint center' }, 'Keine weitere Ersatzfrage verfügbar. Überspringen geht immer.'),
       extra,

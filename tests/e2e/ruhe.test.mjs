@@ -1,7 +1,7 @@
 // Beim Antworten und Auswählen darf die Seite nicht springen und kein Menü wieder aufklappen.
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { b, go, join, open, readFileSync, ROOT, shutdown, writeTemp } from './helpers.mjs';
+import { answerAll, b, go, join, open, readFileSync, ROOT, shutdown, writeTemp } from './helpers.mjs';
 import { catalog, makeEvent } from '../fixtures/make.mjs';
 import { participantHtml } from '../../src/participant/template.js';
 import { createPackages, packageFor } from '../../src/state/event-store.js';
@@ -16,7 +16,8 @@ test('Antworten in allen Formaten: nichts verrutscht, nichts wird neu aufgebaut'
   const { page, log } = await open(writeTemp('ruhe.html', participantHtml(readFileSync(join(ROOT, 'tests/output/participant-template.html'), 'utf8'), pkg)), { viewport: { width: 375, height: 560 }, hasTouch: true, isMobile: true });
   await b(page, 'Los geht’s').click();
   for (const type of TYPES) {
-    await page.waitForTimeout(60);
+    // Erst messen, wenn die neue Karte ausgeteilt ist
+    await page.evaluate(() => Promise.all(document.getAnimations().map((x) => x.finished)));
     await page.evaluate(() => {
       window.scrollTo(0, 140);
       const els = [...document.querySelectorAll('.p-head, #q-title, .answers, .answer, .step, .q-tools')]; const foot = document.querySelector('.p-foot');
@@ -48,5 +49,32 @@ test('Auswahlmenü bleibt auf Touchgeräten nach der Auswahl zu; mit Tastatur bl
     await select.selectOption('humor'); await page.waitForTimeout(80);
     assert.equal(await select.inputValue(), 'humor');
     assert.equal(await page.evaluate(() => document.activeElement?.dataset.key === 'f-category'), !touch); assert.equal(await page.evaluate(() => window.scrollY), y);
+  }
+});
+
+test('Bewegung nur als Antwort auf eine Handlung, auf Wunsch gar nicht', async () => {
+  const event = createPackages(makeEvent(3, { count: 4 }), catalog).event; const pkg = packageFor(event, event.participants[0].id);
+  const file = writeTemp('karten.html', participantHtml(readFileSync(join(ROOT, 'tests/output/participant-template.html'), 'utf8'), pkg));
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const moving = reducedMotion === 'no-preference';
+    const { page, log } = await open(file, { reducedMotion, viewport: { width: 390, height: 800 } });
+    const running = () => page.evaluate(() => document.getAnimations().map((a) => a.animationName).filter(Boolean));
+    await b(page, 'Los geht’s').click(); assert.equal((await running()).includes('deal'), moving);
+    assert.equal(await page.locator('.deck span').count(), pkg.questions.length); assert.equal(await page.locator('.deck .is-now').count(), 1);
+    await page.locator('[data-key="weiter"]').click(); await page.locator('[data-key="zurueck"]').click(); assert.equal((await running()).includes('deal-back'), moving);
+    await page.locator('[data-key="zurueck"]').click();
+    await answerAll(page); await b(page, 'Antwortdatei erstellen').click(); assert.equal(await page.locator('.burst').count(), moving ? 1 : 0);
+    if (moving) await page.locator('.burst').waitFor({ state: 'detached' });
+    assert.deepEqual(log.errors, []);
+  }
+});
+
+test('Handy: Navigation unten verdeckt am Seitenende nichts', async () => {
+  const event = createPackages(makeEvent(3, { count: 4 }), catalog).event;
+  const { page } = await open(undefined, { event, viewport: { width: 390, height: 700 } });
+  for (const path of ['start', 'abend', 'bibliothek', 'hilfe', 'einrichten/2', 'spielstart']) {
+    await go(page, path); await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const [last, nav] = await page.evaluate(() => [Math.max(...[...document.querySelectorAll('main button, main p, main input')].filter((x) => x.checkVisibility()).map((x) => x.getBoundingClientRect().bottom)), document.querySelector('.top nav').getBoundingClientRect().top]);
+    assert.ok(last <= nav, `${path}: ${last} > ${nav}`);
   }
 });

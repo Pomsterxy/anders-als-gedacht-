@@ -29,7 +29,7 @@ function header(route) {
   const link = (path, label, ic) => h('a', { href: `#/${path}`, key: `nav-${path}`, 'aria-current': route === path ? 'page' : undefined }, icon(ic, 20), h('span', null, label));
   const status = h('span', null, saveStatus(ctx.storage.status));
   return h('header', { class: 'top' }, h('a', { class: 'brand', href: '#/start', key: 'brand', 'aria-label': 'ANDERS ALS GEDACHT, Startseite' }, logoMark(36), h('span', null, 'Anders als gedacht')),
-    h('nav', { 'aria-label': 'Hauptnavigation' }, ctx.event && link('abend', 'Spieleabend', 'group'), link('bibliothek', 'Fragen', 'book'), link('hilfe', 'Hilfe', 'help')), ctx.event && status);
+    h('nav', { 'aria-label': 'Hauptnavigation' }, h('a', { href: '#/start', key: 'nav-start', class: 'nav-home', 'aria-current': route === 'start' ? 'page' : undefined }, icon('home', 20), h('span', null, 'Start')), ctx.event && link('abend', 'Spieleabend', 'group'), link('bibliothek', 'Fragen', 'book'), link('hilfe', 'Hilfe', 'help')), ctx.event && status);
 }
 
 let capture = null; // hält die laufende private Erfassung über Neuzeichnungen hinweg

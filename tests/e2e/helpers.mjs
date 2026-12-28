@@ -59,7 +59,10 @@ export async function choose(page, trigger, files) {
   await c.setFiles(files);
 }
 export const stored = (page) => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('aag:v1:event:')).map((k) => JSON.parse(localStorage[k])));
-export const overflow = (page) => page.evaluate(() => {
+export const overflow = (page) => page.evaluate(async () => {
+  // Endzustand messen, nicht die Karte im Flug; seitliches Scrollen darf auch währenddessen nicht entstehen
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) return 'Seite scrollt während der Bewegung';
+  await Promise.allSettled(document.getAnimations().map((x) => x.finished));
   const w = document.documentElement.clientWidth;
   if (document.documentElement.scrollWidth > w + 1) return `Seite ${document.documentElement.scrollWidth} > ${w}`;
   const bad = [...document.querySelectorAll('body *')].find((el) => { const r = el.getBoundingClientRect(); return r.width > 2 && !el.closest('svg, .hero-cards, .offscreen, .sr, .skip-link') && (r.right > w + 1.5 || r.left < -1.5) && getComputedStyle(el).visibility !== 'hidden'; });

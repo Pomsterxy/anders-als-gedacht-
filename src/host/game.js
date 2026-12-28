@@ -1,4 +1,5 @@
 // Spielvorbereitung, Spielfläche und Rückblick
+import { cardBurst } from '../ui/motion.js';
 import { h } from '../ui/dom.js';
 import { icon, logoMark } from '../ui/icons.js';
 import { announce, avatar, button, confirmDialog, field, notice, openDialog, toggle } from '../ui/components.js';
@@ -191,7 +192,7 @@ export function gameView(ctx) {
   }
   // Aufgeklappte Gruppen nach einer Änderung offen halten
   function keepOpen(d) { const open = [...d.element.querySelectorAll('details')].map((x) => x.open); d.refresh(); d.element.querySelectorAll('details').forEach((x, i) => { x.open = open[i]; }); }
-  async function finishGame() { if (await confirmDialog({ title: 'Spiel beenden?', text: 'Danach kommt ein kurzer Rückblick. Ihr könnt von dort aus auch weiterspielen.', confirm: 'Beenden' })) does('finish'); }
+  async function finishGame() { if (await confirmDialog({ title: 'Spiel beenden?', text: 'Danach kommt ein kurzer Rückblick. Ihr könnt von dort aus auch weiterspielen.', confirm: 'Beenden' })) { does('finish'); requestAnimationFrame(() => cardBurst(document.querySelector('.review .tally'))); } }
   function liveDialog() {
     const area = h('textarea', { rows: 3, maxlength: LIMITS.customQuestion, key: 'live-q' }); const { cap } = groupLimits(e); const max = cap; let level = 1; let now = true;
     const d = openDialog({ title: 'Eigene Frage für die Runde', body: [field('Frage', area), max > 1 && field('Wie persönlich?', h('select', { key: 'live-level', onChange: (x) => { level = Number(x.target.value); } }, Array.from({ length: max }, (_, i) => h('option', { value: i + 1 }, INTENSITIES[i + 1].name)))), toggle('Direkt als nächste Karte', true, (v) => { now = v; }, { key: 'live-now' })], actions: () => [button('Abbrechen', () => d.close()), button('Hinzufügen', () => { if (!does('live', { text: area.value, intensity: level })) { announce('Bitte schreibe eine Frage mit mindestens 5 Zeichen.', 'error'); return; } d.close(); if (now && ctx.event.session.status === 'active') does('special', { module: 'custom' }, 'special'); announce('Frage aufgenommen'); }, { kind: 'primary' })] });

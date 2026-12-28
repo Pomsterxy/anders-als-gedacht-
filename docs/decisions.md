@@ -10,6 +10,7 @@
 | Anonyme Runden | Eigene Zustimmung nötig, keine Angabe zählt als Nein. Ab drei Personen und zwei Zustimmungen | Sonst wäre die Antwort sofort zuzuordnen |
 | Persönliche Grenze | Steht in der Antwortdatei und wirkt still auf Spontankarten. Ohne Rückgabe gilt höchstens Stufe 2 | Die Grenze soll auch im Spiel gelten. Der Fragebogen weist darauf hin |
 | Nicht Freigegebenes | Verlässt das Gerät nicht | Datensparsamkeit |
+| Bewegung | Karten werden ausgeteilt, gedreht und gestapelt; sonst reagiert nur, was angetippt wurde. Ein Kartenregen nur am Ende von Fragebogen und Abend | Bewegung soll zeigen, was passiert ist, und nicht ablenken |
 | Web-App | Statische Seite mit Manifest und Service Worker. Fragebogen und Antworten reisen als Link hinter dem `#`. Die einzelne HTML-Datei bleibt als Ausweichweg | Dateien ließen sich auf Handys schlecht bedienen. So braucht es keinen Server mit Datenbank und kein Konto, und der Webserver sieht keine Inhalte. Mitgelieferte Fragen stehen nur als Kennung im Link, damit er kurz bleibt |
 | Antworten einfügen | Kopieren und Einfügen statt nur Antippen | Auf dem iPhone öffnet ein Link immer Safari. Dessen Speicher ist von der App auf dem Home-Bildschirm getrennt |
 | WhatsApp | Datei über das Teilen-Menü des Geräts, Nachricht über einen `wa.me`-Link, in zwei Schritten. Antworten werden als `.txt` geteilt | Ein Link kann keine Datei mitgeben. Manche Handys verlieren die Datei, wenn Text dabei ist. Chrome lässt `.json` im Teilen-Menü nicht zu |

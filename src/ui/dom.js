@@ -1,4 +1,5 @@
 // Winzige DOM-Schicht. Texte landen ausschließlich in Textknoten, nie in innerHTML.
+import { acknowledge } from './motion.js';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const SVG_TAGS = new Set(['svg', 'path', 'circle', 'rect', 'g', 'text', 'line']);
 
@@ -43,6 +44,7 @@ export function mount(root, ...content) {
   root.replaceChildren();
   append(root, content);
   root.style.minHeight = '';
+  acknowledge(root);
   if (key) {
     const again = root.querySelector(`[data-key="${CSS.escape(key)}"]`);
     if (refocus(again)) { if (sel) try { again.setSelectionRange(...sel); } catch { /* kein Textfeld */ } }

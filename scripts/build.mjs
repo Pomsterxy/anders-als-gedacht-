@@ -47,10 +47,10 @@ ${body}
 `;
 
 const participant = page({
-  title: 'ANDERS ALS GEDACHT · Fragebogen', style: await css(['base.css', 'participant.css']),
+  title: 'ANDERS ALS GEDACHT · Fragebogen', style: await css(['base.css', 'participant.css', 'cards.css']),
   body: `<script type="application/json" id="aag-package">${PLACEHOLDER}</script>`, script: await bundle('src/participant/main.js'),
 });
-const parts = { title: 'ANDERS ALS GEDACHT', style: await css(['base.css', 'participant.css', 'host.css', 'game.css']), script: await bundle('src/host/main.js') };
+const parts = { title: 'ANDERS ALS GEDACHT', style: await css(['base.css', 'participant.css', 'host.css', 'game.css', 'cards.css']), script: await bundle('src/host/main.js') };
 const main = page({
   ...parts,
   body: `<script type="application/json" id="aag-participant-template">${embedJson(participant)}</script>`,

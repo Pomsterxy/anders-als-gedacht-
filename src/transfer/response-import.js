@@ -5,6 +5,7 @@ import { isObject, isText, isValidAnswer, LIMITS } from '../core/schemas.js';
 import { participantOf } from '../state/event-store.js';
 import { displayNames } from '../core/participants.js';
 import { isTextForm, parseTextForm } from './textform.js';
+import { answerCodes, decodeAnswers } from './link.js';
 
 const STATUSES = ['answered', 'skipped', 'withdrawn', 'unanswered'];
 const fail = (text, participantId = null, details = []) => ({ state: 'error', text, participantId, details });
@@ -12,6 +13,8 @@ const fail = (text, participantId = null, details = []) => ({ state: 'error', te
 export function parseResponseText(event, text) {
   if (typeof text !== 'string' || !text.trim()) return { error: fail('Die Datei ist leer.') };
   if (text.length > LIMITS.fileBytes) return { error: fail('Die Datei ist zu groß für eine Antwortdatei.') };
+  const [code] = answerCodes(text);
+  if (code) { try { return { data: decodeAnswers(code, event), source: 'link' }; } catch (e) { return { error: fail(e.message) }; } }
   if (isTextForm(text)) {
     const r = parseTextForm(event, text);
     return r.errors.length ? { error: fail('Der Textfragebogen enthält Angaben, die nicht eindeutig sind.', r.participantId, r.errors) } : { data: r.response, source: 'text' };
@@ -84,6 +87,12 @@ export function analyzeResponse(event, data, source = 'file') {
   if (response.revision > old.revision) return { ...base, state: 'update', text: `Ersetzt Fassung ${old.revision} durch Fassung ${response.revision}.` };
   if (response.revision === old.revision) return { ...base, state: 'conflict', text: `Zwei verschiedene Rückgaben tragen dieselbe Fassung ${old.revision}. Bitte frag nach, welche gilt.` };
   return { ...base, state: 'older', text: `Älter als die vorhandene Fassung ${old.revision}. Wird nicht automatisch übernommen.` };
+}
+
+/** Zerlegt eingefügten Text: mehrere kopierte Nachrichten ergeben mehrere Rückgaben. */
+export function pastedEntries(text) {
+  const codes = answerCodes(text);
+  return codes.length ? codes.map((c, i) => ({ name: codes.length > 1 ? `Nachricht ${i + 1}` : 'Eingefügte Nachricht', text: `#a=${c}` })) : [{ name: 'Eingefügter Text', text }];
 }
 
 /** Prüft mehrere Dateien gemeinsam. files: [{ name, text } | { name, error }] */

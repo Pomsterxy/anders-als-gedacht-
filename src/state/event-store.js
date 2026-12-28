@@ -127,8 +127,8 @@ export function statusOf(event, p) {
   if (r) return answeredCount(r) ? { key: 'ready', label: 'Bereit', hint: 'Rückgabe importiert' } : { key: 'returned', label: 'Rückgabe ohne Antworten', hint: 'Mitraten geht trotzdem' };
   if (p.problem) return { key: 'problem', label: 'Rückfrage nötig', hint: p.problem };
   if (p.sentAt) return { key: 'sent', label: 'Verschickt', hint: 'Von dir bestätigt. Rückgabe fehlt noch.' };
-  if (p.fileCreatedAt) return { key: 'created', label: 'Datei erstellt', hint: 'Noch nicht als verschickt markiert' };
-  if (p.packageId) return { key: 'missing', label: 'Fragen bereit', hint: 'Datei noch nicht gespeichert' };
+  if (p.fileCreatedAt) return { key: 'created', label: 'Vorbereitet', hint: 'Noch nicht als verschickt markiert' };
+  if (p.packageId) return { key: 'missing', label: 'Fragen bereit', hint: 'Noch nicht verschickt' };
   return { key: 'none', label: 'Noch keine Fragen', hint: 'Stelle zuerst Fragen zusammen' };
 }
 

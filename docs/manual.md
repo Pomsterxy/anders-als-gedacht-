@@ -4,6 +4,18 @@
 
 Du brauchst nur die Datei `ANDERS_ALS_GEDACHT.html` und einen aktuellen Browser. Kein Internet, keine Installation, kein Konto.
 
+
+## Web-App: das Wichtigste
+
+1. **App auf den Home-Bildschirm legen.** iPhone: Adresse in Safari öffnen, Teilen-Symbol, **Zum Home-Bildschirm**. Android: im Browsermenü **App installieren**. Mach das zuerst, denn auf dem iPhone haben Safari und die App getrennte Speicher.
+2. **Spieleabend anlegen** und Fragen erstellen lassen.
+3. **Links verschicken:** Bei jeder Person **Per WhatsApp** antippen, dann **In WhatsApp öffnen** und den Chat wählen. Jede Person hat ihren eigenen Link.
+4. **Antworten einfügen:** Deine Freunde schicken dir ihre Antworten als Nachricht. Nachricht gedrückt halten, **Kopieren**, in der App auf **Antworten einfügen** und **Einfügen** tippen. Mehrere Nachrichten auf einmal gehen auch.
+
+Fragen und Antworten stecken vollständig in den Links. Der Webserver bekommt sie nicht zu sehen. Die Links sind nicht verschlüsselt, gib sie also nicht weiter.
+
+Die folgenden Abschnitte beschreiben alle Funktionen. Wo dort von Dateien die Rede ist, gilt das für die Ausgabe als einzelne HTML-Datei; in der Web-App ersetzt der Link die Datei.
+
 ## Für die gastgebende Person
 
 ### 1. Abend einrichten

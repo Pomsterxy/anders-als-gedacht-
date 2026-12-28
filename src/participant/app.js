@@ -5,14 +5,15 @@ import { answerInput } from '../ui/answer-input.js';
 import { announce, button, confirmDialog, field, guarded, notice, openDialog, radioCards, saveStatus, toggle } from '../ui/components.js';
 import { INTENSITIES, LIMITS } from '../core/schemas.js';
 import { fileSlug, formatDate, plural } from '../core/utils.js';
-import { copyText, download, openWhatsapp, pickFiles, readFiles, shareable, shareFile } from '../transfer/file-io.js';
+import { copyText, download, openWhatsapp, pickFiles, readFiles, sendText, shareable, shareFile } from '../transfer/file-io.js';
+import { answerUrl, encodeAnswers } from '../transfer/link.js';
 import * as D from './draft.js';
 
-/** mode: 'file' (eigene Datei) oder 'host' (Gastgebergerät) */
+/** mode: 'file' (eigene Datei), 'link' (Web-App über persönlichen Link) oder 'host' (Gastgebergerät) */
 export function createParticipantApp(root, pkg, { storage, mode = 'file', initialDraft = null, onDraft, onSubmit, onExit }) {
   const key = `draft:${pkg.packageId}`;
   const items = D.itemsById(pkg);
-  const host = mode === 'host';
+  const host = mode === 'host'; const link = mode === 'link';
   let draft = initialDraft || D.createDraft(pkg);
   let view = draft.stage;
   let partial = null; // angefangene Rangfolge
@@ -81,7 +82,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     return shell([
       h('div', { class: 'p-hero' }, h('h1', null, `Hallo ${pkg.participantName}!`), h('p', null, `Bei „${pkg.eventName}“ raten alle, was du geantwortet hast. Dafür brauchen wir deine Antworten auf ${plural(draft.slots.length, 'Frage', 'Fragen')}.`), pkg.deadline && h('p', { class: 'deadline' }, icon('clock', 18), ` Bitte zurück bis ${formatDate(pkg.deadline)}`)),
       h('ul', { class: 'facts' }, h('li', null, icon('skip', 20), 'Du kannst jede Frage überspringen, tauschen oder später zurückziehen.'), h('li', null, icon('eye', 20), host ? 'Deine Antworten erscheinen erst im Spiel, wenn sie bewusst aufgedeckt werden.' : 'Alle hören deine Antworten erst beim Spieleabend.'),
-        h('li', null, icon('lock', 20), host ? 'Danach verschwindet deine Eingabe. Andere Antworten siehst du hier nicht.' : 'Alles bleibt auf deinem Gerät, bis du die Antwortdatei selbst verschickst. Sie ist nicht verschlüsselt.')),
+        h('li', null, icon('lock', 20), host ? 'Danach verschwindet deine Eingabe. Andere Antworten siehst du hier nicht.' : link ? 'Alles bleibt auf deinem Gerät, bis du deine Antworten am Ende selbst verschickst.' : 'Alles bleibt auf deinem Gerät, bis du die Antwortdatei selbst verschickst. Sie ist nicht verschlüsselt.')),
       comfortForm(comfortState, render),
     ], [button('Los geht’s', () => { saveComfort(comfortState); draft.index = visible()[0]?.i ?? 0; go('questions'); }, { kind: 'primary', size: 'lg', icon: 'next', after: true })]);
   }
@@ -184,11 +185,13 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     if (!p.answered && !(await confirmDialog({ title: 'Ohne Antworten abgeben?', text: 'Du hast keine Frage beantwortet. Das ist erlaubt, du rätst beim Spiel einfach mit.', confirm: 'Trotzdem abgeben' }))) return;
     const response = build();
     if (host) { teardown(); onSubmit(response); return; }
+    if (link) { exported = { message: answerMessage(response) }; dirtyExport = false; go('done'); return; }
     exported = { name: fileName(response.responseRevision), text: JSON.stringify(response, null, 2), ok: false };
     exported.ok = download(exported.name, exported.text);
     dirtyExport = !exported.ok;
     go('done');
   }
+  const answerMessage = (response) => `Hier sind meine Antworten für „${pkg.eventName}“. Nicht spicken!\n\n${answerUrl(encodeAnswers(response))}`;
   function finishView() {
     const p = D.progress(draft);
     return shell([
@@ -198,10 +201,21 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
       h('fieldset', { class: 'plain' }, h('legend', null, 'Dürfen deine Antworten auch anonym erscheinen?'), h('p', { class: 'hint' }, 'In „Wer war das?“ wird zuerst nur die Antwort gezeigt. Danach wird aufgelöst, dass sie von dir ist.'),
         radioCards('anon', draft.anonymousOk === null ? '' : draft.anonymousOk ? 'yes' : 'no', [{ id: 'yes', name: 'Ja, gern' }, { id: 'no', name: 'Lieber nicht' }], (v) => set({ ...draft, anonymousOk: v === 'yes' }), { cls: 'is-inline' })),
       host ? notice('lock', 'Nach dem Abschließen ist deine Eingabe nicht mehr zu sehen. Du kannst sie später über die Teilnehmerkarte wieder öffnen.')
+        : link ? notice('info', h('p', null, h('strong', null, 'So geht es weiter: '), 'Du schickst deine Antworten als WhatsApp-Nachricht zurück. Sie stecken in einem Link und sind nicht auf den ersten Blick lesbar, aber auch nicht verschlüsselt.'), h('p', null, 'Mit dabei sind deine persönliche Grenze und deine freigegebenen Fragen. Die Grenze beachtet die App, ohne sie anzuzeigen.'))
         : notice('info', h('p', null, h('strong', null, 'So geht es weiter: '), 'Die App erstellt eine Datei mit deinen Antworten. Du schickst sie selbst an die Person zurück, die dir den Fragebogen gegeben hat.'), h('p', null, 'Die Datei ist nicht verschlüsselt und enthält deine Antworten, deine persönliche Grenze und deine freigegebenen Fragen. Die Grenze beachtet die App bei Spontanrunden, ohne sie anzuzeigen.')),
-    ], [button('Zurück', () => go('own'), { icon: 'back', size: 'lg' }), button(host ? 'Abschließen und verbergen' : 'Antwortdatei erstellen', guarded(finish), { kind: 'primary', size: 'lg', icon: host ? 'lock' : 'download' })]);
+    ], [button('Zurück', () => go('own'), { icon: 'back', size: 'lg' }), button(host ? 'Abschließen und verbergen' : link ? 'Weiter zum Abschicken' : 'Antwortdatei erstellen', guarded(finish), { kind: 'primary', size: 'lg', icon: host ? 'lock' : link ? 'next' : 'download', after: link })]);
   }
   function done() {
+    if (link) {
+      exported ||= { message: answerMessage(build()) };
+      return shell([
+        h('div', { class: 'p-hero done' }, h('h1', null, 'Jetzt nur noch abschicken'), h('p', null, 'Tippe auf den Knopf und wähle in WhatsApp die Person, die dich eingeladen hat.')),
+        h('div', { class: 'stack' }, button('Antworten per WhatsApp senden', guarded(async () => { if ((await sendText(exported.message)) === 'copied') announce('Deine Antworten sind lang und wurden kopiert. Füge sie im Chat ein.'); }), { kind: 'primary', size: 'lg', icon: 'chat' }),
+          button('Nachricht kopieren', async () => { if (await copyText(exported.message)) announce('Kopiert. Füge die Nachricht in den Chat ein.'); else textDialog(exported.message); }, { icon: 'copy' })),
+        h('p', { class: 'hint' }, 'Du willst doch etwas ändern oder zurückziehen? Passe deine Antworten an und schick sie danach noch einmal. Die neue Fassung ersetzt die alte.'),
+        h('div', { class: 'q-tools' }, button('Antworten ändern', () => { exported = null; go('overview'); }, { kind: 'ghost', icon: 'pen' }), button('Zwischenstand & Hilfe', helpDialog, { kind: 'ghost', icon: 'help' })),
+      ]);
+    }
     if (!exported) { const response = build(); exported = { name: fileName(response.responseRevision), text: JSON.stringify(response, null, 2), ok: true }; }
     // Als .txt, weil Chrome das Teilen von .json-Dateien ablehnt. Der Import erkennt den Inhalt.
     const file = shareable(exported.name.replace(/\.json$/, '.txt'), exported.text, 'text/plain');
@@ -221,7 +235,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
   /* ---------- Hilfe, Zwischenstand, Löschen ---------- */
   function helpDialog() {
     const d = openDialog({ title: 'Zwischenstand & Hilfe', body: [
-      h('h3', null, 'Zwischenstand'), h('p', null, storage.available ? 'Dein Browser speichert automatisch. Verschiebst oder benennst du diese Datei um, findet er den Stand eventuell nicht wieder. Sichere ihn dann hier.' : 'Dieser Browser speichert hier nichts. Bitte sichere deinen Zwischenstand, bevor du die Seite schließt.'),
+      h('h3', null, 'Zwischenstand'), h('p', null, storage.available ? link ? 'Dein Browser speichert automatisch. Öffne einfach wieder denselben Link im selben Browser.' : 'Dein Browser speichert automatisch. Verschiebst oder benennst du diese Datei um, findet er den Stand eventuell nicht wieder. Sichere ihn dann hier.' : 'Dieser Browser speichert hier nichts. Bitte sichere deinen Zwischenstand, bevor du die Seite schließt.'),
       h('div', { class: 'stack' }, button('Zwischenstand sichern', () => { flush(); const text = JSON.stringify({ type: 'aag.participant-backup', schemaVersion: 1, packageId: pkg.packageId, draft }); if (download(`AAG_${fileSlug(pkg.eventName)}_${fileSlug(pkg.participantName)}_Zwischenstand.json`, text)) { dirtyExport = false; announce('Zwischenstand gespeichert. Er enthält deine Antworten.'); } else textDialog(text); }, { icon: 'save' }),
         button('Zwischenstand laden', guarded(async () => {
           const [f] = await readFiles((await pickFiles()).slice(0, 1), LIMITS.fileBytes);
@@ -231,7 +245,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
           if (Object.keys(draft.answers).length && !(await confirmDialog({ title: 'Aktuellen Stand ersetzen?', text: 'Deine jetzigen Eingaben werden durch den Zwischenstand ersetzt.', confirm: 'Ersetzen' }))) return;
           draft = data.draft; exported = null; d.close(); go(draft.stage); announce('Zwischenstand geladen');
         }), { icon: 'upload' })),
-      h('h3', null, 'Die Datei lässt sich nicht bedienen?'), h('p', null, 'Vorschauen in Messengern und Mailprogrammen führen den Fragebogen oft nicht aus. Speichere die Datei auf deinem Gerät und öffne sie in einem Browser. Klappt das nicht, bitte um den Textfragebogen oder antworte am Gerät der gastgebenden Person.'),
+      !link && h('h3', null, 'Die Datei lässt sich nicht bedienen?'), !link && h('p', null, 'Vorschauen in Messengern und Mailprogrammen führen den Fragebogen oft nicht aus. Speichere die Datei auf deinem Gerät und öffne sie in einem Browser. Klappt das nicht, bitte um den Textfragebogen oder antworte am Gerät der gastgebenden Person.'),
       h('h3', null, 'Deine Daten'), h('p', null, 'Hier löschst du alles, was dieser Fragebogen auf deinem Gerät gespeichert hat. Bereits gespeicherte oder verschickte Dateien musst du selbst entfernen.'),
       button('Alle meine Eingaben löschen', async () => {
         if (!(await confirmDialog({ title: 'Eingaben löschen?', text: 'Alle Antworten in diesem Fragebogen werden entfernt. Das lässt sich nicht rückgängig machen.', confirm: 'Löschen', danger: true }))) return;

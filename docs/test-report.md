@@ -11,7 +11,7 @@ Stand: 28. Dezember 2026, Version 1.0.0. Geprüft wurde die gebaute Datei `dist/
 | Echte Smartphones, Tablets, Fernseher | nicht getestet, siehe [Geräteplan](device-test-plan.md) |
 | Echte Screenreader | nicht getestet |
 
-Automatisch laufen 47 Logiktests (`tests/unit`) und 36 Browsertests (`tests/e2e`).
+Automatisch laufen 54 Logiktests (`tests/unit`) und 40 Browsertests (`tests/e2e`).
 
 ## Abnahmetests
 
@@ -78,6 +78,7 @@ Automatisch laufen 47 Logiktests (`tests/unit`) und 36 Browsertests (`tests/e2e`
 - **Build:** zwei Durchläufe ergeben bytegleiche Hauptdateien.
 - **Bedienablauf:** vom Schnellstart bis zur Löschung über die Oberfläche durchgespielt. Eine Probe mit echten unerfahrenen Personen gab es nicht.
 
+- **Web-App:** Kompletter Weg über Links, Offline-Start nach dem ersten Besuch, iPhone-Hinweise (nachgestellt), beschädigte und manipulierte Links, Barrierefreiheit. Getestet mit einem lokalen Webserver. Der Server sah dabei nie Inhalte eines Links.
 - **WhatsApp:** Knöpfe, Dateiübergabe, Links und Import der geteilten Antwortdatei mit nachgebildetem Teilen-Menü geprüft. Mit echtem WhatsApp nicht getestet.
 
 ## Beim Prüfen gefundene und behobene Fehler

@@ -1,0 +1,101 @@
+// Web-App über einen lokalen Webserver: Links, Einfügen, Offline-Start. WhatsApp wird nie wirklich geöffnet.
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { extname } from 'node:path';
+import { answerAll, b, go, join, launch, overflow, ROOT, shutdown, watch } from './helpers.mjs';
+import { catalog, makeEvent } from '../fixtures/make.mjs';
+import { createPackages } from '../../src/state/event-store.js';
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+let server; let base; let up = true; const paths = [];
+before(async () => {
+  server = createServer((req, res) => {
+    paths.push(req.url);
+    if (!up) { req.socket.destroy(); return; }
+    const path = req.url.replace(/^\/spiel\//, ''); const file = join(ROOT, 'dist/web', path || 'index.html');
+    if (!req.url.startsWith('/spiel/') || !existsSync(file)) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] }).end(readFileSync(file));
+  });
+  await new Promise((r) => { server.listen(0, '127.0.0.1', r); });
+  base = `http://localhost:${server.address().port}/spiel/`;
+});
+after(async () => { await shutdown(); server.closeAllConnections(); server.close(); });
+
+async function visit(url, { event, ...options } = {}) {
+  const context = await (await launch()).newContext({ viewport: { width: 390, height: 800 }, permissions: ['clipboard-read', 'clipboard-write'], ...options });
+  context.setDefaultTimeout(6000);
+  const page = await context.newPage(); const log = { errors: [], requests: [] }; watch(page, log);
+  if (event) { await page.goto(`${base}icons/icon-192.png`); await page.evaluate((e) => { localStorage.setItem(`aag:v1:event:${e.id}`, JSON.stringify(e)); localStorage.setItem('aag:v1:settings', JSON.stringify({ activeEvent: e.id, sound: false })); }, event); }
+  await page.goto(url);
+  await page.evaluate(() => { window.links = []; const click = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.href.startsWith('https:')) window.links.push(this.href); else click.call(this); }; });
+  return { context, page, log };
+}
+const sent = async (page) => decodeURIComponent((await page.evaluate(() => window.links.at(-1))).split('?text=')[1]);
+const linkIn = (text) => /http\S+$/.exec(text)[0];
+const event = () => createPackages(makeEvent(3, { count: 14 }), catalog).event;
+
+test('Kompletter Weg: Link schicken, beantworten, Antwort einfügen', async () => {
+  const host = await visit(`${base}#/abend`, { event: event() });
+  await b(host.page, 'Per WhatsApp').first().click(); await b(host.page, 'In WhatsApp öffnen').click();
+  const invitation = await sent(host.page);
+  assert.match(invitation, /^Hallo Ada/); assert.doesNotMatch(invitation, /Datei/);
+  assert.equal(await overflow(host.page), '');
+  await host.page.locator('dialog').getByRole('button', { name: 'Als verschickt markieren' }).click();
+  await b(host.page, 'Erinnerung senden').click(); await b(host.page, 'In WhatsApp öffnen').click();
+  assert.equal(linkIn(await sent(host.page)), linkIn(invitation), 'die Erinnerung enthält denselben Link'); await b(host.page, 'Schließen').first().click();
+
+  const guest = await visit(linkIn(invitation));
+  assert.match(await guest.page.title(), /Fragebogen für Ada/);
+  await answerAll(guest.page, { reason: 'Einfach so' });
+  await guest.page.reload(); await guest.page.getByRole('heading', { name: 'Fast geschafft' }).waitFor();
+  await guest.page.evaluate(() => { window.links = []; HTMLAnchorElement.prototype.click = function () { window.links.push(this.href); }; navigator.share = async ({ text }) => { window.links.push(`x?text=${encodeURIComponent(text)}`); }; });
+  await b(guest.page, 'Weiter zum Abschicken').click(); assert.equal(await overflow(guest.page), '');
+  await b(guest.page, 'Antworten per WhatsApp senden').click(); await guest.page.waitForFunction(() => window.links.length === 1);
+  const reply = await sent(guest.page);
+  assert.doesNotMatch(reply, /GEHEIM/, 'Antworten stehen nicht lesbar in der Nachricht');
+
+  await b(host.page, 'Antworten einfügen').click(); assert.equal(await overflow(host.page), '');
+  await host.page.evaluate((t) => navigator.clipboard.writeText(t), `[28.12.26, 20:15] Ada: ${reply}`);
+  await b(host.page, 'Einfügen').click();
+  await host.page.locator('.import.is-new').waitFor(); await host.page.locator('[data-key="commit-import"]').click();
+  await host.page.getByText('1 von 3 Rückgaben importiert').waitFor();
+  assert.ok(!(await host.page.locator('body').innerText()).includes('GEHEIM'));
+
+  // Derselbe Antwort-Link, direkt angetippt: bekannt auf dem Gerät mit dem Spieleabend, sonst eine Anleitung
+  await host.page.goto('about:blank'); await host.page.goto(linkIn(reply)); await host.page.locator('.import.is-duplicate').waitFor();
+  const other = await visit(linkIn(reply)); await other.page.getByRole('heading', { name: 'Antworten für deinen Spieleabend' }).waitFor();
+  await b(other.page, 'Antworten kopieren').click(); await other.page.getByText('Kopiert. Öffne').waitFor(); assert.equal(await other.page.evaluate(() => navigator.clipboard.readText()), linkIn(reply));
+
+  for (const x of [host, guest, other]) { assert.deepEqual(x.log.errors, []); assert.ok(x.log.requests.every((u) => u.startsWith(base)), 'nur die eigene Adresse'); }
+  assert.ok(paths.every((p) => !/[#?]/.test(p) && p.length < 60), 'der Server sieht nie den Inhalt eines Links');
+});
+
+test('Startet nach dem ersten Besuch ohne Server und ist installierbar', async () => {
+  const { page, context, log } = await visit(base);
+  const manifest = await page.evaluate(() => document.querySelector('link[rel=manifest]').href); const data = await (await context.request.get(manifest)).json();
+  assert.equal(data.display, 'standalone'); for (const i of data.icons) assert.equal((await context.request.get(base + i.src)).status(), 200);
+  await page.getByRole('heading', { name: 'Leg die App auf deinen Home-Bildschirm' }).waitFor();
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  up = false;
+  try { await page.goto(`${base}#/hilfe`); await page.reload(); await page.getByRole('heading', { name: 'So funktioniert’s' }).waitFor(); await page.getByText('Links verschicken').waitFor(); } finally { up = true; }
+  await go(page, 'start'); await b(page, 'Nicht mehr anzeigen').click(); assert.equal(await page.getByText('Home-Bildschirm').count(), 0);
+  assert.deepEqual(log.errors.filter((e) => !/ERR_|Failed to load/.test(e)), []);
+});
+
+test('iPhone: Anleitung zum Home-Bildschirm, kaputter Link mit Erklärung', async () => {
+  const { page } = await visit(base, { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1' });
+  await page.getByText('Tippe auf das Teilen-Symbol.').waitFor(); assert.equal(await overflow(page), '');
+  const bad = await visit(`${base}#f=abc`); await bad.page.getByRole('heading', { name: 'Der Fragebogen lässt sich nicht öffnen' }).waitFor(); assert.deepEqual(bad.log.errors, []);
+});
+
+test('Barrierefreiheit der neuen Ansichten', async () => {
+  const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+  const { page } = await visit(`${base}#/start`, { event: event(), bypassCSP: true });
+  const check = async (name) => { await page.waitForTimeout(300); await page.evaluate(axe); const r = await page.evaluate(() => window.axe.run()); assert.deepEqual(r.violations.map((v) => `${name}: ${v.id} ${v.nodes[0].html.slice(0, 120)}`), []); };
+  await check('Start'); await go(page, 'abend'); await b(page, 'Per WhatsApp').first().click(); await check('Senden');
+  await b(page, 'Schließen').first().click(); await b(page, 'Antworten einfügen').click(); await check('Einfügen');
+  await page.goto(`${base}#/start`); await page.goto(`${base}#a=abc`); await check('Antwort-Link');
+});

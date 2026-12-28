@@ -54,3 +54,6 @@ body[data-route=start] .top :focus-visible, .hero :focus-visible { outline-color
 
 .wa-steps { list-style: none; counter-reset: wa; padding: 0; margin: 0; display: grid; gap: 14px; } .wa-steps > li { counter-increment: wa; background: var(--lav, #f3effb); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 10px; justify-items: start; } .wa-steps > li > * { margin: 0; max-width: 100%; } .wa-steps .field { width: 100%; } .wa-steps h3::before { content: counter(wa) '. '; }
 .person-foot { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.link-page { padding-top: max(40px, env(safe-area-inset-top)); display: grid; gap: 18px; justify-items: start; }
+.install { background: #fff; border-radius: var(--r-lg); padding: 18px 20px; display: grid; gap: 12px; margin-bottom: 28px; } .install h2, .install p, .install ol { margin: 0; } .install-foot { display: flex; flex-wrap: wrap; gap: 8px; }

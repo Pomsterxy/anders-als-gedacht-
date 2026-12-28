@@ -14,6 +14,11 @@ import { createParticipantApp } from '../participant/app.js';
 import { draftFromResponse, validateDraft } from '../participant/draft.js';
 import { analyzeBatch, commitImport } from '../transfer/response-import.js';
 import { act } from '../game/engine.js';
+import { createStorage } from '../state/storage.js';
+import { builtinCatalog, CATEGORY_NAMES } from '../questions/builtin-catalog.js';
+import { answerUrl, decode, decodeInvite, linkInHash, webBase } from '../transfer/link.js';
+import { copyText } from '../transfer/file-io.js';
+import { setupWeb } from './web.js';
 
 const root = document.getElementById('app');
 let ctx = null;
@@ -93,10 +98,47 @@ function safeRender(navigated) {
   }
 }
 
-ctx = createContext(safeRender);
-window.addEventListener('hashchange', () => { document.querySelectorAll('dialog[open]').forEach((d) => d.close()); safeRender(true); });
-ctx.storage.onStatus(() => { const el = root.querySelector('.save-status'); if (el) el.replaceWith(saveStatus(ctx.storage.status)); });
-// Dateien, die neben der Ablagefläche landen, sollen die App nicht verlassen
-window.addEventListener('dragover', (e) => e.preventDefault());
-window.addEventListener('drop', (e) => { e.preventDefault(); if (ctx.route()[0] === 'abend' && !document.querySelector('dialog[open]') && e.dataTransfer.files.length) importDialog(ctx, [...e.dataTransfer.files]); });
-safeRender(false);
+/* ---------- Persönliche Links ---------- */
+const linkPage = (title, ...content) => { document.title = `${title} · ANDERS ALS GEDACHT`; mount(root, h('main', { class: 'page narrow link-page' }, logoMark(64), h('h1', null, title), ...content)); focusHeading(root); };
+
+function openInvite(code) {
+  try {
+    const pkg = decodeInvite(code, builtinCatalog().questions, CATEGORY_NAMES);
+    document.title = `${pkg.eventName} · Fragebogen für ${pkg.participantName}`;
+    createParticipantApp(root, pkg, { storage: createStorage(), mode: 'link' });
+  } catch (e) { linkPage('Der Fragebogen lässt sich nicht öffnen', h('p', null, e.message), button('Neu laden', () => location.reload(), { kind: 'primary' })); }
+}
+
+/** Antwort-Link: Liegt der Spieleabend auf diesem Gerät, direkt übernehmen. Sonst den Weg in die App erklären. */
+function openAnswer(code) {
+  let packageId = null;
+  try { packageId = decode(code)[1]; } catch { /* der Import meldet beschädigte Links verständlich */ }
+  const event = ctx.events().find((e) => typeof packageId === 'string' && Object.hasOwn(e.assignments, packageId));
+  if (event) {
+    ctx.open(event.id);
+    history.replaceState(null, '', '#/abend');
+    safeRender(true);
+    importDialog(ctx, null, `#a=${code}`);
+    return;
+  }
+  linkPage('Antworten für deinen Spieleabend', h('p', null, 'In diesem Browser gibt es den passenden Spieleabend nicht. Hast du die App auf dem Home-Bildschirm, geht es so weiter:'),
+    h('ol', { class: 'steps' }, h('li', null, 'Tippe hier auf „Antworten kopieren“.'), h('li', null, 'Öffne die App vom Home-Bildschirm und dort deinen Spieleabend.'), h('li', null, 'Tippe auf „Antworten einfügen“ und dann auf „Einfügen“.')),
+    h('div', { class: 'stack' }, button('Antworten kopieren', async () => { const ok = await copyText(answerUrl(code)); announce(ok ? 'Kopiert. Öffne jetzt die App.' : 'Kopieren nicht möglich. Kopiere die Nachricht in WhatsApp.', ok ? 'ok' : 'error'); }, { kind: 'primary', size: 'lg', icon: 'copy' }), button('Zur Startseite', () => { location.hash = '#/start'; }, {})));
+}
+
+const opened = linkInHash();
+if (opened?.kind === 'invite') {
+  openInvite(opened.code);
+  window.addEventListener('hashchange', () => location.reload());
+} else startHost();
+if (webBase()) setupWeb(() => ctx);
+
+function startHost() {
+  ctx = createContext(safeRender);
+  window.addEventListener('hashchange', () => { const l = linkInHash(); if (l?.kind === 'invite') { location.reload(); return; } document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (l) openAnswer(l.code); else safeRender(true); });
+  ctx.storage.onStatus(() => { const el = root.querySelector('.save-status'); if (el) el.replaceWith(saveStatus(ctx.storage.status)); });
+  // Dateien, die neben der Ablagefläche landen, sollen die App nicht verlassen
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => { e.preventDefault(); if (ctx.route()[0] === 'abend' && !document.querySelector('dialog[open]') && e.dataTransfer.files.length) importDialog(ctx, [...e.dataTransfer.files]); });
+  if (opened) openAnswer(opened.code); else safeRender(false);
+}

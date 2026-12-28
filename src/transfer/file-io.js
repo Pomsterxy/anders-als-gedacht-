@@ -39,6 +39,17 @@ export function openWhatsapp(text) {
   return true;
 }
 
+/** Öffnet WhatsApp mit dem Text. Sehr lange Texte gehen über das Teilen-Menü oder die Zwischenablage, nie abgeschnitten. */
+export async function sendText(text) {
+  if (openWhatsapp(text)) return 'opened';
+  if (typeof navigator.share === 'function') {
+    try { await navigator.share({ text }); return 'opened'; } catch (e) { if (e.name === 'AbortError') return 'cancelled'; }
+  }
+  if (!(await copyText(text))) throw new Error('Senden war hier nicht möglich. Bitte versuche es in einem anderen Browser.');
+  openWhatsapp('');
+  return 'copied';
+}
+
 export async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* Ausweichweg folgt */ }
   const host = [...document.querySelectorAll('dialog[open]')].pop() || document.body;

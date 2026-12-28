@@ -25,7 +25,15 @@
 5. **Antwortdatei erstellen**: Wo landet die Datei? Erscheint **Datei teilen**?
 6. **Als Text kopieren** und in eine Nachricht einfügen.
 
-## WhatsApp
+## Web-App
+
+1. iPhone: in Safari auf den Home-Bildschirm legen, starten, Flugmodus, erneut starten.
+2. Android: **App installieren** und dasselbe prüfen.
+3. Link per WhatsApp verschicken: Ist er vollständig antippbar, und öffnet sich der Fragebogen?
+4. Antworten zurückschicken, Nachricht kopieren, **Antworten einfügen**.
+5. Fragebogen halb ausfüllen, Browser schließen, Link erneut öffnen: Ist der Stand noch da?
+
+## WhatsApp mit der einzelnen HTML-Datei
 
 1. In der Vorbereitung **Per WhatsApp** antippen: Erscheint **Datei teilen**, und kommt die Datei im Chat an?
 2. **In WhatsApp öffnen**: Steht der Text im Chat bereit?

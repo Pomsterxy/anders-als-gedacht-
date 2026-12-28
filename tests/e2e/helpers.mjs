@@ -67,3 +67,23 @@ export const overflow = (page) => page.evaluate(() => {
 });
 export function writeTemp(name, content) { const dir = tmp(); const p = join(dir, name); writeFileSync(p, content); return p; }
 export { mkdirSync, readFileSync, join };
+
+/** Beantwortet den ganzen Fragebogen und bleibt auf der Abschlussseite stehen. */
+export async function answerAll(page, { secret = 'GEHEIM', reason } = {}) {
+  await b(page, 'Los geht’s').click();
+  const seen = new Set();
+  for (let i = 0; i < 60; i += 1) {
+    if (await page.getByRole('heading', { name: 'Hast du selbst eine Frage?' }).count()) break;
+    const radios = page.locator('.answers input[type=radio]'); const boxes = page.locator('.answers input[type=checkbox]');
+    if (await page.locator('[data-key="a-text"]').count()) { await page.locator('[data-key="a-text"]').fill(`${secret}-${i}`); seen.add('text'); }
+    else if (await page.locator('[data-key="a-number"]').count()) { await page.locator('[data-key="a-number"]').fill('3'); const range = (await page.locator('main').innerText()).match(/von (\d+) bis/); if (range) await page.locator('[data-key="a-number"]').fill(range[1]); seen.add('number'); }
+    else if (await page.locator('.rank').count()) { const n = await page.locator('.rank').count(); for (let k = n - 1; k >= 0; k -= 1) await page.locator('.rank').nth(k).click(); seen.add('ranking'); }
+    else if (await boxes.count()) { await boxes.first().check({ force: true }); seen.add('multi'); }
+    else if (await radios.count()) { await radios.nth(1).check({ force: true }); seen.add('radio'); }
+    if (reason && i === 0) { await page.getByText('Begründung hinzufügen').click(); await page.locator('[data-key="reason"]').fill(reason); }
+    await page.locator('[data-key="weiter"]').click();
+  }
+  await page.locator('.p-foot .btn-primary').click();
+  await page.getByText('Ja, gern').click();
+  return seen;
+}

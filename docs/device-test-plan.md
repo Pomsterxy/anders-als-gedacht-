@@ -25,6 +25,13 @@
 5. **Antwortdatei erstellen**: Wo landet die Datei? Erscheint **Datei teilen**?
 6. **Als Text kopieren** und in eine Nachricht einfügen.
 
+## WhatsApp
+
+1. In der Vorbereitung **Per WhatsApp** antippen: Erscheint **Datei teilen**, und kommt die Datei im Chat an?
+2. **In WhatsApp öffnen**: Steht der Text im Chat bereit?
+3. Im Fragebogen **Per WhatsApp & Co. teilen**: Kommt die `.txt`-Datei an und lässt sie sich importieren?
+4. **Textfragebogen → Per WhatsApp**: Ist der Text vollständig?
+
 ## Hauptanwendung
 
 1. Demo-Sicherung laden, eine Antwort importieren: Lässt sich die JSON-Datei auswählen?

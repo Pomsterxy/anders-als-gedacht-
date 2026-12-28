@@ -5,7 +5,7 @@ import { answerInput } from '../ui/answer-input.js';
 import { announce, button, confirmDialog, field, guarded, notice, openDialog, radioCards, saveStatus, toggle } from '../ui/components.js';
 import { INTENSITIES, LIMITS } from '../core/schemas.js';
 import { fileSlug, formatDate, plural } from '../core/utils.js';
-import { copyText, download, pickFiles, readFiles, shareable } from '../transfer/file-io.js';
+import { copyText, download, openWhatsapp, pickFiles, readFiles, shareable, shareFile } from '../transfer/file-io.js';
 import * as D from './draft.js';
 
 /** mode: 'file' (eigene Datei) oder 'host' (Gastgebergerät) */
@@ -203,11 +203,13 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
   }
   function done() {
     if (!exported) { const response = build(); exported = { name: fileName(response.responseRevision), text: JSON.stringify(response, null, 2), ok: true }; }
-    const file = shareable(exported.name, exported.text, 'application/json');
+    // Als .txt, weil Chrome das Teilen von .json-Dateien ablehnt. Der Import erkennt den Inhalt.
+    const file = shareable(exported.name.replace(/\.json$/, '.txt'), exported.text, 'text/plain');
     return shell([
       h('div', { class: 'p-hero done' }, h('h1', null, exported.ok ? 'Deine Antwortdatei ist fertig' : 'Das Speichern hat nicht geklappt'), h('p', null, exported.ok ? 'Schau in deinen Downloads nach:' : 'Dein Browser erlaubt hier keinen Download. Nutze „Als Text kopieren“.'), h('code', { class: 'filename' }, exported.name)),
-      h('ol', { class: 'steps' }, h('li', null, 'Öffne deinen Messenger oder deine E-Mail.'), h('li', null, 'Hänge die Datei an und schicke sie zurück.'), h('li', null, 'Fertig. Bis zum Spieleabend!')),
-      h('div', { class: 'stack' }, file && button('Datei teilen', guarded(async () => { try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') throw new Error('Teilen war nicht möglich. Speichere die Datei oder kopiere den Text.'); } }), { kind: 'primary', icon: 'share' }),
+      h('ol', { class: 'steps' }, !file && h('li', null, 'Öffne deinen Messenger oder deine E-Mail.'), h('li', null, file ? 'Tippe unten auf „Per WhatsApp & Co. teilen“ und wähle den Chat.' : 'Hänge die Datei als Dokument an und schicke sie zurück.'), h('li', null, 'Fertig. Bis zum Spieleabend!')),
+      h('div', { class: 'stack' }, file ? button('Per WhatsApp & Co. teilen', guarded(async () => { if (await shareFile(file)) announce('Datei übergeben. Schick sie im Chat ab.'); }), { kind: 'primary', icon: 'share' })
+        : button('WhatsApp öffnen', () => openWhatsapp(`Hier kommen meine Antworten für „${pkg.eventName}“. Die Datei ${exported.name} hänge ich an.`), { kind: 'primary', icon: 'chat' }),
         button('Noch einmal speichern', () => { if (download(exported.name, exported.text)) announce('Download gestartet'); else announce('Speichern nicht möglich', 'error'); }, { icon: 'download' }),
         button('Als Text kopieren', async () => { if (await copyText(exported.text)) announce('Kopiert. Füge den Text vollständig in deine Nachricht ein.'); else textDialog(exported.text); }, { icon: 'copy' })),
       h('p', { class: 'hint' }, 'Du willst doch etwas ändern oder zurückziehen? Passe deine Antworten an und erstelle danach eine neue Datei. Sie bekommt automatisch die nächste Fassungsnummer.'),

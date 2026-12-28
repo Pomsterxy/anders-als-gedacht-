@@ -17,6 +17,28 @@ export function shareable(name, content, type) {
   try { const file = new File([content], name, { type }); return navigator.canShare?.({ files: [file] }) ? file : null; } catch { return null; }
 }
 
+/** Teilen-Menü des Geräts. true = übergeben, false = abgebrochen. Ob die Person etwas abschickt, erfährt die App nicht. */
+export async function shareFile(file) {
+  try { await navigator.share({ files: [file] }); return true; } catch (e) {
+    if (e.name === 'AbortError') return false;
+    throw new Error('Teilen war hier nicht möglich. Speichere die Datei und hänge sie in WhatsApp an.');
+  }
+}
+
+// Länger sollte ein Link nicht werden, sonst schneiden Browser oder WhatsApp den Text ab
+const MAX_LINK = 6000;
+export const whatsappUrl = (text) => { const url = `https://wa.me/?text=${encodeURIComponent(text)}`; return url.length <= MAX_LINK ? url : null; };
+/** Öffnet WhatsApp mit fertigem Text; die Person wählt dort den Chat. Dateien kann ein Link nicht mitgeben. */
+export function openWhatsapp(text) {
+  const url = whatsappUrl(text);
+  if (!url) return false;
+  const a = h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  return true;
+}
+
 export async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* Ausweichweg folgt */ }
   const host = [...document.querySelectorAll('dialog[open]')].pop() || document.body;

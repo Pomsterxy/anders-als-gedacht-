@@ -8,7 +8,7 @@ import * as E from '../state/event-store.js';
 import { participantHtml } from '../participant/template.js';
 import { renderTextForm } from '../transfer/textform.js';
 import { createZip } from '../transfer/zip.js';
-import { copyText, download } from '../transfer/file-io.js';
+import { copyText, download, openWhatsapp, shareable, shareFile } from '../transfer/file-io.js';
 import { filterPool } from '../questions/generator.js';
 import { filterQuestions } from '../state/library-store.js';
 import { importDialog } from './import-dialog.js';
@@ -45,15 +45,35 @@ function saveAll(ctx) {
   announce(`ZIP mit ${plural(ids.length, 'Datei', 'Dateien')} erstellt. Vor dem Verschicken bitte entpacken.`);
 }
 
-function messageDialog(ctx, pid) {
-  const e = ctx.event; const p = E.participantOf(e, pid); const name = ctx.names()[pid];
+function messageText(ctx, pid) {
+  const e = ctx.event; const p = E.participantOf(e, pid);
   const file = fileNameFor(ctx, pid);
   const due = e.deadline ? ` bis ${formatDate(e.deadline)}` : '';
-  const text = p.sentAt
+  return p.sentAt
     ? `Hallo ${p.name}, kleine Erinnerung an „${e.name}“: Schickst du mir${due} deine Antworten? Deine Fragen stecken in der Datei ${file}. Falls du schon geantwortet hast, brauche ich noch die Antwortdatei, die am Ende erstellt wird. Fragen überspringen ist völlig okay.`
     : `Hallo ${p.name}, für „${e.name}“ habe ich dir ein paar Fragen vorbereitet. Speichere die Datei ${file} auf deinem Gerät und öffne sie im Browser. Am Ende bekommst du eine Antwortdatei, die du mir${due} zurückschickst. Du kannst jede Frage überspringen.`;
-  const area = h('textarea', { rows: 7, value: text, key: 'msg' });
-  openDialog({ title: p.sentAt ? `Erinnerung für ${name}` : `Nachricht für ${name}`, body: [field('Text', area, { hint: 'Die App verschickt nichts. Kopiere den Text in deinen Messenger und hänge die Datei selbst an.' })], actions: (d) => [button('Schließen', () => d.close()), button('Kopieren', async () => { const ok = await copyText(area.value); announce(ok ? 'Text kopiert' : 'Kopieren nicht möglich. Bitte markiere den Text.', ok ? 'ok' : 'error'); if (ok) d.close(); }, { kind: 'primary', icon: 'copy' })] });
+}
+
+/** WhatsApp in zwei Schritten: Datei übergeben, dann Nachricht. Zusammen verlieren manche Handys die Datei. */
+function whatsappDialog(ctx, pid) {
+  const name = ctx.names()[pid];
+  const file = shareable(fileNameFor(ctx, pid), buildFile(ctx, pid), 'text/html');
+  const area = h('textarea', { rows: 6, value: messageText(ctx, pid), key: 'wa-msg' });
+  const give = guarded(async () => { if (await shareFile(file)) { markCreated(ctx, [pid]); announce('Datei übergeben'); } });
+  openDialog({ title: `Per WhatsApp an ${name}`, body: [
+    h('ol', { class: 'wa-steps' },
+      h('li', null, h('h3', null, 'Fragebogen'), file
+        ? [h('p', null, `Tippe auf den Knopf, wähle WhatsApp und dann den Chat mit ${name}.`), button('Datei teilen', give, { kind: 'primary', icon: 'share', key: 'wa-file' })]
+        : [h('p', null, 'Dieser Browser kann Dateien nicht direkt an WhatsApp geben. Speichere die Datei und hänge sie im Chat als Dokument an.'), button('Datei speichern', guarded(() => saveOne(ctx, pid)), { kind: 'primary', icon: 'download', key: 'wa-file' })]),
+      h('li', null, h('h3', null, 'Nachricht dazu'), field('Text', area), button('In WhatsApp öffnen', () => { if (!openWhatsapp(area.value)) announce('Der Text ist zu lang. Bitte kürze ihn.', 'error'); }, { icon: 'chat', key: 'wa-text' }))),
+    h('p', { class: 'hint' }, 'Erst du schickst im Chat ab. Nachricht und Datei gehen dann über WhatsApp.')],
+  actions: (d) => [button('Schließen', () => d.close()), button('Als verschickt markieren', () => { const at = new Date().toISOString(); d.close(); ctx.commit({ ...ctx.event, participants: ctx.event.participants.map((p) => (p.id === pid ? { ...p, fileCreatedAt: p.fileCreatedAt || at, sentAt: at } : p)) }); announce(`${name}: als verschickt markiert`); }, { icon: 'check' })] });
+}
+
+function messageDialog(ctx, pid) {
+  const p = E.participantOf(ctx.event, pid); const name = ctx.names()[pid];
+  const area = h('textarea', { rows: 7, value: messageText(ctx, pid), key: 'msg' });
+  openDialog({ title: p.sentAt ? `Erinnerung für ${name}` : `Nachricht für ${name}`, body: [field('Text', area, { hint: 'Die App verschickt nichts von allein. Die Datei hängst du im Chat selbst an.' })], actions: (d) => [button('Schließen', () => d.close()), button('Kopieren', async () => { const ok = await copyText(area.value); announce(ok ? 'Text kopiert' : 'Kopieren nicht möglich. Bitte markiere den Text.', ok ? 'ok' : 'error'); if (ok) d.close(); }, { icon: 'copy' }), button('In WhatsApp öffnen', () => { if (openWhatsapp(area.value)) d.close(); else announce('Der Text ist zu lang. Bitte kürze ihn.', 'error'); }, { kind: 'primary', icon: 'chat' })] });
 }
 
 function textFormDialog(ctx, pid) {
@@ -61,7 +81,14 @@ function textFormDialog(ctx, pid) {
   openDialog({ title: `Textfragebogen für ${ctx.names()[pid]}`, body: [
     h('p', null, 'Für Geräte, auf denen die HTML-Datei nicht funktioniert. Die Person trägt ihre Antworten in den Text ein und schickt ihn vollständig zurück. Du importierst ihn wie jede andere Rückgabe.'),
     notice('info', 'Der Text enthält die Fragen dieser Person. Lies ihn nicht, wenn du dich überraschen lassen willst. Ersatzfragen und Themensperren sind hier nicht möglich, Auslassen schon.')],
-  actions: (d) => [button('Kopieren', async () => { const ok = await copyText(text); announce(ok ? 'Textfragebogen kopiert' : 'Kopieren nicht möglich. Speichere ihn als Datei.', ok ? 'ok' : 'error'); }, { icon: 'copy' }), button('Als Textdatei speichern', () => { if (download(fileNameFor(ctx, pid, 'Textfragebogen.txt'), text, 'text/plain')) { d.close(); markCreated(ctx, [pid]); announce('Download gestartet'); } else announce('Speichern nicht möglich', 'error'); }, { kind: 'primary', icon: 'download' })] });
+  actions: (d) => [button('Per WhatsApp', guarded(async () => {
+    if (!openWhatsapp(text)) {
+      if (!(await copyText(text))) throw new Error('Kopieren nicht möglich. Speichere den Text als Datei.');
+      openWhatsapp('');
+      announce('Der Text ist zu lang für einen Link und wurde kopiert. Füge ihn im Chat ein.');
+    }
+    markCreated(ctx, [pid]);
+  }), { icon: 'chat' }), button('Kopieren', async () => { const ok = await copyText(text); announce(ok ? 'Textfragebogen kopiert' : 'Kopieren nicht möglich. Speichere ihn als Datei.', ok ? 'ok' : 'error'); }, { icon: 'copy' }), button('Als Textdatei speichern', () => { if (download(fileNameFor(ctx, pid, 'Textfragebogen.txt'), text, 'text/plain')) { d.close(); markCreated(ctx, [pid]); announce('Download gestartet'); } else announce('Speichern nicht möglich', 'error'); }, { kind: 'primary', icon: 'download' })] });
 }
 
 async function regenerate(ctx, pid) {
@@ -107,20 +134,20 @@ export function dashboardView(ctx) {
   const card = (p) => {
     const st = E.statusOf(e, p); const r = e.responses[p.id]; const a = E.assignmentOf(e, p.id);
     const primary = !p.packageId ? button('Fragen erstellen', guarded(() => regenerate(ctx, p.id)), { kind: 'primary', size: 'sm', icon: 'plus', key: `gen-${p.id}` })
-      : r ? null : !p.fileCreatedAt ? button('Datei speichern', guarded(() => saveOne(ctx, p.id)), { kind: 'primary', size: 'sm', icon: 'download', key: `save-${p.id}` })
-        : !p.sentAt ? button('Als verschickt markieren', () => set(p.id, { sentAt: new Date().toISOString() }), { kind: 'primary', size: 'sm', icon: 'check', key: `sent-${p.id}` })
-          : button('Erinnerung kopieren', () => messageDialog(ctx, p.id), { kind: 'primary', size: 'sm', icon: 'copy', key: `rem-${p.id}` });
+      : r ? null : !p.fileCreatedAt ? button('Datei speichern', guarded(() => saveOne(ctx, p.id)), { size: 'sm', icon: 'download', key: `save-${p.id}` })
+        : !p.sentAt ? button('Als verschickt markieren', () => set(p.id, { sentAt: new Date().toISOString() }), { size: 'sm', icon: 'check', key: `sent-${p.id}` })
+          : button('Erinnerung senden', () => messageDialog(ctx, p.id), { kind: 'primary', size: 'sm', icon: 'chat', key: `rem-${p.id}` });
     return h('li', { class: `person is-${st.key}`, style: { '--person': p.color } },
       h('div', { class: 'person-head' }, avatar(p, initials[p.id]), h('div', null, h('h3', null, names[p.id]), h('p', { class: 'person-state' }, icon({ ready: 'check', returned: 'check', problem: 'warn', sent: 'share', created: 'download', missing: 'list', none: 'clock' }[st.key], 16), ` ${st.label}`)),
         button(`Optionen für ${names[p.id]}`, () => personMenu(p), { icon: 'dots', iconOnly: true, kind: 'ghost', key: `menu-${p.id}` })),
       h('p', { class: 'hint' }, r ? `${plural(E.answeredCount(r), 'Antwort', 'Antworten')} · Fassung ${r.revision} · importiert ${formatDate(r.importedAt, true)}` : st.hint + (a ? ` · ${plural(a.questions.length, 'Frage', 'Fragen')}` : '')),
-      primary && h('div', { class: 'person-foot' }, primary));
+      primary && h('div', { class: 'person-foot' }, p.packageId && !r && !p.sentAt && button('Per WhatsApp', guarded(() => whatsappDialog(ctx, p.id)), { kind: 'primary', size: 'sm', icon: 'chat', key: `wa-${p.id}` }), primary));
   };
   const personMenu = (p) => {
     const has = Boolean(p.packageId);
     const item = (label, ic, fn, extra) => button(label, () => { d.close(); fn(); }, { kind: 'menu', icon: ic, ...extra });
     const d = openDialog({ title: names[p.id], cls: 'dialog-menu', body: [h('div', { class: 'menu-list' },
-      has && item('HTML-Datei speichern', 'download', guarded(() => saveOne(ctx, p.id))), has && item('Nachricht oder Erinnerung kopieren', 'copy', () => messageDialog(ctx, p.id)),
+      has && item('Per WhatsApp senden', 'chat', guarded(() => whatsappDialog(ctx, p.id))), has && item('HTML-Datei speichern', 'download', guarded(() => saveOne(ctx, p.id))), has && item('Nachricht oder Erinnerung', 'copy', () => messageDialog(ctx, p.id)),
       has && item(p.sentAt ? '„Verschickt“ zurücknehmen' : 'Als verschickt markieren', 'share', () => set(p.id, { sentAt: p.sentAt ? null : new Date().toISOString() })),
       has && item('Hier am Gerät antworten', 'lock', () => captureFlow(ctx, p.id)), has && item('Textfragebogen', 'chat', () => textFormDialog(ctx, p.id)),
       item(has ? 'Fragen neu erstellen' : 'Fragen erstellen', 'swap', guarded(() => regenerate(ctx, p.id))), has && item('Fragen ansehen und bearbeiten', 'eye', () => manualControl(ctx, p.id)),

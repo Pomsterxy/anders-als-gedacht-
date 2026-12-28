@@ -17,8 +17,10 @@ Du brauchst nur die Datei `ANDERS_ALS_GEDACHT.html` und einen aktuellen Browser.
 ### 2. Dateien verschicken
 
 - Speichere in der Vorbereitung für jede Person die HTML-Datei, einzeln oder mit **Alle Dateien als ZIP**. Das ZIP musst du vor dem Verschicken entpacken.
-- Schicke jeder Person **ihre** Datei, zum Beispiel per Messenger oder E-Mail. Die App verschickt nichts.
-- Im Menü „…“ bei der Person findest du einen fertigen Nachrichtentext. Nach dem Verschicken tippst du auf **Als verschickt markieren**.
+- **Per WhatsApp:** Tippe bei der Person auf **Per WhatsApp**. Mit **Datei teilen** gibst du den Fragebogen an WhatsApp und wählst dort den Chat. **In WhatsApp öffnen** bereitet die Nachricht dazu vor. Abgeschickt wird erst, wenn du es im Chat tust.
+- Kann dein Browser keine Dateien teilen, steht dort **Datei speichern**. Hänge die Datei dann im Chat als Dokument an.
+- Andere Wege wie E-Mail gehen auch. Achte darauf, dass jede Person **ihre** Datei bekommt.
+- Tippe nach dem Verschicken auf **Als verschickt markieren**. Danach kannst du mit **Erinnerung senden** nachhaken.
 
 Die App sieht nicht, ob jemand schon angefangen hat. Sie weiß nur, was du importierst.
 
@@ -71,7 +73,7 @@ Unter **Fragen** kannst du alle Fragen durchsuchen und filtern, eigene anlegen, 
 2. Wähle, wie persönlich es werden darf, und schließe auf Wunsch Themen aus. Das zeigt die App niemandem an.
 3. Beantworte die Fragen. Du kannst jede **überspringen**, mit **Andere Frage** tauschen und später ändern. Eine Begründung ist freiwillig.
 4. Auf Wunsch schlägst du eine eigene Frage für die Runde vor.
-5. Tippe am Ende auf **Antwortdatei erstellen** und schicke die Datei selbst zurück.
+5. Tippe am Ende auf **Antwortdatei erstellen**. Mit **Per WhatsApp & Co. teilen** schickst du sie direkt zurück. Fehlt der Knopf, hänge die gespeicherte Datei im Chat als Dokument an.
 
 **Etwas ändern oder zurückziehen:** Öffne den Fragebogen wieder, passe die Antworten an und erstelle eine neue Datei. Sie bekommt automatisch die nächste Fassungsnummer. Was im Spiel schon gezeigt wurde, lässt sich nicht zurückholen.
 
@@ -84,7 +86,7 @@ Die Antwortdatei ist nicht verschlüsselt. Sie enthält deine Antworten, deine p
 Vorschauen in Messengern, Mail- und Datei-Apps zeigen HTML-Dateien oft nur an, ohne sie auszuführen. Auf echten iPhones wurde die App **nicht getestet**. Diese drei Wege umgehen das Problem:
 
 1. **An einem Computer öffnen:** Datei an den Computer schicken, speichern und im Browser öffnen.
-2. **Textfragebogen:** Die gastgebende Person wählt im Menü „…“ **Textfragebogen**. Du schreibst deine Antworten hinter „Antwort:“ und schickst den ganzen Text zurück. Er wird wie eine Datei importiert oder unter **Text statt Datei einfügen** eingefügt. Ersatzfragen und Themensperren gibt es hier nicht, Auslassen schon.
+2. **Textfragebogen:** Die gastgebende Person wählt im Menü „…“ **Textfragebogen**. Sie kann ihn mit **Per WhatsApp** direkt als Nachricht schicken. Du kopierst die Nachricht, schreibst deine Antworten hinter „Antwort:“ und schickst den ganzen Text zurück. Er wird wie eine Datei importiert oder unter **Text statt Datei einfügen** eingefügt. Ersatzfragen und Themensperren gibt es hier nicht, Auslassen schon.
 3. **Am Gerät der gastgebenden Person:** Im Menü „…“ auf **Hier am Gerät antworten** tippen und das Gerät weitergeben. Am Ende verschwindet die Eingabe.
 
 ## Grenzen

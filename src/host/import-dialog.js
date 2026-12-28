@@ -7,6 +7,7 @@ import { plural } from '../core/utils.js';
 import { analyzeBatch, commitImport, pastedEntries } from '../transfer/response-import.js';
 import { copyText, pickFiles, readFiles } from '../transfer/file-io.js';
 import { act } from '../game/engine.js';
+import { unlockText } from '../invite/group.js';
 import { webBase } from '../transfer/link.js';
 
 const STATE = { new: ['check', 'Neu'], update: ['swap', 'Aktualisierung'], duplicate: ['copy', 'Schon vorhanden'], older: ['clock', 'Älter'], conflict: ['warn', 'Konflikt'], error: ['x', 'Abgelehnt'] };
@@ -17,7 +18,7 @@ export function importDialog(ctx, initialFiles = null, initialText = null) {
   const names = ctx.names();
   const check = async (files, d) => { entries = [...analyzeBatch(ctx.event, await readFiles(files, LIMITS.fileBytes))]; d.refresh(); };
   const choose = async (d) => { const files = await pickFiles({ multiple: true }); if (files.length) await check(files, d); };
-  const checkText = (d, text) => { entries = analyzeBatch(ctx.event, pastedEntries(text)); paste = ''; d.refresh(); };
+  const checkText = guarded(async (d, raw) => { const { text, sealed, foreign } = await unlockText(ctx.event, raw); if (sealed && sealed === foreign && !/#a=/.test(text)) throw new Error('Diese Antworten gehören nicht zu diesem Spieleabend oder wurden nicht vollständig kopiert.'); entries = analyzeBatch(ctx.event, pastedEntries(text)); paste = ''; d.refresh(); });
   const fromClipboard = async (d) => {
     let text = '';
     try { text = await navigator.clipboard.readText(); } catch { announce('Bitte füge die Nachricht selbst in das Feld ein.', 'error'); d.element.querySelector('[data-key="paste"]')?.focus(); return; }

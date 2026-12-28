@@ -133,19 +133,15 @@ export function statusOf(event, p) {
 }
 
 const base64 = (v, max) => typeof v === 'string' && v.length <= max && /^[A-Za-z0-9+/_=-]+$/.test(v);
-/** Angaben zur Online-Runde; sie landen in Adressen und Schlüsseln und können aus einer Sicherung stammen */
-function validOnline(o) {
-  if (o === undefined || o === null) return true;
-  return isObject(o) && /^[a-zA-Z0-9]{24}$/.test(o.id) && /^[a-zA-Z0-9]{28}$/.test(o.key) && /^[a-zA-Z0-9]{40}$/.test(o.secret) && Number.isInteger(o.n) && o.n >= 0 && base64(o.pub, 200)
-    && isObject(o.priv) && o.priv.kty === 'EC' && o.priv.crv === 'P-256' && ['x', 'y', 'd'].every((k) => base64(o.priv[k], 60)) && typeof o.published === 'string' && (o.sharedAt === null || isText(o.sharedAt, 40))
-    && Array.isArray(o.seen) && o.seen.every((x) => typeof x === 'string') && Array.isArray(o.waiting) && o.waiting.every((x) => typeof x === 'string' && /^[A-Za-z0-9]+$/.test(x));
-}
+/** Schlüssel der Einladung; können aus einer Sicherung stammen */
+const validInvite = (o) => o === undefined || o === null || (isObject(o) && base64(o.pub, 100) && isObject(o.priv) && o.priv.kty === 'EC' && o.priv.crv === 'P-256' && ['x', 'y', 'd'].every((k) => base64(o.priv[k], 60))
+  && (o.sentAt === null || isText(o.sentAt, 40)) && typeof o.mark === 'string');
 
 /** Strukturprüfung für Wiederherstellung und beschädigten Speicher */
 export function validateEvent(e) {
   try {
     if (!isObject(e) || e.schemaVersion !== 1 || !/^evt_/.test(e.id) || !isText(e.name, LIMITS.eventName)) return false;
-    if (!Array.isArray(e.participants) || e.participants.length > LIMITS.participants || !isObject(e.config) || !isObject(e.gameSettings) || !validOnline(e.online)) return false;
+    if (!Array.isArray(e.participants) || e.participants.length > LIMITS.participants || !isObject(e.config) || !isObject(e.gameSettings) || !validInvite(e.invite)) return false;
     if (!e.participants.every((p) => /^pt_/.test(p.id) && isText(p.name, LIMITS.name) && /^(#[0-9A-Fa-f]{6}|hsl\([\d.]+ [\d.]+% [\d.]+%\))$/.test(p.color))) return false;
     if (new Set(e.participants.map((p) => p.id)).size !== e.participants.length) return false;
     const c = e.config;

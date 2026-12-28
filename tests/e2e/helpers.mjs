@@ -13,25 +13,31 @@ if (!existsSync(MAIN) || !existsSync(join(ROOT, 'tests/output/participant-templa
 export const url = (file) => pathToFileURL(file).href;
 export const tmp = () => mkdtempSync(join(tmpdir(), 'aag-'));
 
+let seedFile;
+const seedPage = () => { if (!seedFile) { seedFile = join(tmp(), 'leer.html'); writeFileSync(seedFile, '<!doctype html><title>leer</title>'); } return seedFile; };
+
 let browser;
-export const launch = async () => (browser ||= await chromium.launch());
-export const shutdown = async () => { await browser?.close(); browser = null; };
+// Versprechen statt Browser merken: sonst starten parallele Aufrufe mehrere Browser
+export const launch = () => (browser ||= chromium.launch());
+export const shutdown = async () => { await (await browser)?.close(); browser = null; };
 
 /** Neuer, vom Netz getrennter Kontext; sammelt Fehler und jede Netzwerkanfrage. */
 export async function open(file = MAIN, { event, library, settings, block, ...options } = {}) {
-  await launch();
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, offline: true, acceptDownloads: true, ...options });
+  const context = await (await launch()).newContext({ viewport: { width: 1280, height: 800 }, offline: true, acceptDownloads: true, ...options });
   const log = { errors: [], requests: [] };
   if (block) await context.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('gesperrt', 'SecurityError'); } }));
-  if (event || library || settings) await context.addInitScript(({ event: e, library: l, settings: s }) => {
-    if (sessionStorage.getItem('seeded')) return;
-    sessionStorage.setItem('seeded', '1');
-    if (e) localStorage.setItem(`aag:v1:event:${e.id}`, JSON.stringify(e));
-    if (l) localStorage.setItem('aag:v1:library', JSON.stringify(l));
-    localStorage.setItem('aag:v1:settings', JSON.stringify({ sound: true, motion: 'auto', textScale: 1, ...(e ? { activeEvent: e.id } : {}), ...s }));
-  }, { event, library, settings });
+  context.setDefaultTimeout(6000);
   const page = await context.newPage();
   watch(page, log);
+  if (event || library || settings) {
+    // Genau einmal einspielen: Ein Init-Skript liefe bei jedem Neuladen erneut und könnte gespeicherte Stände überschreiben.
+    await page.goto(url(seedPage()));
+    await page.evaluate(({ event: e, library: l, settings: s }) => {
+      if (e) localStorage.setItem(`aag:v1:event:${e.id}`, JSON.stringify(e));
+      if (l) localStorage.setItem('aag:v1:library', JSON.stringify(l));
+      localStorage.setItem('aag:v1:settings', JSON.stringify({ sound: true, motion: 'auto', textScale: 1, ...(e ? { activeEvent: e.id } : {}), ...s }));
+    }, { event, library, settings });
+  }
   await page.goto(url(file));
   return { context, page, log };
 }

@@ -33,8 +33,13 @@ export function gameSetupView(ctx) {
 function showReveal() {
   const stage = document.querySelector('.stage'); const box = stage?.querySelector('.reveal[data-focus]');
   if (!box) return;
-  const top = box.offsetTop - stage.offsetTop;
-  stage.scrollTop = Math.max(0, Math.min(top - 12, top + box.offsetHeight + 16 - stage.clientHeight));
+  // In niedrigen Fenstern scrollt die ganze Spielfläche unter einer festen Fußleiste
+  const game = stage.closest('.game');
+  const whole = getComputedStyle(game).overflowY === 'auto';
+  const scroller = whole ? game : stage;
+  const top = box.offsetTop - (whole ? 0 : stage.offsetTop);
+  const room = scroller.clientHeight - (whole ? game.querySelector('.g-foot').offsetHeight : 0);
+  scroller.scrollTop = Math.max(0, Math.min(top - 12, top + box.offsetHeight + 16 - room));
 }
 
 /* ---------- Spielfläche ---------- */
@@ -60,7 +65,7 @@ export function gameView(ctx) {
     if (now === 'review') ctx.go('rueckblick');
     else document.querySelector('[data-focus]')?.focus({ preventScroll: true });
     // Auflösung sichtbar machen, auch wenn sie auf kleinen Bildschirmen unter dem Rand beginnt
-    if (type === 'reveal') showReveal(); else document.querySelector('.stage')?.scrollTo(0, 0);
+    if (type === 'reveal') showReveal(); else { document.querySelector('.stage')?.scrollTo(0, 0); document.querySelector('.game')?.scrollTo(0, 0); }
     return true;
   };
 
@@ -197,9 +202,10 @@ export function gameView(ctx) {
   }
   function specialDialog() {
     const av = availability(e, ctx.catalog(), s);
+    const swappable = s.phase === 'revealed' || s.history.some((x) => x.result === 'played' && x.card.subjectIds?.length);
     const run = (payload) => { d.close(); if (!does('special', payload, 'special')) announce('Diese Runde ist gerade nicht möglich.', 'error'); };
     const d = openDialog({ title: 'Runde wählen', wide: true, body: [h('p', { class: 'hint' }, 'Eine noch verdeckte Karte wird dabei übersprungen.'), h('h3', null, 'Rundentypen'), h('div', { class: 'menu-list two' }, Object.entries(MODULES).map(([id, m]) => h('button', { type: 'button', class: 'home-link', disabled: !av.byModule[id], key: `sp-${id}`, onClick: () => run({ module: id }) }, icon(m.icon, 24), h('span', null, h('strong', null, m.name), h('span', null, av.byModule[id] ? m.hint : whyUnavailable(e, id)))))),
-      h('h3', null, 'Aktionskarten'), h('div', { class: 'menu-list two' }, Object.entries(ACTIONS).map(([id, a]) => h('button', { type: 'button', class: 'home-link', key: `sa-${id}`, onClick: () => run({ action: id }) }, icon('spark', 24), h('span', null, h('strong', null, a.name), h('span', null, a.hint)))))] });
+      h('h3', null, 'Aktionskarten'), h('div', { class: 'menu-list two' }, Object.entries(ACTIONS).map(([id, a]) => h('button', { type: 'button', class: 'home-link', disabled: id === 'role_swap' && !swappable, key: `sa-${id}`, onClick: () => run({ action: id }) }, icon('spark', 24), h('span', null, h('strong', null, a.name), h('span', null, id === 'role_swap' && !swappable ? 'Geht, sobald die erste Personenkarte gespielt ist.' : a.hint)))))] });
   }
   function menu() {
     const full = document.fullscreenElement;

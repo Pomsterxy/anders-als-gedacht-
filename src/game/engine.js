@@ -187,9 +187,11 @@ function drawAction(event, s, rng, av, catalog, forced) {
 /* ---------- Nächste Karte ---------- */
 function pickCard(event, s, rng, av, options) {
   const g = event.gameSettings;
+  // Gewicht 0 schaltet einen Typ in der Mischung ab. Wer ihn im Menü ausdrücklich wählt, bekommt ihn trotzdem.
+  const wanted = (type) => options.onlyTalk || options.module === type || (g.roundWeights[type] || 0) > 0;
   const talkCards = [
-    ...(options.onlyTalk || (g.roundWeights.spontaneous || 0) > 0 ? av.pool.filter((q) => q.eligibleModules.includes('spontaneous')) : []).map(fromQuestion),
-    ...(event.participants.length >= 3 && (options.onlyTalk || (g.roundWeights.who || 0) > 0) ? av.pool.filter((q) => q.spontaneousKind === 'who') : []).map(fromQuestion),
+    ...(wanted('spontaneous') ? av.pool.filter((q) => q.eligibleModules.includes('spontaneous')) : []).map(fromQuestion),
+    ...(event.participants.length >= 3 && (wanted('who')) ? av.pool.filter((q) => q.spontaneousKind === 'who') : []).map(fromQuestion),
     ...av.custom.map(fromCustom),
   ];
   let cards = options.onlyTalk ? talkCards : [...av.prepared.filter((c) => !c.subjectIds.some((id) => event.participants.find((p) => p.id === id)?.away)), ...talkCards];

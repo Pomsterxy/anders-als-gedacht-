@@ -244,3 +244,13 @@ test('T49 Vierzig Personen mit je 30 Fragen bleiben flott', () => {
 });
 
 test('Übergangstabelle deckt alle Zustände ab', () => { for (const s of ['none', 'hidden', 'hint', 'revealed', 'spontaneous', 'history', 'choose', 'limit', 'exhausted', 'paused', 'review']) assert.ok(TRANSITIONS[s]); });
+
+test('T30 Jeder als verfügbar gezeigte Rundentyp lässt sich auch bei Gewicht 0 ausdrücklich wählen', () => {
+  let e = readyEvent(4, { count: 12, distribution: 'identical' });
+  for (const k of Object.keys(e.gameSettings.roundWeights)) e.gameSettings.roundWeights[k] = 0;
+  Object.assign(e.gameSettings, { actionEvery: 0 }); e.gameSettings.roundWeights.classic = 10;
+  e = act(e, catalog, 'start', {}, 1000);
+  const open = Object.entries(availability(e, catalog).byModule).filter(([, n]) => n > 0).map(([id]) => id);
+  assert.ok(open.includes('spontaneous') && open.includes('who'));
+  for (const id of open) assert.equal(act(e, catalog, 'special', { module: id }, 9000).session.current.module, id);
+});

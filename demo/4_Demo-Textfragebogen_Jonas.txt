@@ -1,0 +1,118 @@
+ANDERS ALS GEDACHT – Wie gut kennst du deine Freunde wirklich?
+Textfragebogen für Jonas · Demo-Abend
+
+So geht es:
+• Schreibe deine Antwort hinter „Antwort:“. Eine Begründung ist freiwillig.
+• Überspringen: Feld leer lassen oder nur - eintragen. Frühere Antwort zurücknehmen: ZURÜCKGEZOGEN eintragen.
+• Zeilen mit doppelten eckigen Klammern bitte nicht verändern.
+• Beginnt eine eigene Zeile mit [[, „Antwort:“, „Begründung:“ oder \, setze einen \ davor.
+• Schickst du später eine geänderte Fassung, erhöhe die Zahl bei FASSUNG um 1.
+• Ersatzfragen und persönliche Themensperren gibt es nur in der HTML-Datei. Hier lässt du Fragen einfach aus.
+• Der Text ist nicht verschlüsselt. Behandle ihn vertraulich.
+
+[[AAG-TEXTFRAGEBOGEN 1]]
+[[PAKET: pkg_356091a4c7944d5cf9f09bb1]]
+[[PERSON: pt_ede96db0062f032210f61942]]
+[[ABEND: evt_c6b13776cf1d31f348504306]]
+[[PAKETVERSION: 2]]
+[[FASSUNG: 1]]
+
+[[FRAGE 1: inst_41d76bd8eaf2985526bda1a4]]
+Was ist dein Lieblingsgericht?
+(Freitext: Freitext, höchstens 300 Zeichen · Locker)
+Antwort: 
+Begründung: 
+
+[[FRAGE 2: inst_bc34fd6510aa314e6c7be280]]
+Mit welchen Gegenständen sprichst du gelegentlich?
+(Freitext: Freitext, höchstens 300 Zeichen · Locker)
+Antwort: 
+Begründung: 
+
+[[FRAGE 3: inst_607cdfc1e329ac840b03c369]]
+Welche Warnung sollte auf deiner Verpackung stehen?
+(Freitext: Freitext, höchstens 300 Zeichen · Locker)
+Antwort: 
+Begründung: 
+
+[[FRAGE 4: inst_d3a8a07fc34bcb23ba8fc872]]
+Was erledigst du nur dann, wenn Besuch kommt?
+(Freitext: Freitext, höchstens 300 Zeichen · Locker)
+Antwort: 
+Begründung: 
+
+[[FRAGE 5: inst_9c8f238af93fd3824502d36c]]
+Welchen Gegenstand von heute würdest du Menschen vor fünfhundert Jahren zeigen?
+(Freitext: Freitext, höchstens 300 Zeichen · Locker)
+Antwort: 
+Begründung: 
+
+[[FRAGE 6: inst_a93ef1015db96dec160564f0]]
+Wie pünktlich bist du normalerweise?
+(Skala: Zahl von 1 (Zeit ist nur ein Konzept) bis 10 (Ich warte schon vor der Tür) · Locker)
+Antwort: 
+Begründung: 
+
+[[FRAGE 7: inst_372badbdb069ffab94668fd5]]
+Wie viele ungelesene Bücher stehen ungefähr bei dir herum?
+(Zahl: Zahl von 0 bis 1000, Einheit: Bücher · Locker)
+Antwort: 
+Begründung: 
+
+[[FRAGE 8: inst_8e1569b43bdfc69079f6eedd]]
+Was machst du nach dem Aufwachen meistens zuerst?
+(Einfachauswahl: Eine Nummer eintragen · Locker)
+  1) Aufs Handy schauen
+  2) Direkt aufstehen
+  3) Noch einmal umdrehen
+  4) Kaffee oder Tee machen
+  5) Fenster öffnen
+Antwort: 
+Begründung: 
+
+[[FRAGE 9: inst_d377f2500a6f7862fef9de70]]
+Welche Jahreszeit magst du am liebsten?
+(Einfachauswahl: Eine Nummer eintragen · Locker)
+  1) Frühling
+  2) Sommer
+  3) Herbst
+  4) Winter
+Antwort: 
+Begründung: 
+
+[[FRAGE 10: inst_d954da38ea1818d1c0dbe65f]]
+Würdest du lieber nie wieder Wäsche waschen müssen oder nie wieder einkaufen müssen?
+(Entweder-oder: 1 oder 2 eintragen · Locker)
+  1) Nie wieder Wäsche waschen müssen
+  2) Nie wieder einkaufen müssen
+Antwort: 
+Begründung: 
+
+[[FRAGE 11: inst_e10e7fcf2f0228fc3bba46ac]]
+Welche Hausarbeit ist am erträglichsten? Beginne mit deinem Favoriten.
+(Rangfolge: Alle Nummern in deiner Reihenfolge, mit Komma getrennt · Locker)
+  1) Abwaschen
+  2) Staubsaugen
+  3) Wäsche aufhängen
+  4) Bad putzen
+Antwort: 
+Begründung: 
+
+[[FRAGE 12: inst_38610ccad67f6a166f3cb2c4]]
+Wen aus dieser Runde würdest du zum Kapitän eines Raumschiffs machen?
+(Personenwahl: Eine Nummer eintragen · Locker)
+  1) Mira
+  2) Tobi
+  3) Leyla
+Antwort: 
+Begründung: 
+
+[[ANONYM]]
+Dürfen deine Antworten auch in Runden vorkommen, in denen die anderen raten, von wem sie stammen? (ja oder nein)
+Antwort: 
+
+[[EIGENE FRAGE]]
+Freiwillig: eine Diskussionsfrage für den Spieleabend. Mit dem Eintragen gibst du sie für das Spiel frei.
+Antwort: 
+
+[[ENDE]]

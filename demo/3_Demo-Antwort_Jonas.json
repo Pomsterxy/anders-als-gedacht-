@@ -1,0 +1,120 @@
+{
+  "type": "aag.response",
+  "schemaVersion": 1,
+  "eventId": "evt_c6b13776cf1d31f348504306",
+  "participantId": "pt_ede96db0062f032210f61942",
+  "packageId": "pkg_356091a4c7944d5cf9f09bb1",
+  "assignmentRevision": 2,
+  "responseRevision": 1,
+  "exportedAt": "2026-12-28T14:35:38.758Z",
+  "answers": [
+    {
+      "instanceId": "inst_41d76bd8eaf2985526bda1a4",
+      "questionId": "q_alltag_0001",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": "Kalte Pizza am Morgen danach",
+      "releasedForPlay": true
+    },
+    {
+      "instanceId": "inst_bc34fd6510aa314e6c7be280",
+      "questionId": "q_humor_0013",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": "Mit dem Navi, meistens beleidigt",
+      "releasedForPlay": true
+    },
+    {
+      "instanceId": "inst_607cdfc1e329ac840b03c369",
+      "questionId": "q_humor_0047",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": "Bitte trocken und kühl lagern",
+      "releasedForPlay": true
+    },
+    {
+      "instanceId": "inst_d3a8a07fc34bcb23ba8fc872",
+      "questionId": "q_humor_0063",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": "Staubsaugen",
+      "releasedForPlay": true
+    },
+    {
+      "instanceId": "inst_9c8f238af93fd3824502d36c",
+      "questionId": "q_hypothetisch_0011",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": "Einen Laubbläser, ohne Erklärung",
+      "releasedForPlay": true
+    },
+    {
+      "instanceId": "inst_a93ef1015db96dec160564f0",
+      "questionId": "q_alltag_0052",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": 5,
+      "releasedForPlay": true
+    },
+    {
+      "instanceId": "inst_372badbdb069ffab94668fd5",
+      "questionId": "q_alltag_0043",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": 0,
+      "releasedForPlay": true
+    },
+    {
+      "instanceId": "inst_8e1569b43bdfc69079f6eedd",
+      "questionId": "q_alltag_0015",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": "c",
+      "releasedForPlay": true
+    },
+    {
+      "instanceId": "inst_d377f2500a6f7862fef9de70",
+      "questionId": "q_alltag_0072",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": "b",
+      "releasedForPlay": true
+    },
+    {
+      "instanceId": "inst_d954da38ea1818d1c0dbe65f",
+      "questionId": "q_dilemmata_0004",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": "a",
+      "releasedForPlay": true
+    },
+    {
+      "instanceId": "inst_e10e7fcf2f0228fc3bba46ac",
+      "questionId": "q_alltag_0105",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
+      "releasedForPlay": true
+    },
+    {
+      "instanceId": "inst_38610ccad67f6a166f3cb2c4",
+      "questionId": "q_gruppe_0091",
+      "questionRevision": 1,
+      "status": "answered",
+      "value": "pt_6b39acdfd1851a88c3165627",
+      "releasedForPlay": true
+    }
+  ],
+  "comfort": {
+    "maxIntensity": 3,
+    "excludedCategories": []
+  },
+  "anonymousOk": false,
+  "customDiscussionQuestions": [],
+  "integrity": "1faxhgoc76n"
+}

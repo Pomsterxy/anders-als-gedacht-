@@ -1,6 +1,6 @@
 // Reproduzierbarer Build: erzeugt aus src/ eine einzige, vollständig eigenständige HTML-Datei.
 import { build } from 'esbuild';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { embedJson, PLACEHOLDER } from '../src/participant/template.js';
@@ -54,6 +54,7 @@ const main = page({
 });
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/ANDERS_ALS_GEDACHT.html'), main);
+copyFileSync(join(root, 'docs/manual.md'), join(root, 'dist/BENUTZERANLEITUNG.md'));
 mkdirSync(join(root, 'tests/output'), { recursive: true });
 writeFileSync(join(root, 'tests/output/participant-template.html'), participant);
 console.log(`Hauptdatei ${(main.length / 1024).toFixed(0)} KB, Teilnehmervorlage ${(participant.length / 1024).toFixed(0)} KB`);

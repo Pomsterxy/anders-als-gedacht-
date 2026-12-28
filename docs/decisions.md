@@ -1,0 +1,32 @@
+# Entscheidungen und Annahmen
+
+| Thema | Entscheidung | Grund |
+|---|---|---|
+| Einladungslink | Ersetzt durch persönliche HTML-Dateien | Entscheidung 3 wurde durch 18 und 19 abgelöst |
+| Technik | JavaScript ohne Framework, esbuild nur für den Build | Eine kleine, dauerhaft lauffähige Datei |
+| Speicher | `localStorage` | Unter `file://` einfacher und verlässlicher als IndexedDB |
+| Knopf „Nächste Karte“ | Statt „Nächste Frage“ | Aktionskarten sind keine Fragen |
+| „Wer war das?“ | Frage und Antwort stehen von Anfang an da, nur der Name fehlt | Viele Antworten sind ohne Frage unverständlich |
+| Anonyme Runden | Eigene Zustimmung nötig, keine Angabe zählt als Nein. Ab drei Personen und zwei Zustimmungen | Sonst wäre die Antwort sofort zuzuordnen |
+| Persönliche Grenze | Steht in der Antwortdatei und wirkt still auf Spontankarten. Ohne Rückgabe gilt höchstens Stufe 2 | Die Grenze soll auch im Spiel gelten. Der Fragebogen weist darauf hin |
+| Nicht Freigegebenes | Verlässt das Gerät nicht | Datensparsamkeit |
+| Neues Paket | Macht die alte Datei ungültig | Antworten müssen eindeutig zu Fragen passen |
+| Ältere oder widersprüchliche Fassung | Nur nach ausdrücklicher Bestätigung | Kein stilles Überschreiben |
+| Textfragebogen | Ohne Ersatzfragen und Themensperren | In reinem Text nicht verlässlich umsetzbar, Auslassen geht |
+| Doppelklickschutz | 450 ms und laufende Kartennummer | Verhindert versehentliches Aufdecken |
+| Zeitlimit | Erst nach der laufenden Karte ein Hinweis | Kein Gespräch wird abgebrochen |
+| Dauer beim Ausfüllen | Etwa 0,6 Minuten je Frage | Grobe Schätzung, nicht gemessen |
+| Eigene Gesprächsfragen | Ohne Namen der einreichenden Person | Niemand muss sich zu einer Frage bekennen |
+
+Alle Profilwerte und Vorgaben stehen in `src/core/config.js`.
+
+## Verwendete Ressourcen
+
+| Ressource | Lizenz | Verwendung |
+|---|---|---|
+| Bricolage Grotesque (über `@fontsource-variable/bricolage-grotesque`) | SIL Open Font License 1.1 | Überschriften, in beide HTML-Dateien eingebettet |
+| esbuild | MIT | Nur Build |
+| axe-core | MPL 2.0 | Nur Tests |
+| Playwright | Apache 2.0 | Nur Tests |
+
+Icons, Logo, Geräusche und alle Fragen sind für dieses Projekt entstanden. Der Lizenztext der Schrift liegt in `docs/licenses/`.

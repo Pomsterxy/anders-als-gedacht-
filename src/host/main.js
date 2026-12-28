@@ -19,6 +19,7 @@ import { builtinCatalog, CATEGORY_NAMES } from '../questions/builtin-catalog.js'
 import { answerUrl, decode, decodeInvite, linkInHash, webBase } from '../transfer/link.js';
 import { copyText } from '../transfer/file-io.js';
 import { setupWeb } from './web.js';
+import { keepAwake } from '../ui/awake.js';
 
 const root = document.getElementById('app');
 let ctx = null;
@@ -69,6 +70,7 @@ function render(navigated = false) {
   if (route === 'spielstart' && e.session) { ctx.go(resumeRoute(e)); return; }
   if (route === 'rueckblick' && e.session?.status !== 'finished') { ctx.go(e.session ? 'spiel' : 'abend'); return; }
   document.body.dataset.route = route;
+  keepAwake(route === 'spiel' && e.session.status === 'active');
   if (route !== 'spiel') { stopClock(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
   if (route === 'erfassen') { captureScreen(arg); return; }
   capture = null;

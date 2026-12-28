@@ -77,6 +77,8 @@ export async function answerAll(page, { secret = 'GEHEIM', reason } = {}) {
   const seen = new Set();
   for (let i = 0; i < 60; i += 1) {
     if (await page.getByRole('heading', { name: 'Hast du selbst eine Frage?' }).count()) break;
+    // Wie ein Mensch erst tippen, wenn die Karte liegt
+    await page.evaluate(() => Promise.allSettled(document.getAnimations().map((x) => x.finished)));
     const radios = page.locator('.answers input[type=radio]'); const boxes = page.locator('.answers input[type=checkbox]');
     if (await page.locator('[data-key="a-text"]').count()) { await page.locator('[data-key="a-text"]').fill(`${secret}-${i}`); seen.add('text'); }
     else if (await page.locator('[data-key="a-number"]').count()) { await page.locator('[data-key="a-number"]').fill('3'); const range = (await page.locator('main').innerText()).match(/von (\d+) bis/); if (range) await page.locator('[data-key="a-number"]').fill(range[1]); seen.add('number'); }

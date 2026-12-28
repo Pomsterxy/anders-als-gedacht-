@@ -4,7 +4,7 @@ import { icon, logoMark } from '../ui/icons.js';
 import { announce, button, confirmDialog, guarded, notice, openDialog, radioCards, toggle } from '../ui/components.js';
 import { fileSlug, formatDate, plural } from '../core/utils.js';
 import { createBackup, readBackup } from '../transfer/backup.js';
-import { copyText, download, pickFiles, readFiles } from '../transfer/file-io.js';
+import { copyText, saveFile, pickFiles, readFiles } from '../transfer/file-io.js';
 import { LIMITS } from '../core/schemas.js';
 import { answeredCount } from '../state/event-store.js';
 import { webBase } from '../transfer/link.js';
@@ -50,10 +50,12 @@ export function backupDialog(ctx) {
     ctx.event && toggle(`Spieleabend „${ctx.event.name}“`, scope.event, (v) => { scope.event = v; d.refresh(); }, { key: 'b-event', hint: 'Mit Teilnehmenden, importierten Antworten und Spielstand' }),
     toggle('Fragenbibliothek', scope.library, (v) => { scope.library = v; d.refresh(); }, { key: 'b-lib', hint: 'Eigene und geänderte Fragen, Themen und Favoriten' }),
     scope.event && notice('warn', 'Die Sicherung ist nicht verschlüsselt und enthält persönliche Antworten. Öffne sie nicht in einem Texteditor, wenn du dich überraschen lassen willst.')],
-  actions: (d) => [button('Abbrechen', () => d.close()), button('Speichern', () => {
+  actions: (d) => [button('Abbrechen', () => d.close()), button('Speichern', async () => {
     const text = JSON.stringify(createBackup({ event: scope.event ? ctx.event : null, library: scope.library ? ctx.library : null }));
     const name = `AAG_${fileSlug(scope.event ? ctx.event.name : 'Bibliothek')}_Sicherung_${new Date().toISOString().slice(0, 10)}.json`;
-    if (download(name, text)) { if (scope.event) ctx.ui.backedUp = true; announce('Download der Sicherung gestartet'); d.close(); } else copyText(text).then((ok) => announce(ok ? 'Speichern nicht möglich. Die Sicherung liegt in der Zwischenablage.' : 'Sichern ist in diesem Browser nicht möglich.', ok ? 'ok' : 'error'));
+    const saved = await saveFile(name, text);
+    if (saved === 'cancelled') return;
+    if (saved !== 'failed') { if (scope.event) ctx.ui.backedUp = true; announce(saved === 'shared' ? 'Sicherung übergeben' : 'Download der Sicherung gestartet'); d.close(); } else copyText(text).then((ok) => announce(ok ? 'Speichern nicht möglich. Die Sicherung liegt in der Zwischenablage.' : 'Sichern ist in diesem Browser nicht möglich.', ok ? 'ok' : 'error'));
   }, { kind: 'primary', icon: 'save', disabled: !scope.event && !scope.library })] });
 }
 
@@ -87,7 +89,7 @@ export function helpView(ctx) {
       step(1, 'Abend einrichten', 'Wähle ein Profil, trage Namen ein und lass die Fragen automatisch zusammenstellen. Du siehst nur Zahlen, nicht die Fragen der anderen.'),
       web ? step(2, 'Links verschicken', 'Jede Person bekommt ihren eigenen Link. Mit „Per WhatsApp“ öffnet sich die fertige Nachricht, du wählst nur noch den Chat.') : step(2, 'Dateien verschicken', 'Jede Person bekommt ihre eigene HTML-Datei. Mit „Per WhatsApp“ gibst du sie direkt an den Chat weiter. Andere Wege wie E-Mail gehen auch. Abgeschickt wird erst, wenn du es im Chat tust.'),
       web ? step(3, 'Antworten einfügen', 'Alle schicken dir ihre Antworten als Nachricht zurück. Du kopierst die Nachricht und tippst in der App auf „Antworten einfügen“. Die Antworten bleiben auch für dich verborgen.') : step(3, 'Rückgaben importieren', 'Alle schicken dir ihre Antwortdatei zurück. Du importierst sie gesammelt. Die Antworten bleiben auch für dich verborgen.'),
-      step(4, 'Zusammen spielen', 'Ein Gerät genügt. Eine Karte zeigt, um wen es geht. Ihr ratet laut und deckt dann auf. Es gibt keine Punkte und keine Gewinner.')),
+      step(4, 'Zusammen spielen', 'Dein Handy genügt. Leg es in die Mitte oder gebt es reihum. Eine Karte zeigt, um wen es geht. Ihr ratet laut und deckt dann auf. Es gibt keine Punkte und keine Gewinner.')),
     h('h2', null, web ? 'Wenn der Link bei jemandem nicht klappt' : 'Wenn sich die Datei auf dem Handy nicht bedienen lässt'),
     !web && h('p', null, 'Vorschauen in Messengern, Mail- und Datei-Apps führen HTML oft nicht aus. Das betrifft besonders iPhones. Diese Wege helfen:'),
     h('ul', null, !web && h('li', null, h('strong', null, 'Im Browser öffnen: '), 'Datei auf dem Gerät speichern und mit einem Browser öffnen, am einfachsten an einem Computer.'), h('li', null, h('strong', null, 'Textfragebogen: '), 'In der Vorbereitung bei der Person „Textfragebogen“ wählen. Sie füllt den Text aus und schickt ihn zurück. Du importierst ihn wie eine Datei oder fügst ihn ein.'), h('li', null, h('strong', null, 'Hier antworten: '), 'Die Person antwortet ungestört an deinem Gerät. Danach verschwindet die Eingabe.')),

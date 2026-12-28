@@ -11,13 +11,14 @@ const formats = ['text', 'single_choice', 'multi_choice', 'dilemma', 'scale', 'n
 for (const [w, height] of [[1366, 768], [320, 600]]) {
   test(`alle Antwortformate und Rundentypen darstellbar bei ${w} px`, { timeout: 120000 }, async () => {
     const seen = new Set(); const modules = new Set();
-    await Promise.all(formats.map(async (type) => {
-      const cfg = { count: 6, distribution: 'identical', formats: Object.fromEntries(formats.map((f) => [f, f === type])), minIntensity: 1, maxIntensity: 4 };
+    await Promise.all(formats.map(async (type, n) => {
+      // Feste Startwerte: jeder Lauf prüft dieselben Runden, statt eine Rundenart zufällig auszulassen
+      const cfg = { seed: 100 + n, count: 6, distribution: 'identical', formats: Object.fromEntries(formats.map((f) => [f, f === type])), minIntensity: 1, maxIntensity: 4 };
       let e = createPackages(makeEvent(4, cfg), catalog).event;
       for (const k of Object.keys(e.config.categoryWeights)) e.config.categoryWeights[k] = 10;
       e = importAll(e, e.participants.map((p) => respond(e, p.id).response));
       e.gameSettings.actionEvery = 3; e.gameSettings.cardLimit = 0;
-      e = act(e, catalog, 'start');
+      e = act(e, catalog, 'start', { seed: 200 + n });
       const { page, log, context } = await open(undefined, { event: e, viewport: { width: w, height }, settings: { motion: 'off' } });
       await page.evaluate(() => { location.hash = '#/spiel'; });
       for (let i = 0; i < 34; i += 1) {

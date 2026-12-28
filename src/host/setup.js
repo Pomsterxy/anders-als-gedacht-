@@ -49,9 +49,9 @@ export function setupView(ctx, step) {
       const c = e.config;
       return [h('h1', null, 'Welche Fragen?'),
         h('div', { class: 'segmented', role: 'group', 'aria-label': 'Umfang der Einstellungen' }, button('Einfach', () => { ctx.ui.expert = false; ctx.render(); }, { pressed: !ctx.ui.expert, kind: 'seg' }), button('Experte', () => { ctx.ui.expert = true; ctx.render(); }, { pressed: Boolean(ctx.ui.expert), kind: 'seg' })),
-        h('div', { class: 'panel' }, field('Fragen pro Person', numberInput(c.count, (v) => updateConfig({ count: v }), { min: 1, max: LIMITS.questionsPerPackage, key: 'count', width: '7rem' }), { hint: `Ungefähr ${Math.max(1, Math.round(c.count * 0.6))} Minuten zum Ausfüllen (grobe Schätzung)` }),
+        h('div', { class: 'panel' }, field('Fragen pro Person', numberInput(c.count, (v) => updateConfig({ count: v }), { min: 1, max: LIMITS.questionsPerPackage, key: 'count' }), { hint: `Ungefähr ${Math.max(1, Math.round(c.count * 0.6))} Minuten zum Ausfüllen (grobe Schätzung)` }),
           radioCards('distribution', c.distribution, [{ id: 'mixed', name: 'Gemischt', hint: 'Ein Teil gemeinsam, der Rest persönlich' }, { id: 'identical', name: 'Alle dieselben', hint: 'Ideal für Gruppenvergleiche' }, { id: 'individual', name: 'Alle verschiedene', hint: 'Mehr Abwechslung, keine Gruppenvergleiche' }], (v) => updateConfig({ distribution: v }), { legend: 'Verteilung' }),
-          c.distribution === 'mixed' && field('Anteil gemeinsamer Fragen in Prozent', numberInput(c.sharedPct, (v) => updateConfig({ sharedPct: v }), { min: 0, max: 100, key: 'shared', width: '7rem' }), { hint: `Das sind ${check.shared} von ${c.count} Fragen.` }),
+          c.distribution === 'mixed' && field('Anteil gemeinsamer Fragen in Prozent', numberInput(c.sharedPct, (v) => updateConfig({ sharedPct: v }), { min: 0, max: 100, by: 5, key: 'shared' }), { hint: `Das sind ${check.shared} von ${c.count} Fragen.` }),
           h('h2', { class: 'h3' }, 'Intensität'), intensityFields(c, updateConfig)),
         ctx.ui.expert && [h('h2', null, 'Fragenauswahl'), questionSettings(ctx, c, updateConfig), h('h2', null, 'Spielablauf'), h('p', { class: 'hint' }, 'Diese Werte kannst du auch direkt vor dem Spiel und in jeder Pause ändern.'), gameSettings(ctx, e.gameSettings, updateGame)],
         issues(), nav(() => go(2), () => go(4))];

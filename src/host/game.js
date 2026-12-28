@@ -1,4 +1,5 @@
 // Spielvorbereitung, Spielfläche und Rückblick
+import { webBase } from '../transfer/link.js';
 import { cardBurst } from '../ui/motion.js';
 import { h } from '../ui/dom.js';
 import { icon, logoMark } from '../ui/icons.js';
@@ -179,7 +180,7 @@ export function gameView(ctx) {
   function pausePanel() {
     const missing = e.participants.filter((p) => !e.responses[p.id] && p.packageId);
     return h('div', { class: 'g-panel' }, h('h1', { tabindex: '-1', 'data-focus': true }, 'Pause'), h('p', { class: 'lead' }, `${plural(played, 'Karte', 'Karten')} gespielt. Die Spielzeit steht.`),
-      h('div', { class: 'stack' }, button('Weiterspielen', () => does('resume'), { kind: 'yellow', size: 'xl', icon: 'play', key: 'main' }), button('Rückgaben importieren', () => importDialog(ctx), { kind: 'dark', size: 'lg', icon: 'upload' }),
+      h('div', { class: 'stack' }, button('Weiterspielen', () => does('resume'), { kind: 'yellow', size: 'xl', icon: 'play', key: 'main' }), button(webBase() ? 'Antworten einfügen' : 'Rückgaben importieren', () => importDialog(ctx), { kind: 'dark', size: 'lg', icon: 'upload' }),
         missing.length > 0 && button('Jemand möchte hier antworten', () => captureChooser(), { kind: 'dark', size: 'lg', icon: 'lock' }), button('Mischung anpassen', mixDialog, { kind: 'dark', size: 'lg', icon: 'sliders' }), button('Vorbereitung öffnen', () => ctx.go('abend'), { kind: 'dark', size: 'lg', icon: 'group' }), button('Sicherung speichern', () => backupDialog(ctx), { kind: 'dark', size: 'lg', icon: 'save' }), button('Spiel beenden', finishGame, { kind: 'dark', size: 'lg', icon: 'flag' })));
   }
 

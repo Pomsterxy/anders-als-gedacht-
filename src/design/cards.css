@@ -37,6 +37,23 @@
   .top nav a[aria-current], body[data-route=start] .top nav a[aria-current] { color: #4F3596; background: var(--tint); } body[data-route=start] .top nav a:hover { background: var(--tint); } body[data-route=start] .top nav :focus-visible { outline-color: var(--focus); }
   .brand span { display: inline; } .page, .home { padding-bottom: 120px; }
 }
+
+/* Zahlen mit Plus und Minus */
+.stepper-input { display: flex; gap: 8px; align-items: center; } .stepper-input input { width: 5.2rem; flex: none; text-align: center; font-weight: 650; -moz-appearance: textfield; appearance: textfield; } .stepper-input input::-webkit-inner-spin-button { display: none; } .stepper-input .btn { background: #fff; border-color: #A79BC0; min-height: 48px; width: 48px; }
+
+/* Handy ist das Hauptgerät: kompakt, wichtigste Aktion immer in Daumennähe */
+.btn, .g-card, .answer, .top nav a, summary, .avatar { -webkit-user-select: none; user-select: none; } .btn, .top nav a { -webkit-touch-callout: none; }
+body[data-route=spiel] { overscroll-behavior: none; } .g-foot > .btn { white-space: nowrap; }
+.q-tools { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .q-tools .btn { flex-direction: column; gap: 3px; font-size: .94rem; padding-inline: .2em; min-height: 56px; }
+@media (max-width: 760px) {
+  body:is([data-route=einrichten], [data-route=spielstart]) .top nav { display: none; } body:is([data-route=einrichten], [data-route=spielstart]) .page { padding-bottom: 24px; }
+  body:is([data-route=einrichten], [data-route=spielstart]) .wizard-nav { position: sticky; bottom: 0; z-index: 5; margin: 0 -20px -24px; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); flex-wrap: nowrap; } .wizard-nav > span:empty { display: none; }
+  .profile { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; padding: 16px; gap: 3px 14px; } .profile > * { grid-column: 2; } .profile > .icon { grid-column: 1; grid-row: 1 / span 4; align-self: start; margin-top: 2px; }
+  .person.is-ready > .hint { display: none; } .person { padding: 14px; }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; } .chips .btn { justify-content: flex-start; padding-inline: .7em; }
+  .search-row .btn, .list-head > div .btn { flex: 1 1 40%; font-size: .94rem; padding-inline: .5em; } .list-head > div { width: 100%; }
+  .lib li { padding-inline: 4px; gap: 0; } .lib-check { width: 42px; } .lib-main { padding-inline: 6px; }
+}
 /* Beim Tippen auf Touchgeräten gehört der Platz der Tastatur */
 @media (max-width: 760px) and (pointer: coarse) { body:has(main :is(input[type=text], input[type=search], textarea):focus) .top nav { visibility: hidden; } }
 

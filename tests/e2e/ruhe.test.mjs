@@ -74,7 +74,7 @@ test('Handy: Navigation unten verdeckt am Seitenende nichts', async () => {
   const { page } = await open(undefined, { event, viewport: { width: 390, height: 700 } });
   for (const path of ['start', 'abend', 'bibliothek', 'hilfe', 'einrichten/2', 'spielstart']) {
     await go(page, path); await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    const [last, nav] = await page.evaluate(() => [Math.max(...[...document.querySelectorAll('main button, main p, main input')].filter((x) => x.checkVisibility()).map((x) => x.getBoundingClientRect().bottom)), document.querySelector('.top nav').getBoundingClientRect().top]);
+    const [last, nav] = await page.evaluate(() => [Math.max(...[...document.querySelectorAll('main button, main p, main input')].filter((x) => x.checkVisibility() && !x.closest('.wizard-nav')).map((x) => x.getBoundingClientRect().bottom)), [...document.querySelectorAll('.top nav, .wizard-nav')].find((x) => x.checkVisibility()).getBoundingClientRect().top]);
     assert.ok(last <= nav, `${path}: ${last} > ${nav}`);
   }
 });

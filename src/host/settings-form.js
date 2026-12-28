@@ -1,14 +1,17 @@
 // Gemeinsame Formulare: Fragenauswahl (Experte) und Spielmischung.
 import { h } from '../ui/dom.js';
-import { field, radioCards, toggle } from '../ui/components.js';
+import { button, field, radioCards, toggle } from '../ui/components.js';
 import { ANSWER_TYPES, INTENSITIES, MODULES } from '../core/schemas.js';
 import { ACTIONS, ORDERS, PARTICIPATION } from '../core/config.js';
 import { whyUnavailable } from '../game/engine.js';
 
-export function numberInput(value, onChange, { min, max, key, step = 1, width }) {
-  const input = h('input', { type: 'number', inputmode: 'numeric', min, max, step, value, key, style: width ? { width } : {},
+export function numberInput(value, onChange, { min, max, key, step = 1, by = 1 }) {
+  const input = h('input', { type: 'number', inputmode: 'numeric', min, max, step, value, key,
     onChange: (e) => { const n = Math.round(Number(e.target.value)); const ok = e.target.value !== '' && Number.isFinite(n); const v = ok ? Math.min(max, Math.max(min, n)) : value; e.target.value = v; onChange(v); } });
-  return input;
+  const move = (d) => button(`${by} ${d < 0 ? 'weniger' : 'mehr'}`, () => { const n = Math.min(max, Math.max(min, (Number(input.value) || 0) + d * by)); input.value = n; onChange(n); }, { icon: d < 0 ? 'minus' : 'plus', iconOnly: true, key: `${key}-${d < 0 ? 'minus' : 'plus'}` });
+  const box = h('div', { class: 'stepper-input' }, move(-1), input, move(1));
+  box.control = input;
+  return box;
 }
 
 /** Regler mit relativem Gewicht; zeigt den daraus entstehenden Anteil. */
@@ -60,6 +63,6 @@ export function gameSettings(ctx, g, update, { availability = null } = {}) {
 }
 
 export function limitFields(g, update) {
-  return h('div', { class: 'row' }, field('Zeitlimit in Minuten', numberInput(g.timeLimitMin, (v) => update({ timeLimitMin: v }), { min: 0, max: 1440, key: 'limit-time' }), { hint: '0 bedeutet: ohne Limit' }),
-    field('Kartenlimit', numberInput(g.cardLimit, (v) => update({ cardLimit: v }), { min: 0, max: 2000, key: 'limit-cards' }), { hint: 'Am Limit fragt die App nach. Sie beendet nichts von selbst.' }));
+  return h('div', { class: 'row' }, field('Zeitlimit in Minuten', numberInput(g.timeLimitMin, (v) => update({ timeLimitMin: v }), { min: 0, by: 15, max: 1440, key: 'limit-time' }), { hint: '0 bedeutet: ohne Limit' }),
+    field('Kartenlimit', numberInput(g.cardLimit, (v) => update({ cardLimit: v }), { min: 0, max: 2000, by: 5, key: 'limit-cards' }), { hint: 'Am Limit fragt die App nach. Sie beendet nichts von selbst.' }));
 }

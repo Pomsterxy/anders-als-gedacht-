@@ -135,5 +135,5 @@ export function describeAnswer(q, value, nameOf = () => '') {
 }
 
 // „1 Minute“ statt „1 Minuten“. Unbekannte, selbst angelegte Einheiten bleiben, wie sie sind.
-const SINGULAR = { Stunden: 'Stunde', Pflanzen: 'Pflanze', Bücher: 'Buch', Tage: 'Tag', Tabs: 'Tab', Minuten: 'Minute', Gläser: 'Glas', Jahre: 'Jahr', Abende: 'Abend', Menschen: 'Mensch', Länder: 'Land', Umzüge: 'Umzug', Wochen: 'Woche', Monate: 'Monat', Personen: 'Person', Filme: 'Film', Tassen: 'Tasse' };
+const SINGULAR = { Stunden: 'Stunde', Pflanzen: 'Pflanze', Bücher: 'Buch', Tage: 'Tag', Tabs: 'Tab', Minuten: 'Minute', Gläser: 'Glas', Jahre: 'Jahr', Abende: 'Abend', Menschen: 'Mensch', Länder: 'Land', Umzüge: 'Umzug', Wochen: 'Woche', Monate: 'Monat', Personen: 'Person', Filme: 'Film', Tassen: 'Tasse', Fotos: 'Foto', Hobbys: 'Hobby', Orte: 'Ort', Listen: 'Liste' };
 export const unitFor = (value, unit) => (value === 1 && Object.hasOwn(SINGULAR, unit) ? SINGULAR[unit] : unit);

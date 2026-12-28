@@ -29,3 +29,12 @@ Der Zeilenanfang besteht aus Format, Intensität (1–4), optional `!` und optio
 **Neue Fragen immer ans Ende einer Datei anhängen.** Die Kennungen werden durchgezählt. Danach `npm run build` und `npm run test:unit` ausführen: Der Test findet doppelte, ähnliche und ungültige Fragen.
 
 Ohne Programmieren geht es in der App unter **Fragen → Neue Frage**.
+
+## Fragenbibliothek aus der Tabelle
+
+1.192 weitere Fragen stammen aus `data/AAG_Fragenbibliothek_1200.xlsx`. Änderungen gehören in die Tabelle, danach `python3 scripts/import-bibliothek.py` (braucht `openpyxl`) und `npm run build` ausführen. `src/questions/catalog/bibliothek.js` wird dabei neu erzeugt.
+
+- Die IDs beginnen mit `q_bib_`, weil die IDs der Tabelle im Bestand schon vergeben waren.
+- Acht Fragen fehlen, weil es sie inhaltsgleich schon gab. Sie stehen im Skript unter `SAME_AS_EXISTING`.
+- Spieltexte wie „Was hat {person} geantwortet? …“ entfallen. Die App zeigt solche Fragen in ihrer Standarddarstellung.
+- Ein Gruppenvergleich ist nur bei Auswahl, Skala, Zahl, Rangfolge und Personenwahl möglich, nicht bei Freitext.

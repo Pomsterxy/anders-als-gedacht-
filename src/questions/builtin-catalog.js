@@ -11,6 +11,7 @@ import werte from './catalog/werte.js';
 import zukunft from './catalog/zukunft.js';
 import gefuehle from './catalog/gefuehle.js';
 import gruppe from './catalog/gruppe.js';
+import bibliothek from './catalog/bibliothek.js';
 import { modulesFor } from '../core/schemas.js';
 
 const SOURCES = { alltag, humor, dilemmata, hypothetisch, persoenlichkeit, freundschaft, kindheit, reisen, werte, zukunft, gefuehle, gruppe };
@@ -99,6 +100,31 @@ export function parseCatalog(category, source) {
   return { questions, subcategories };
 }
 
+const sameName = (a, b) => a.replace('&', 'und').toLowerCase() === b.replace('&', 'und').toLowerCase();
+
+/** Übernimmt die Fragenbibliothek aus der Tabelle. Gleichnamige Unterthemen werden zusammengelegt. */
+export function addLibrary(rows, categories) {
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  return rows.map((r) => {
+    const subs = byId.get(r.category).subcategories;
+    let sub = subs.find((s) => sameName(s.name, r.sub));
+    if (!sub) { sub = { id: r.subId, name: r.sub }; subs.push(sub); }
+    const q = {
+      id: r.id, revision: 1, category: r.category, subcategory: sub.id, intensity: r.intensity, tags: r.tags,
+      promptSelf: r.prompt, promptGameTemplate: r.game || '', answerType: r.type, context: r.spontaneous ? 'spontaneous' : 'prepared',
+      allowReason: !r.spontaneous, discussionPrompt: r.talk || '', semanticGroup: r.id, active: r.active !== false, origin: 'built_in',
+    };
+    if (r.spontaneous) q.spontaneousKind = r.spontaneous;
+    if (r.options) q.options = r.options.map((label, i) => ({ id: OPTION_IDS[i], label }));
+    if (r.type === 'text') { q.maxLength = q.intensity >= 3 ? 800 : 300; q.multiline = q.intensity >= 2; }
+    if (r.type === 'multi_choice') { q.minSelect = 1; q.maxSelect = q.options.length; }
+    if (r.type === 'scale') { q.min = 1; q.max = 10; q.step = 1; [q.minLabel, q.maxLabel] = r.labels; }
+    if (r.type === 'number') { [q.min, q.max] = r.range; q.unit = r.unit; q.integer = true; }
+    q.eligibleModules = modulesFor(q).filter((m) => m !== 'anonymous' || r.anonymous);
+    return q;
+  });
+}
+
 let cache;
 /** Liefert { questions, categories } des unveränderlichen Originalbestands. */
 export function builtinCatalog() {
@@ -110,6 +136,7 @@ export function builtinCatalog() {
       questions.push(...parsed.questions);
       categories.push({ id, name: CATEGORY_NAMES[id], subcategories: parsed.subcategories, origin: 'built_in' });
     }
+    questions.push(...addLibrary(bibliothek, categories));
     cache = { questions, categories };
   }
   return cache;

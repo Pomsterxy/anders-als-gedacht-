@@ -11,7 +11,7 @@ Stand: 28. Dezember 2026, Version 1.0.0. Geprüft wurde die gebaute Datei `dist/
 | Echte Smartphones, Tablets, Fernseher | nicht getestet, siehe [Geräteplan](device-test-plan.md) |
 | Echte Screenreader | nicht getestet |
 
-Automatisch laufen 46 Logiktests (`tests/unit`) und 33 Browsertests (`tests/e2e`).
+Automatisch laufen 47 Logiktests (`tests/unit`) und 33 Browsertests (`tests/e2e`).
 
 ## Abnahmetests
 

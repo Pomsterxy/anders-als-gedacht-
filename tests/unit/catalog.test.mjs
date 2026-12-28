@@ -30,6 +30,18 @@ test('T40 Katalog: keine wortgleichen Fragen, keine Platzhalter, keine sehr ähn
   assert.deepEqual(close.map((p) => `${p.a.promptSelf} <> ${p.b.promptSelf}`), []);
 });
 
+test('T40 Fragenbibliothek aus der Tabelle: vollständig, richtig zugeordnet, ohne mechanische Spieltexte', () => {
+  const lib = questions.filter((q) => q.id.startsWith('q_bib_'));
+  assert.equal(lib.length, 1192); assert.equal(questions.length, 2393);
+  const subs = new Map(categories.map((c) => [c.id, c.subcategories.map((s) => s.id)]));
+  for (const c of categories) { assert.equal(new Set(subs.get(c.id)).size, c.subcategories.length, c.id); assert.equal(new Set(c.subcategories.map((s) => s.name.replace('&', 'und').toLowerCase())).size, c.subcategories.length, c.id); }
+  for (const q of lib) { assert.ok(subs.get(q.category).includes(q.subcategory), q.id); assert.doesNotMatch(q.promptGameTemplate, /^Was hat \{person\} geantwortet/); }
+  const by = (t) => lib.filter((q) => q.answerType === t).length;
+  assert.deepEqual(['text', 'dilemma', 'scale', 'single_choice', 'ranking', 'person', 'number', 'multi_choice', 'none'].map(by), [729, 157, 57, 39, 18, 13, 12, 7, 160]);
+  const tea = lib.find((q) => q.id === 'q_bib_alltag_0008');
+  assert.deepEqual(tea.options.map((o) => o.label), ['Kaffee', 'Tee', 'Wasser', 'Saft', 'Etwas anderes']);
+});
+
 test('T41 Suche, Filter, Editor, Version, Favorit, Duplikat, Massenbearbeitung, Wiederherstellung', () => {
   let lib = L.emptyLibrary();
   assert.equal(L.filterQuestions(questions, { text: 'warm duschen spülmaschine' }).length, 1);

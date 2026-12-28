@@ -1,0 +1,21 @@
+// Eigene, einheitlich gezeichnete Icons (24er Raster, runde Enden).
+import { h } from './dom.js';
+const P = {
+  question: 'M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.01', exclaim: 'M12 5v9M12 18.5v.01', split: 'M12 20v-7M12 13 5 6M12 13l7-7M5 10V6h4M15 6h4v4',
+  scale: 'M3 14h18M6 14v-3M10 14v-5M14 14v-3M18 14v-5', mask: 'M3 8c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0 0 6-2.5 9-5 9-2 0-3-2-4-2s-2 2-4 2c-2.500 0-5-3-5-9ZM7.500 11h2M14.500 11h2',
+  group: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 5.500a3 3 0 0 1 0 5.500M17.500 14.500c2.200.8 3.500 2.900 3.500 5.500', point: 'M9 12V5.500a1.500 1.500 0 0 1 3 0V11l5.500 1.200c1.500.4 2 1.300 1.800 2.800l-.6 3c-.3 1.800-1.400 3-3.200 3H12c-1.500 0-2.500-.6-3.300-1.800L5 14.500c-.8-1.500 1-2.600 2.200-1.500L9 14.500',
+  bolt: 'M13 3 5 13.500h6L10 21l9-11h-6.500L13 3Z', pen: 'M4 20l1-4L16 5l3 3L8 19l-4 1ZM14 7l3 3', spark: 'M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3', cup: 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9ZM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8 3v3M12 3v3',
+  moon: 'M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z', sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', check: 'M5 12.500l4.500 4.500L19 7.500', x: 'M6 6l12 12M18 6 6 18',
+  back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', up: 'M5 15l7-7 7 7', down: 'M5 9l7 7 7-7', skip: 'M5 5l8 7-8 7V5ZM18 5v14', swap: 'M4 9h14l-4-4M20 15H6l4 4', list: 'M8 6h12M8 12h12M8 18h12M4 6v.01M4 12v.01M4 18v.01', eye: 'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+  bulb: 'M9 18h6M10 21h4M8.500 15c-1.500-1.200-2.500-3-2.500-5a6 6 0 1 1 12 0c0 2-1 3.800-2.500 5v0h-7Z', pause: 'M8 5v14M16 5v14', play: 'M7 4.500 19 12 7 19.500v-15Z', menu: 'M4 7h16M4 12h16M4 17h16', dots: 'M5 12v.01M12 12v.01M19 12v.01', download: 'M12 4v11M7 11l5 5 5-5M4 20h16', upload: 'M12 16V5M7 9l5-5 5 5M4 20h16', copy: 'M9 9h11v11H9zM15 9V4H4v11h5',
+  share: 'M12 15V4M8 7.500 12 3.500l4 4M6 11H5v9h14v-9h-1', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5', star: 'M12 4l2.500 5.200 5.500.800-4 4 1 5.700L12 17l-5 2.700 1-5.700-4-4 5.500-.800L12 4Z', search: 'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13ZM15.500 15.500 20 20', book: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4ZM5 17a3 3 0 0 1 3-3h11', help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM9.700 9.500a2.400 2.400 0 1 1 3.500 2.100c-.8.4-1.200.9-1.200 1.900M12 16.700v.01',
+  sound: 'M4 10v4h3l5 4V6l-5 4H4ZM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11', mute: 'M4 10v4h3l5 4V6l-5 4H4ZM16 10l4 4M20 10l-4 4', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', lock: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3', warn: 'M12 4 2.500 20h19L12 4ZM12 10v5M12 17.500v.01', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2', home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4v-9Z', save: 'M5 4h11l3 3v13H5V4ZM8 4v5h7V4M8 20v-6h8v6', undo: 'M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3', pin: 'M9 4h6l-1 6 3 3H7l3-3-1-6ZM12 13v7', flag: 'M5 21V4h12l-2 4 2 4H5', chat: 'M4 5h16v11H11l-5 4v-4H4V5Z',
+};
+export const icon = (name, size = 24) => h('svg', { viewBox: '0 0 24 24', width: size, height: size, class: 'icon', 'aria-hidden': 'true', focusable: 'false', style: name === 'dots' ? { 'stroke-width': 4 } : {} }, h('path', { d: P[name] || P.question }));
+
+/** Bildmarke: zwei versetzte Karten, Frage und Ausruf */
+export function logoMark(size = 40) {
+  return h('svg', { viewBox: '0 0 64 64', width: size, height: size, 'aria-hidden': 'true', class: 'logo-mark' },
+    h('g', { transform: 'rotate(10 40 34)' }, h('rect', { x: 26, y: 12, width: 28, height: 42, rx: 6, fill: '#FFC857' }), h('path', { d: 'M40 22v14M40 43.500v.01', stroke: '#30204E', 'stroke-width': 6, 'stroke-linecap': 'round', fill: 'none' })),
+    h('g', { transform: 'rotate(-9 24 32)' }, h('rect', { x: 9, y: 10, width: 29, height: 43, rx: 6, fill: '#8062D4', stroke: '#20172F', 'stroke-width': 2.5 }), h('path', { d: 'M18 25.500a5.500 5.500 0 1 1 8.200 4.800c-2 1.200-2.700 2.200-2.700 4.700M23.500 42.500v.01', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none' })));
+}

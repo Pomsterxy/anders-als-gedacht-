@@ -1,4 +1,5 @@
 // Winzige DOM-Schicht. Texte landen ausschließlich in Textknoten, nie in innerHTML.
+import { acknowledge } from './motion.js';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const SVG_TAGS = new Set(['svg', 'path', 'circle', 'rect', 'g', 'text', 'line']);
 
@@ -25,17 +26,28 @@ function append(el, children) {
   }
 }
 
+/** Fokus nach dem Neuzeichnen zurückgeben. Auf Touchgeräten nicht an Auswahlmenüs: iOS klappt sie dadurch wieder auf. */
+export function refocus(el) {
+  if (!el || (el.matches('select, input[type=date]') && window.matchMedia('(pointer: coarse)').matches)) return false;
+  el.focus({ preventScroll: true });
+  return true;
+}
+
 /** Ersetzt den Inhalt und stellt Fokus, Cursor und Scrollposition über data-key wieder her. */
 export function mount(root, ...content) {
   const active = document.activeElement;
   const key = root.contains(active) ? active.closest('[data-key]')?.dataset.key : null;
   const sel = key && 'selectionStart' in active ? [active.selectionStart, active.selectionEnd] : null;
   const y = window.scrollY;
+  // Höhe halten, damit die Seite beim Austausch nicht zusammenfällt und nach oben springt
+  root.style.minHeight = `${root.offsetHeight}px`;
   root.replaceChildren();
   append(root, content);
+  root.style.minHeight = '';
+  acknowledge(root);
   if (key) {
     const again = root.querySelector(`[data-key="${CSS.escape(key)}"]`);
-    if (again) { again.focus({ preventScroll: true }); if (sel) try { again.setSelectionRange(...sel); } catch { /* kein Textfeld */ } }
+    if (refocus(again)) { if (sel) try { again.setSelectionRange(...sel); } catch { /* kein Textfeld */ } }
   }
   if (window.scrollY !== y) window.scrollTo(0, y);
 }

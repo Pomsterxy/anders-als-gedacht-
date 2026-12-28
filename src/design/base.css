@@ -25,8 +25,8 @@ legend { padding: 0; font-weight: 650; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 8px; }
 
 /* Knöpfe */
-.btn { font: 650 1.02rem/1.2 var(--body); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 46px; min-width: 46px; padding: .6em 1.05em; border: 2px solid transparent; border-radius: 13px; background: none; cursor: pointer; text-align: center; transition: background-color .15s, border-color .15s, transform .1s; touch-action: manipulation; }
-.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn { font: 650 1.02rem/1.2 var(--body); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 46px; min-width: 46px; padding: .6em 1.05em; border: 2px solid transparent; border-radius: 13px; background: none; cursor: pointer; text-align: center; transition: background-color .15s, border-color .15s, color .15s, transform .08s, box-shadow .08s; touch-action: manipulation; }
+.btn:not(:disabled, .btn-ghost, .btn-menu, .btn-seg, .btn-outline) { box-shadow: 0 var(--edge, 3px) 0 var(--edge-color, #CFC3E4); } .btn:active:not(:disabled) { transform: translateY(var(--edge, 3px)); box-shadow: 0 0 0 transparent; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .btn-secondary { background: #fff; border-color: #A79BC0; } .btn-secondary:hover:not(:disabled) { border-color: var(--violet); background: var(--tint); }
 .btn-primary { background: var(--violet); color: #fff; } .btn-primary:hover:not(:disabled) { background: #573AA0; }

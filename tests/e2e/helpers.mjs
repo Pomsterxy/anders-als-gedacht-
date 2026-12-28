@@ -59,7 +59,10 @@ export async function choose(page, trigger, files) {
   await c.setFiles(files);
 }
 export const stored = (page) => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('aag:v1:event:')).map((k) => JSON.parse(localStorage[k])));
-export const overflow = (page) => page.evaluate(() => {
+export const overflow = (page) => page.evaluate(async () => {
+  // Endzustand messen, nicht die Karte im Flug; seitliches Scrollen darf auch währenddessen nicht entstehen
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) return 'Seite scrollt während der Bewegung';
+  await Promise.allSettled(document.getAnimations().map((x) => x.finished));
   const w = document.documentElement.clientWidth;
   if (document.documentElement.scrollWidth > w + 1) return `Seite ${document.documentElement.scrollWidth} > ${w}`;
   const bad = [...document.querySelectorAll('body *')].find((el) => { const r = el.getBoundingClientRect(); return r.width > 2 && !el.closest('svg, .hero-cards, .offscreen, .sr, .skip-link') && (r.right > w + 1.5 || r.left < -1.5) && getComputedStyle(el).visibility !== 'hidden'; });
@@ -74,6 +77,8 @@ export async function answerAll(page, { secret = 'GEHEIM', reason } = {}) {
   const seen = new Set();
   for (let i = 0; i < 60; i += 1) {
     if (await page.getByRole('heading', { name: 'Hast du selbst eine Frage?' }).count()) break;
+    // Wie ein Mensch erst tippen, wenn die Karte liegt
+    await page.evaluate(() => Promise.allSettled(document.getAnimations().map((x) => x.finished)));
     const radios = page.locator('.answers input[type=radio]'); const boxes = page.locator('.answers input[type=checkbox]');
     if (await page.locator('[data-key="a-text"]').count()) { await page.locator('[data-key="a-text"]').fill(`${secret}-${i}`); seen.add('text'); }
     else if (await page.locator('[data-key="a-number"]').count()) { await page.locator('[data-key="a-number"]').fill('3'); const range = (await page.locator('main').innerText()).match(/von (\d+) bis/); if (range) await page.locator('[data-key="a-number"]').fill(range[1]); seen.add('number'); }

@@ -7,10 +7,14 @@ import { INTENSITIES, LIMITS } from '../core/schemas.js';
 import { fileSlug, formatDate, plural } from '../core/utils.js';
 import { copyText, download, openWhatsapp, pickFiles, readFiles, sendText, shareable, shareFile } from '../transfer/file-io.js';
 import { answerUrl, encodeAnswers } from '../transfer/link.js';
+import { cardBurst } from '../ui/motion.js';
+
+/** Jedes Thema hat seine eigene Kartenfarbe */
+const CARD_COLORS = { alltag: '#FFC857', humor: '#F39AB9', dilemmata: '#A98EF2', hypothetisch: '#8DBEEA', persoenlichkeit: '#7FD1C7', freundschaft: '#FFAE7A', kindheit: '#F7D98A', reisen: '#6FC3DF', werte: '#B7A5E8', zukunft: '#8FD6A8', gefuehle: '#F2A0A0', gruppe: '#FFC857' };
 import * as D from './draft.js';
 
-/** mode: 'file' (eigene Datei), 'link' (Web-App über persönlichen Link) oder 'host' (Gastgebergerät) */
-export function createParticipantApp(root, pkg, { storage, mode = 'file', initialDraft = null, onDraft, onSubmit, onExit }) {
+/** mode: 'file' (eigene Datei), 'link' (Web-App über einen Link) oder 'host' (Gastgebergerät). submit: schickt Antworten direkt ab. */
+export function createParticipantApp(root, pkg, { storage, mode = 'file', initialDraft = null, onDraft, onSubmit, onExit, submit = null, sent = false, onSwitch = null }) {
   const key = `draft:${pkg.packageId}`;
   const items = D.itemsById(pkg);
   const host = mode === 'host'; const link = mode === 'link';
@@ -20,7 +24,8 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
   let exported = null;
   let timer = null;
   let restored = false;
-  let dirtyExport = false;
+  let dirtyExport = false; let sending = false;
+  let deal = ''; // Richtung, aus der die nächste Karte kommt
 
   if (!host) {
     const saved = storage.read(key);
@@ -44,20 +49,31 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
   window.addEventListener('pagehide', flush);
   window.addEventListener('beforeunload', beforeUnload);
 
+  if (sent && view === 'finish' && D.buildResponse(pkg, draft).draft.revision === draft.revision) { exported = { sent: true }; view = 'done'; }
+
   function set(next, { silent } = {}) { draft = next; dirtyExport = true; persistSoon(); if (!silent) render(); }
-  function go(next) { view = next; partial = null; persist(); render(); focusHeading(root); }
+  function go(next) { view = next; partial = null; persist(); render(); focusHeading(root); if (next === 'done') cardBurst(root.querySelector('.p-hero')); }
   const visible = () => draft.slots.map((s, i) => ({ s, i })).filter((x) => x.s.current);
 
   /* ---------- Rahmen ---------- */
   function shell(content, footer) {
     const p = D.progress(draft);
-    const pct = p.total ? Math.round(((p.answered + p.skipped) / p.total) * 100) : 100;
     return [
       h('header', { class: 'p-head' }, h('div', { class: 'p-brand' }, logoMark(32), h('div', null, h('strong', null, pkg.eventName), h('span', null, `Fragebogen für ${pkg.participantName}`))), status,
-        view !== 'welcome' && h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': p.total, 'aria-valuenow': p.answered + p.skipped, 'aria-label': `${p.answered + p.skipped} von ${p.total} Fragen bearbeitet` }, h('span', { style: { width: `${pct}%` } }))),
+        view !== 'welcome' && h('div', { class: 'deck', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': p.total, 'aria-valuenow': p.answered + p.skipped, 'aria-label': `${p.answered + p.skipped} von ${p.total} Fragen bearbeitet` }, deckCards())),
       h('main', { class: 'p-main', id: 'main' }, content),
       footer && h('footer', { class: 'p-foot' }, footer),
     ];
+  }
+
+  /** Eine kleine Karte pro Frage: beantwortet, ausgelassen, offen; die aktuelle ragt heraus */
+  const cardState = (s, i) => `is-${D.answerOf(draft, s.current).status}${view === 'questions' && i === draft.index ? ' is-now' : ''}`;
+  const deckCards = () => visible().map(({ s, i }) => h('span', { class: cardState(s, i) }));
+  function paintProgress() {
+    const bar = root.querySelector('.deck'); if (!bar) return;
+    const p = D.progress(draft); const n = p.answered + p.skipped;
+    bar.setAttribute('aria-valuenow', n); bar.setAttribute('aria-label', `${n} von ${p.total} Fragen bearbeitet`);
+    visible().forEach(({ s, i }, at) => { if (bar.children[at]) bar.children[at].className = cardState(s, i); });
   }
 
   /* ---------- Begrüßung ---------- */
@@ -82,9 +98,10 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     return shell([
       h('div', { class: 'p-hero' }, h('h1', null, `Hallo ${pkg.participantName}!`), h('p', null, `Bei „${pkg.eventName}“ raten alle, was du geantwortet hast. Dafür brauchen wir deine Antworten auf ${plural(draft.slots.length, 'Frage', 'Fragen')}.`), pkg.deadline && h('p', { class: 'deadline' }, icon('clock', 18), ` Bitte zurück bis ${formatDate(pkg.deadline)}`)),
       h('ul', { class: 'facts' }, h('li', null, icon('skip', 20), 'Du kannst jede Frage überspringen, tauschen oder später zurückziehen.'), h('li', null, icon('eye', 20), host ? 'Deine Antworten erscheinen erst im Spiel, wenn sie bewusst aufgedeckt werden.' : 'Alle hören deine Antworten erst beim Spieleabend.'),
-        h('li', null, icon('lock', 20), host ? 'Danach verschwindet deine Eingabe. Andere Antworten siehst du hier nicht.' : link ? 'Alles bleibt auf deinem Gerät, bis du deine Antworten am Ende selbst verschickst.' : 'Alles bleibt auf deinem Gerät, bis du die Antwortdatei selbst verschickst. Sie ist nicht verschlüsselt.')),
+        h('li', null, icon('lock', 20), host ? 'Danach verschwindet deine Eingabe. Andere Antworten siehst du hier nicht.' : submit ? 'Deine Antworten werden erst abgeschickt, wenn du am Ende darauf tippst. Lesen kann sie nur das Gerät der gastgebenden Person.' : link ? 'Alles bleibt auf deinem Gerät, bis du deine Antworten am Ende selbst verschickst.' : 'Alles bleibt auf deinem Gerät, bis du die Antwortdatei selbst verschickst. Sie ist nicht verschlüsselt.')),
       comfortForm(comfortState, render),
-    ], [button('Los geht’s', () => { saveComfort(comfortState); draft.index = visible()[0]?.i ?? 0; go('questions'); }, { kind: 'primary', size: 'lg', icon: 'next', after: true })]);
+      onSwitch && h('p', null, button(`Ich bin nicht ${pkg.participantName}`, onSwitch, { kind: 'ghost', size: 'sm', icon: 'swap', key: 'switch' })),
+    ], [button('Los geht’s', () => { saveComfort(comfortState); draft.index = visible()[0]?.i ?? 0; deal = 'deal-next'; go('questions'); }, { kind: 'primary', size: 'lg', icon: 'next', after: true })]);
   }
 
   /* ---------- Frage ---------- */
@@ -95,6 +112,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     if (at >= list.length) return go('own');
     if (at < 0) return go('welcome');
     draft.index = list[at].i;
+    deal = delta > 0 ? 'deal-next' : 'deal-back';
     return go('questions');
   }
 
@@ -111,38 +129,42 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
       partial = meta.partial && value === null ? meta.partial : null;
       const was = D.answerOf(draft, id);
       const next = value === null ? D.setAnswer(draft, id, { value: null, status: ['answered', 'withdrawn'].includes(was.status) ? 'withdrawn' : 'unanswered' }) : D.setAnswer(draft, id, { value, status: 'answered' });
-      set(next, { silent: meta.silent });
-      if (meta.silent) paintFoot();
+      set(next, { silent: true });
+      if (tag) tag.style.visibility = value === null ? '' : 'hidden';
+      paintFoot(); paintProgress();
     };
+    const tag = ['skipped', 'withdrawn'].includes(a.status) ? h('span', { class: 'tag' }, a.status === 'skipped' ? 'übersprungen' : 'zurückgezogen') : null;
     const nextButton = () => { const now = D.answerOf(draft, id).status; return button(pos === list.length ? 'Zum Abschluss' : 'Weiter', () => step(1), { kind: now === 'answered' ? 'primary' : 'secondary', size: 'lg', icon: 'next', after: true, key: 'weiter' }); };
     const footNext = h('div', { class: 'foot-next' }, nextButton());
     const extra = h('div', { class: 'after-answer' });
-    const paintFoot = () => { footNext.replaceChildren(nextButton()); paintExtra(); };
+    const paintFoot = () => { const ok = D.answerOf(draft, id).status === 'answered'; const btn = footNext.firstElementChild; btn.classList.toggle('btn-primary', ok); btn.classList.toggle('btn-secondary', !ok); paintExtra(); };
     const paintExtra = () => {
       const now = D.answerOf(draft, id);
       const on = now.status === 'answered';
-      if (extra.dataset.on === String(on)) return;
-      extra.dataset.on = String(on);
-      extra.replaceChildren(...(on ? [
+      // Einmal gezeigt bleibt der Platz belegt, damit beim Tippen nichts verrutscht
+      extra.classList.toggle('is-off', !on); extra.inert = !on;
+      if (!on || extra.childElementCount) return;
+      extra.replaceChildren(...[
         q.allowReason && h('details', { class: 'more', open: Boolean(now.reason) }, h('summary', null, icon('chat', 18), ' Begründung hinzufügen (freiwillig)'),
           h('textarea', { rows: 3, maxlength: LIMITS.reason, value: now.reason, key: 'reason', 'aria-label': 'Freiwillige Begründung', placeholder: 'Warum gerade das?', onInput: (e) => set(D.setAnswer(draft, id, { reason: e.target.value }), { silent: true }) }),
           toggle('Begründung im Spiel zeigen', now.reasonReleased, (v) => set(D.setAnswer(draft, id, { reasonReleased: v }), { silent: true }), { key: 'reason-release' })),
         h('details', { class: 'more' }, h('summary', null, icon('eye', 18), ' Freigabe und Rücknahme'),
           toggle('Antwort im Spiel verwenden', now.released, (v) => set(D.setAnswer(draft, id, { released: v }), { silent: true }), { key: 'release', hint: 'Ausgeschaltet bleibt sie nur auf diesem Gerät und kommt nicht in die Rückgabe.' }),
           button('Antwort zurückziehen', () => { set(D.withdrawAnswer(draft, id)); announce('Antwort zurückgezogen'); }, { kind: 'ghost', icon: 'undo' })),
-      ].filter(Boolean) : []));
+      ].filter(Boolean));
     };
     paintExtra();
+    const dealt = deal; deal = '';
     const canReplace = Boolean(D.replaceQuestion(pkg, draft, draft.index));
     return shell([
-      h('div', { class: 'q-meta' }, h('span', null, `Frage ${pos} von ${list.length}`), h('span', { class: 'q-cat' }, pkg.categories[q.category]), ['skipped', 'withdrawn'].includes(a.status) && h('span', { class: 'tag' }, a.status === 'skipped' ? 'übersprungen' : 'zurückgezogen')),
-      h('section', { class: 'q-card' }, h('h1', { id: 'q-title', class: q.promptSelf.length > 110 ? 'is-long' : '' }, q.promptSelf),
+      h('div', { class: 'q-meta' }, h('span', null, `Frage ${pos} von ${list.length}`), h('span', { class: 'q-cat' }, pkg.categories[q.category]), tag),
+      h('section', { class: `q-card is-stacked ${dealt}`, style: { '--cat': CARD_COLORS[q.category] || '#A98EF2' } }, h('h1', { id: 'q-title', class: q.promptSelf.length > 110 ? 'is-long' : '' }, q.promptSelf),
         answerInput(q, partial ? { order: partial } : answered ? a.value : null, onChange, { roster: pkg.roster || [], labelledby: 'q-title' })),
-      extra,
       h('div', { class: 'q-tools' }, button('Überspringen', () => { draft = D.skipAnswer(draft, id); dirtyExport = true; step(1); }, { kind: 'ghost', icon: 'skip' }),
-        button('Andere Frage', () => { const n = D.replaceQuestion(pkg, draft, draft.index); if (n) { partial = null; set(n); focusHeading(root); announce('Neue Frage'); } }, { kind: 'ghost', icon: 'swap', disabled: !canReplace, title: canReplace ? '' : 'Es gibt keine weitere passende Ersatzfrage' }),
+        button('Andere Frage', () => { const n = D.replaceQuestion(pkg, draft, draft.index); if (n) { partial = null; deal = 'deal-swap'; set(n); focusHeading(root); announce('Neue Frage'); } }, { kind: 'ghost', icon: 'swap', disabled: !canReplace, title: canReplace ? '' : 'Es gibt keine weitere passende Ersatzfrage' }),
         button('Übersicht', () => go('overview'), { kind: 'ghost', icon: 'list' })),
       !canReplace && h('p', { class: 'hint center' }, 'Keine weitere Ersatzfrage verfügbar. Überspringen geht immer.'),
+      extra,
     ], [button('Zurück', () => step(-1), { icon: 'back', size: 'lg', key: 'zurueck' }), footNext]);
   }
 
@@ -185,6 +207,12 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     if (!p.answered && !(await confirmDialog({ title: 'Ohne Antworten abgeben?', text: 'Du hast keine Frage beantwortet. Das ist erlaubt, du rätst beim Spiel einfach mit.', confirm: 'Trotzdem abgeben' }))) return;
     const response = build();
     if (host) { teardown(); onSubmit(response); return; }
+    if (submit) {
+      if (sending) return; sending = true;
+      const message = answerMessage(response); announce('Antworten werden abgeschickt …');
+      try { await submit(encodeAnswers(response)); exported = { sent: true }; dirtyExport = false; announce('Deine Antworten sind angekommen'); } catch (e) { exported = { sent: false, reason: e.message, message }; announce('Noch nicht abgeschickt', 'error'); } finally { sending = false; }
+      go('done'); return;
+    }
     if (link) { exported = { message: answerMessage(response) }; dirtyExport = false; go('done'); return; }
     exported = { name: fileName(response.responseRevision), text: JSON.stringify(response, null, 2), ok: false };
     exported.ok = download(exported.name, exported.text);
@@ -201,11 +229,26 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
       h('fieldset', { class: 'plain' }, h('legend', null, 'Dürfen deine Antworten auch anonym erscheinen?'), h('p', { class: 'hint' }, 'In „Wer war das?“ wird zuerst nur die Antwort gezeigt. Danach wird aufgelöst, dass sie von dir ist.'),
         radioCards('anon', draft.anonymousOk === null ? '' : draft.anonymousOk ? 'yes' : 'no', [{ id: 'yes', name: 'Ja, gern' }, { id: 'no', name: 'Lieber nicht' }], (v) => set({ ...draft, anonymousOk: v === 'yes' }), { cls: 'is-inline' })),
       host ? notice('lock', 'Nach dem Abschließen ist deine Eingabe nicht mehr zu sehen. Du kannst sie später über die Teilnehmerkarte wieder öffnen.')
+        : submit ? notice('lock', h('p', null, 'Mit dabei sind deine persönliche Grenze und deine freigegebenen Fragen. Die Grenze beachtet die App, ohne sie anzuzeigen.'), h('p', null, 'Alles wird auf deinem Gerät verschlüsselt. Nur das Gerät der gastgebenden Person kann es öffnen.'))
         : link ? notice('info', h('p', null, h('strong', null, 'So geht es weiter: '), 'Du schickst deine Antworten als WhatsApp-Nachricht zurück. Sie stecken in einem Link und sind nicht auf den ersten Blick lesbar, aber auch nicht verschlüsselt.'), h('p', null, 'Mit dabei sind deine persönliche Grenze und deine freigegebenen Fragen. Die Grenze beachtet die App, ohne sie anzuzeigen.'))
         : notice('info', h('p', null, h('strong', null, 'So geht es weiter: '), 'Die App erstellt eine Datei mit deinen Antworten. Du schickst sie selbst an die Person zurück, die dir den Fragebogen gegeben hat.'), h('p', null, 'Die Datei ist nicht verschlüsselt und enthält deine Antworten, deine persönliche Grenze und deine freigegebenen Fragen. Die Grenze beachtet die App bei Spontanrunden, ohne sie anzuzeigen.')),
-    ], [button('Zurück', () => go('own'), { icon: 'back', size: 'lg' }), button(host ? 'Abschließen und verbergen' : link ? 'Weiter zum Abschicken' : 'Antwortdatei erstellen', guarded(finish), { kind: 'primary', size: 'lg', icon: host ? 'lock' : link ? 'next' : 'download', after: link })]);
+    ], [button('Zurück', () => go('own'), { icon: 'back', size: 'lg' }), button(host ? 'Abschließen und verbergen' : submit ? 'Antworten abschicken' : link ? 'Weiter zum Abschicken' : 'Antwortdatei erstellen', guarded(finish), { kind: 'primary', size: 'lg', icon: host ? 'lock' : link ? 'next' : 'download', after: link })]);
+  }
+  function sentView() {
+    const change = button('Antworten ändern', () => { exported = null; go('overview'); }, { kind: 'ghost', icon: 'pen' });
+    if (exported.sent) return shell([
+      h('div', { class: 'p-hero done' }, h('h1', null, 'Angekommen!'), h('p', null, 'Danke, mehr musst du nicht tun. Bis zum Spieleabend!')),
+      h('p', { class: 'hint' }, 'Du willst doch etwas ändern oder zurückziehen? Öffne denselben Link auf diesem Gerät, passe deine Antworten an und schick sie noch einmal ab. Die neue Fassung ersetzt die alte.'),
+      h('div', { class: 'q-tools' }, change, button('Zwischenstand & Hilfe', helpDialog, { kind: 'ghost', icon: 'help' })),
+    ]);
+    return shell([
+      h('div', { class: 'p-hero' }, h('h1', null, 'Noch nicht abgeschickt'), h('p', { role: 'alert' }, exported.reason), h('p', null, 'Deine Antworten sind auf diesem Gerät gespeichert.')),
+      h('div', { class: 'stack' }, button('Noch einmal versuchen', guarded(finish), { kind: 'primary', size: 'lg', icon: 'swap', key: 'retry' }), exported.message && button('Stattdessen per WhatsApp senden', guarded(async () => { if ((await sendText(exported.message)) === 'copied') announce('Deine Antworten sind lang und wurden kopiert. Füge sie im Chat ein.'); }), { icon: 'chat' })),
+      h('div', { class: 'q-tools' }, change),
+    ]);
   }
   function done() {
+    if (submit) return sentView();
     if (link) {
       exported ||= { message: answerMessage(build()) };
       return shell([

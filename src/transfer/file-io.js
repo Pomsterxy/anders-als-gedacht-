@@ -17,6 +17,18 @@ export function shareable(name, content, type) {
   try { const file = new File([content], name, { type }); return navigator.canShare?.({ files: [file] }) ? file : null; } catch { return null; }
 }
 
+/** Sichert eine Datei: auf Touchgeräten über das Teilen-Menü („In Dateien sichern“, WhatsApp …), sonst als Download. */
+export async function saveFile(name, content, type = 'application/json') {
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    // Chrome lässt .json nicht teilen; dort ist der Download der verlässliche Weg
+    const file = shareable(name, content, type);
+    if (file) {
+      try { await navigator.share({ files: [file] }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'cancelled'; }
+    }
+  }
+  return download(name, content, type) ? 'downloaded' : 'failed';
+}
+
 /** Teilen-Menü des Geräts. true = übergeben, false = abgebrochen. Ob die Person etwas abschickt, erfährt die App nicht. */
 export async function shareFile(file) {
   try { await navigator.share({ files: [file] }); return true; } catch (e) {

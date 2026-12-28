@@ -49,7 +49,9 @@ export function importDialog(ctx, initialFiles = null, initialText = null) {
     if (next.session) next = act(next, ctx.catalog(), 'resync');
     if (n) ctx.undo = { event: before, label: `${plural(n, 'Rückgabe', 'Rückgaben')} importiert.` };
     if (n && next.session?.messages.length) { next.session.messages = []; announce('Eine verdeckte Karte wurde verworfen, weil die Antwort zurückgezogen wurde.'); }
+    ctx.ui.fresh = entries.filter((e) => e.selected).map((e) => e.participantId);
     ctx.commit(next);
+    ctx.ui.fresh = null;
     d.close();
     announce(n ? `${plural(n, 'Rückgabe', 'Rückgaben')} übernommen` : 'Nichts übernommen');
   });

@@ -19,6 +19,9 @@ import { builtinCatalog, CATEGORY_NAMES } from '../questions/builtin-catalog.js'
 import { answerUrl, decode, decodeInvite, linkInHash, webBase } from '../transfer/link.js';
 import { copyText } from '../transfer/file-io.js';
 import { setupWeb } from './web.js';
+import { startOnline } from './online.js';
+import { openGuest } from '../online/guest.js';
+import { keepAwake } from '../ui/awake.js';
 
 const root = document.getElementById('app');
 let ctx = null;
@@ -29,7 +32,7 @@ function header(route) {
   const link = (path, label, ic) => h('a', { href: `#/${path}`, key: `nav-${path}`, 'aria-current': route === path ? 'page' : undefined }, icon(ic, 20), h('span', null, label));
   const status = h('span', null, saveStatus(ctx.storage.status));
   return h('header', { class: 'top' }, h('a', { class: 'brand', href: '#/start', key: 'brand', 'aria-label': 'ANDERS ALS GEDACHT, Startseite' }, logoMark(36), h('span', null, 'Anders als gedacht')),
-    h('nav', { 'aria-label': 'Hauptnavigation' }, ctx.event && link('abend', 'Spieleabend', 'group'), link('bibliothek', 'Fragen', 'book'), link('hilfe', 'Hilfe', 'help')), ctx.event && status);
+    h('nav', { 'aria-label': 'Hauptnavigation' }, h('a', { href: '#/start', key: 'nav-start', class: 'nav-home', 'aria-current': route === 'start' ? 'page' : undefined }, icon('home', 20), h('span', null, 'Start')), ctx.event && link('abend', 'Spieleabend', 'group'), link('bibliothek', 'Fragen', 'book'), link('hilfe', 'Hilfe', 'help')), ctx.event && status);
 }
 
 let capture = null; // hält die laufende private Erfassung über Neuzeichnungen hinweg
@@ -69,6 +72,7 @@ function render(navigated = false) {
   if (route === 'spielstart' && e.session) { ctx.go(resumeRoute(e)); return; }
   if (route === 'rueckblick' && e.session?.status !== 'finished') { ctx.go(e.session ? 'spiel' : 'abend'); return; }
   document.body.dataset.route = route;
+  keepAwake(route === 'spiel' && e.session.status === 'active');
   if (route !== 'spiel') { stopClock(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
   if (route === 'erfassen') { captureScreen(arg); return; }
   capture = null;
@@ -130,15 +134,19 @@ const opened = linkInHash();
 if (opened?.kind === 'invite') {
   openInvite(opened.code);
   window.addEventListener('hashchange', () => location.reload());
+} else if (__ONLINE__ && opened?.kind === 'round') {
+  openGuest(root, opened.code, createStorage());
+  window.addEventListener('hashchange', () => location.reload());
 } else startHost();
 if (webBase()) setupWeb(() => ctx);
 
 function startHost() {
   ctx = createContext(safeRender);
-  window.addEventListener('hashchange', () => { const l = linkInHash(); if (l?.kind === 'invite') { location.reload(); return; } document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (l) openAnswer(l.code); else safeRender(true); });
+  window.addEventListener('hashchange', () => { const l = linkInHash(); if (l?.kind === 'invite' || l?.kind === 'round') { location.reload(); return; } document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (l) openAnswer(l.code); else safeRender(true); });
   ctx.storage.onStatus(() => { const el = root.querySelector('.save-status'); if (el) el.replaceWith(saveStatus(ctx.storage.status)); });
   // Dateien, die neben der Ablagefläche landen, sollen die App nicht verlassen
   window.addEventListener('dragover', (e) => e.preventDefault());
   window.addEventListener('drop', (e) => { e.preventDefault(); if (ctx.route()[0] === 'abend' && !document.querySelector('dialog[open]') && e.dataTransfer.files.length) importDialog(ctx, [...e.dataTransfer.files]); });
-  if (opened) openAnswer(opened.code); else safeRender(false);
+  if (__ONLINE__) startOnline(ctx);
+  if (opened?.kind === 'answer') openAnswer(opened.code); else safeRender(false);
 }

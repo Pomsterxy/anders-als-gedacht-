@@ -1,4 +1,6 @@
 // Spielvorbereitung, Spielfläche und Rückblick
+import { webBase } from '../transfer/link.js';
+import { cardBurst } from '../ui/motion.js';
 import { h } from '../ui/dom.js';
 import { icon, logoMark } from '../ui/icons.js';
 import { announce, avatar, button, confirmDialog, field, notice, openDialog, toggle } from '../ui/components.js';
@@ -178,7 +180,7 @@ export function gameView(ctx) {
   function pausePanel() {
     const missing = e.participants.filter((p) => !e.responses[p.id] && p.packageId);
     return h('div', { class: 'g-panel' }, h('h1', { tabindex: '-1', 'data-focus': true }, 'Pause'), h('p', { class: 'lead' }, `${plural(played, 'Karte', 'Karten')} gespielt. Die Spielzeit steht.`),
-      h('div', { class: 'stack' }, button('Weiterspielen', () => does('resume'), { kind: 'yellow', size: 'xl', icon: 'play', key: 'main' }), button('Rückgaben importieren', () => importDialog(ctx), { kind: 'dark', size: 'lg', icon: 'upload' }),
+      h('div', { class: 'stack' }, button('Weiterspielen', () => does('resume'), { kind: 'yellow', size: 'xl', icon: 'play', key: 'main' }), button(webBase() ? 'Antworten einfügen' : 'Rückgaben importieren', () => importDialog(ctx), { kind: 'dark', size: 'lg', icon: 'upload' }),
         missing.length > 0 && button('Jemand möchte hier antworten', () => captureChooser(), { kind: 'dark', size: 'lg', icon: 'lock' }), button('Mischung anpassen', mixDialog, { kind: 'dark', size: 'lg', icon: 'sliders' }), button('Vorbereitung öffnen', () => ctx.go('abend'), { kind: 'dark', size: 'lg', icon: 'group' }), button('Sicherung speichern', () => backupDialog(ctx), { kind: 'dark', size: 'lg', icon: 'save' }), button('Spiel beenden', finishGame, { kind: 'dark', size: 'lg', icon: 'flag' })));
   }
 
@@ -191,7 +193,7 @@ export function gameView(ctx) {
   }
   // Aufgeklappte Gruppen nach einer Änderung offen halten
   function keepOpen(d) { const open = [...d.element.querySelectorAll('details')].map((x) => x.open); d.refresh(); d.element.querySelectorAll('details').forEach((x, i) => { x.open = open[i]; }); }
-  async function finishGame() { if (await confirmDialog({ title: 'Spiel beenden?', text: 'Danach kommt ein kurzer Rückblick. Ihr könnt von dort aus auch weiterspielen.', confirm: 'Beenden' })) does('finish'); }
+  async function finishGame() { if (await confirmDialog({ title: 'Spiel beenden?', text: 'Danach kommt ein kurzer Rückblick. Ihr könnt von dort aus auch weiterspielen.', confirm: 'Beenden' })) { does('finish'); requestAnimationFrame(() => cardBurst(document.querySelector('.review .tally'))); } }
   function liveDialog() {
     const area = h('textarea', { rows: 3, maxlength: LIMITS.customQuestion, key: 'live-q' }); const { cap } = groupLimits(e); const max = cap; let level = 1; let now = true;
     const d = openDialog({ title: 'Eigene Frage für die Runde', body: [field('Frage', area), max > 1 && field('Wie persönlich?', h('select', { key: 'live-level', onChange: (x) => { level = Number(x.target.value); } }, Array.from({ length: max }, (_, i) => h('option', { value: i + 1 }, INTENSITIES[i + 1].name)))), toggle('Direkt als nächste Karte', true, (v) => { now = v; }, { key: 'live-now' })], actions: () => [button('Abbrechen', () => d.close()), button('Hinzufügen', () => { if (!does('live', { text: area.value, intensity: level })) { announce('Bitte schreibe eine Frage mit mindestens 5 Zeichen.', 'error'); return; } d.close(); if (now && ctx.event.session.status === 'active') does('special', { module: 'custom' }, 'special'); announce('Frage aufgenommen'); }, { kind: 'primary' })] });

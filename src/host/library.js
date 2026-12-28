@@ -7,7 +7,7 @@ import { ALL_TYPES, CONTEXTS, hasOptions, INTENSITIES, LIMITS, MODULES, modulesF
 import { clone, fileSlug, plural } from '../core/utils.js';
 import * as L from '../state/library-store.js';
 import { segments } from '../game/cards.js';
-import { copyText, download, pickFiles, readFiles } from '../transfer/file-io.js';
+import { copyText, download, pickFiles, readFiles, saveFile } from '../transfer/file-io.js';
 
 const PAGE = 40;
 const options = (map, first) => [first !== undefined && h('option', { value: '' }, first), ...Object.entries(map).map(([v, l]) => h('option', { value: v }, l))].filter(Boolean);
@@ -138,7 +138,7 @@ function exportDialog(ctx, ui) {
   const sets = { selected: ['Ausgewählte Fragen', all.filter((q) => ui.selected.has(q.id))], custom: ['Eigene Fragen', ctx.library.custom], favorites: ['Favoriten', all.filter((q) => ctx.library.favorites.includes(q.id))], all: ['Gesamte Bibliothek', all] };
   let set = Object.keys(sets).find((k) => sets[k][1].length); let name = '';
   openDialog({ title: 'Fragenpaket exportieren', body: (d) => [radioCards('exp', set, Object.entries(sets).map(([id, [n, l]]) => ({ id, name: n, hint: plural(l.length, 'Frage', 'Fragen'), disabled: !l.length })), (v) => { set = v; d.refresh(); }, { legend: 'Umfang' }), field('Name des Pakets', h('input', { type: 'text', maxlength: 40, value: name, key: 'pack-name', onInput: (e) => { name = e.target.value; } }), { optional: true }), h('p', { class: 'hint' }, 'Das Paket enthält nur Fragen, niemals Antworten.')],
-    actions: (d) => [button('Abbrechen', () => d.close()), button('Speichern', async () => { const label = name.trim() || sets[set][0]; const text = JSON.stringify(L.exportPack(ctx.library, sets[set][1], label), null, 1); if (download(`AAG_Fragenpaket_${fileSlug(label)}.json`, text)) announce('Download gestartet'); else announce((await copyText(text)) ? 'Speichern nicht möglich, Paket kopiert' : 'Speichern nicht möglich', 'error'); d.close(); }, { kind: 'primary', icon: 'download' })] });
+    actions: (d) => [button('Abbrechen', () => d.close()), button('Speichern', async () => { const label = name.trim() || sets[set][0]; const text = JSON.stringify(L.exportPack(ctx.library, sets[set][1], label), null, 1); const saved = await saveFile(`AAG_Fragenpaket_${fileSlug(label)}.json`, text); if (saved === 'cancelled') return; if (saved !== 'failed') announce(saved === 'shared' ? 'Fragenpaket übergeben' : 'Download gestartet'); else announce((await copyText(text)) ? 'Speichern nicht möglich, Paket kopiert' : 'Speichern nicht möglich', 'error'); d.close(); }, { kind: 'primary', icon: 'download' })] });
 }
 const importPackFlow = (ctx) => guarded(async () => {
   const [file] = await readFiles((await pickFiles()).slice(0, 1), LIMITS.backupBytes);

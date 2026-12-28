@@ -10,10 +10,12 @@ const store = createStore(); globalThis.fetch = store.fetch;
 const C = await import('../../src/online/crypto.js'); const R = await import('../../src/online/round.js'); const S = await import('../../src/online/store.js');
 const L = await import('../../src/transfer/link.js');
 const builtin = builtinCatalog().questions;
+// Lang genug, dass sie nicht zufällig im verschlüsselten Text stehen
+const NAMES = ['Annemarie-Test', 'Bartholomaeus-Test', 'Cornelius-Test'];
 const denied = (p) => assert.rejects(p, (e) => e.kind === 'denied');
 
 async function setup() {
-  let e = createPackages(makeEvent(3, { count: 6 }), catalog).event;
+  let e = createPackages(makeEvent(3, { count: 6 }, NAMES), catalog).event;
   e = { ...e, online: await R.newRound() }; e = { ...e, online: { ...e.online, ...(await R.publish(e, builtin, CATEGORY_NAMES)) } };
   assert.ok(validateEvent(e)); return e;
 }
@@ -40,7 +42,7 @@ test('Runde: Gäste lesen Einladungen, nur das Gastgebergerät liest Antworten',
   await assert.rejects(C.openAnswer(foreign.priv, R.answerContext(e.online.id, doc.slot), doc.box));
   await assert.rejects(C.openRound(C.randomCode(28), e.online.id, (await S.readRound(e.online.id)).box));
   const traffic = store.seen.map((x) => x.url + x.text).join('\n');
-  for (const secret of [...e.participants.map((p) => p.name), e.name, e.online.key, e.online.priv.d, 'GEHEIM']) assert.ok(!traffic.includes(secret), 'nichts Lesbares im Speicher');
+  for (const secret of [...e.participants.map((p) => p.name), e.name, e.online.key, e.online.priv.d, 'GEHEIM']) assert.ok(!traffic.includes(secret), `lesbar im Speicher: ${secret.slice(0, 12)}`);
 });
 
 test('Zwei verschiedene Abgaben derselben Fassung warten auf eine Entscheidung', async () => {

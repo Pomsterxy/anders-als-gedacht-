@@ -58,7 +58,7 @@ test('Kompletter Weg: ein Link, Namen wählen, abschicken, Antworten sind da', a
 
   await b(host.page, 'Jetzt prüfen').tap(); await host.page.getByText('Es fehlt noch Bruno').waitFor();
   await b(host.page, 'Alle erinnern').tap(); assert.match(await host.page.locator('[data-key="invite-text"]').inputValue(), /Es fehlt noch Bruno/); await b(host.page, 'Schließen').first().tap();
-  const all = store.seen.map((x) => x.url + x.text).join('\n'); for (const word of ['GEHEIM', 'Ada', 'Testabend']) assert.ok(!all.includes(word), 'nur verschlüsselt');
+  const all = store.seen.map((x) => x.url + x.text).join('\n'); for (const word of ['GEHEIM', 'Testabend']) assert.ok(!all.includes(word), 'nur verschlüsselt');
   for (const x of [host, guest, second]) assert.deepEqual(real(x.log), []);
 
   await b(host.page, 'Spieleabend löschen').tap(); await b(host.page, 'Endgültig löschen').tap();

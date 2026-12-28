@@ -60,6 +60,13 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     ];
   }
 
+  function paintProgress() {
+    const bar = root.querySelector('.p-head .progress'); if (!bar) return;
+    const p = D.progress(draft); const n = p.answered + p.skipped;
+    bar.setAttribute('aria-valuenow', n); bar.setAttribute('aria-label', `${n} von ${p.total} Fragen bearbeitet`);
+    bar.firstElementChild.style.width = `${p.total ? Math.round((n / p.total) * 100) : 100}%`;
+  }
+
   /* ---------- Begrüßung ---------- */
   function comfortForm(state, repaint) {
     const levels = [1, 2, 3, 4].filter((l) => l >= pkg.intensity.min && l <= pkg.intensity.max);
@@ -111,9 +118,11 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
       partial = meta.partial && value === null ? meta.partial : null;
       const was = D.answerOf(draft, id);
       const next = value === null ? D.setAnswer(draft, id, { value: null, status: ['answered', 'withdrawn'].includes(was.status) ? 'withdrawn' : 'unanswered' }) : D.setAnswer(draft, id, { value, status: 'answered' });
-      set(next, { silent: meta.silent });
-      if (meta.silent) paintFoot();
+      set(next, { silent: true });
+      if (tag) tag.style.visibility = value === null ? '' : 'hidden';
+      paintFoot(); paintProgress();
     };
+    const tag = ['skipped', 'withdrawn'].includes(a.status) ? h('span', { class: 'tag' }, a.status === 'skipped' ? 'übersprungen' : 'zurückgezogen') : null;
     const nextButton = () => { const now = D.answerOf(draft, id).status; return button(pos === list.length ? 'Zum Abschluss' : 'Weiter', () => step(1), { kind: now === 'answered' ? 'primary' : 'secondary', size: 'lg', icon: 'next', after: true, key: 'weiter' }); };
     const footNext = h('div', { class: 'foot-next' }, nextButton());
     const extra = h('div', { class: 'after-answer' });
@@ -121,28 +130,29 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     const paintExtra = () => {
       const now = D.answerOf(draft, id);
       const on = now.status === 'answered';
-      if (extra.dataset.on === String(on)) return;
-      extra.dataset.on = String(on);
-      extra.replaceChildren(...(on ? [
+      // Einmal gezeigt bleibt der Platz belegt, damit beim Tippen nichts verrutscht
+      extra.classList.toggle('is-off', !on); extra.inert = !on;
+      if (!on || extra.childElementCount) return;
+      extra.replaceChildren(...[
         q.allowReason && h('details', { class: 'more', open: Boolean(now.reason) }, h('summary', null, icon('chat', 18), ' Begründung hinzufügen (freiwillig)'),
           h('textarea', { rows: 3, maxlength: LIMITS.reason, value: now.reason, key: 'reason', 'aria-label': 'Freiwillige Begründung', placeholder: 'Warum gerade das?', onInput: (e) => set(D.setAnswer(draft, id, { reason: e.target.value }), { silent: true }) }),
           toggle('Begründung im Spiel zeigen', now.reasonReleased, (v) => set(D.setAnswer(draft, id, { reasonReleased: v }), { silent: true }), { key: 'reason-release' })),
         h('details', { class: 'more' }, h('summary', null, icon('eye', 18), ' Freigabe und Rücknahme'),
           toggle('Antwort im Spiel verwenden', now.released, (v) => set(D.setAnswer(draft, id, { released: v }), { silent: true }), { key: 'release', hint: 'Ausgeschaltet bleibt sie nur auf diesem Gerät und kommt nicht in die Rückgabe.' }),
           button('Antwort zurückziehen', () => { set(D.withdrawAnswer(draft, id)); announce('Antwort zurückgezogen'); }, { kind: 'ghost', icon: 'undo' })),
-      ].filter(Boolean) : []));
+      ].filter(Boolean));
     };
     paintExtra();
     const canReplace = Boolean(D.replaceQuestion(pkg, draft, draft.index));
     return shell([
-      h('div', { class: 'q-meta' }, h('span', null, `Frage ${pos} von ${list.length}`), h('span', { class: 'q-cat' }, pkg.categories[q.category]), ['skipped', 'withdrawn'].includes(a.status) && h('span', { class: 'tag' }, a.status === 'skipped' ? 'übersprungen' : 'zurückgezogen')),
+      h('div', { class: 'q-meta' }, h('span', null, `Frage ${pos} von ${list.length}`), h('span', { class: 'q-cat' }, pkg.categories[q.category]), tag),
       h('section', { class: 'q-card' }, h('h1', { id: 'q-title', class: q.promptSelf.length > 110 ? 'is-long' : '' }, q.promptSelf),
         answerInput(q, partial ? { order: partial } : answered ? a.value : null, onChange, { roster: pkg.roster || [], labelledby: 'q-title' })),
-      extra,
       h('div', { class: 'q-tools' }, button('Überspringen', () => { draft = D.skipAnswer(draft, id); dirtyExport = true; step(1); }, { kind: 'ghost', icon: 'skip' }),
         button('Andere Frage', () => { const n = D.replaceQuestion(pkg, draft, draft.index); if (n) { partial = null; set(n); focusHeading(root); announce('Neue Frage'); } }, { kind: 'ghost', icon: 'swap', disabled: !canReplace, title: canReplace ? '' : 'Es gibt keine weitere passende Ersatzfrage' }),
         button('Übersicht', () => go('overview'), { kind: 'ghost', icon: 'list' })),
       !canReplace && h('p', { class: 'hint center' }, 'Keine weitere Ersatzfrage verfügbar. Überspringen geht immer.'),
+      extra,
     ], [button('Zurück', () => step(-1), { icon: 'back', size: 'lg', key: 'zurueck' }), footNext]);
   }
 

@@ -1,5 +1,5 @@
 // Gemeinsame Bedienelemente beider Anwendungen.
-import { h } from './dom.js';
+import { h, refocus } from './dom.js';
 import { icon } from './icons.js';
 
 export function button(label, onClick, { kind = 'secondary', icon: ic, key, disabled, title, size, type = 'button', cls = '', iconOnly, pressed, after } = {}) {
@@ -54,7 +54,7 @@ export function openDialog({ title, body, actions = [], wide, dismissable = true
       box.replaceChildren(...[typeof body === 'function' ? body(api) : body].flat(Infinity).filter(Boolean));
       foot.replaceChildren(...(typeof actions === 'function' ? actions(api) : actions).filter(Boolean));
       box.scrollTop = top;
-      if (key) dialog.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus();
+      if (key) refocus(dialog.querySelector(`[data-key="${CSS.escape(key)}"]`));
     },
     element: dialog,
   };
@@ -94,7 +94,7 @@ export function announce(text, kind = 'ok') {
   setTimeout(() => t.remove(), kind === 'error' ? 8000 : 4500);
 }
 
-const STATUS = { saved: ['check', 'Gespeichert'], unsaved: ['clock', 'Änderungen noch nicht gesichert'], unavailable: ['warn', 'Lokale Speicherung nicht verfügbar'], full: ['warn', 'Speicher voll, nicht gesichert'] };
+const STATUS = { saved: ['check', 'Gespeichert'], unsaved: ['clock', 'Wird gespeichert'], unavailable: ['warn', 'Lokale Speicherung nicht verfügbar'], full: ['warn', 'Speicher voll, nicht gesichert'] };
 export const saveStatus = (status) => h('span', { class: `save-status is-${status}`, role: 'status' }, icon(STATUS[status][0], 16), h('span', null, STATUS[status][1]));
 
 /** Fehlerfänger für Knöpfe, deren Aktion eine verständliche Ausnahme werfen kann */

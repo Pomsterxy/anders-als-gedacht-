@@ -19,6 +19,8 @@ import { builtinCatalog, CATEGORY_NAMES } from '../questions/builtin-catalog.js'
 import { answerUrl, decode, decodeInvite, linkInHash, webBase } from '../transfer/link.js';
 import { copyText } from '../transfer/file-io.js';
 import { setupWeb } from './web.js';
+import { startOnline } from './online.js';
+import { openGuest } from '../online/guest.js';
 import { keepAwake } from '../ui/awake.js';
 
 const root = document.getElementById('app');
@@ -132,15 +134,19 @@ const opened = linkInHash();
 if (opened?.kind === 'invite') {
   openInvite(opened.code);
   window.addEventListener('hashchange', () => location.reload());
+} else if (__ONLINE__ && opened?.kind === 'round') {
+  openGuest(root, opened.code, createStorage());
+  window.addEventListener('hashchange', () => location.reload());
 } else startHost();
 if (webBase()) setupWeb(() => ctx);
 
 function startHost() {
   ctx = createContext(safeRender);
-  window.addEventListener('hashchange', () => { const l = linkInHash(); if (l?.kind === 'invite') { location.reload(); return; } document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (l) openAnswer(l.code); else safeRender(true); });
+  window.addEventListener('hashchange', () => { const l = linkInHash(); if (l?.kind === 'invite' || l?.kind === 'round') { location.reload(); return; } document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (l) openAnswer(l.code); else safeRender(true); });
   ctx.storage.onStatus(() => { const el = root.querySelector('.save-status'); if (el) el.replaceWith(saveStatus(ctx.storage.status)); });
   // Dateien, die neben der Ablagefläche landen, sollen die App nicht verlassen
   window.addEventListener('dragover', (e) => e.preventDefault());
   window.addEventListener('drop', (e) => { e.preventDefault(); if (ctx.route()[0] === 'abend' && !document.querySelector('dialog[open]') && e.dataTransfer.files.length) importDialog(ctx, [...e.dataTransfer.files]); });
-  if (opened) openAnswer(opened.code); else safeRender(false);
+  if (__ONLINE__) startOnline(ctx);
+  if (opened?.kind === 'answer') openAnswer(opened.code); else safeRender(false);
 }

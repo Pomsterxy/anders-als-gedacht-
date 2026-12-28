@@ -9,9 +9,14 @@ import { embedJson, PLACEHOLDER } from '../src/participant/template.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
 
-/** __WEB__ schaltet den Service Worker nur in der Web-App ein; die einzelne Datei enthält ihn gar nicht. */
-async function bundle(entry, web = false) {
-  const r = await build({ entryPoints: [join(root, entry)], bundle: true, define: { __WEB__: String(web) }, format: 'iife', minify: true, write: false, target: ['es2021', 'safari15.4', 'chrome100', 'firefox100'], charset: 'utf8', legalComments: 'none' });
+/** __ONLINE__ ist die Projektkennung des Online-Speichers; false heißt: Übergabe nur über Links.
+ * __WEB__ schaltet den Service Worker nur in der Web-App ein; die einzelne Datei enthält ihn gar nicht. */
+// Ohne Online-Übergabe kommt ihr Programmteil gar nicht erst in die Datei
+const withoutOnline = { name: 'ohne-online', setup(b) {
+  b.onLoad({ filter: /src[\\/](online[\\/]guest|host[\\/]online)\.js$/ }, (a) => ({ loader: 'js', contents: [...readFileSync(a.path, 'utf8').matchAll(/export (?:async )?(?:function|const) (\w+)/g)].map((m) => `export const ${m[1]} = () => null;`).join('\n') }));
+} };
+async function bundle(entry, web = false, online = '') {
+  const r = await build({ entryPoints: [join(root, entry)], bundle: true, define: { __WEB__: String(web), __ONLINE__: online ? JSON.stringify(online) : 'false' }, plugins: online ? [] : [withoutOnline], format: 'iife', minify: true, write: false, target: ['es2021', 'safari15.4', 'chrome100', 'firefox100'], charset: 'utf8', legalComments: 'none' });
   const code = r.outputFiles[0].text;
   // Im Skript darf keine schließende oder öffnende Skriptmarke stehen
   return code.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
@@ -62,15 +67,20 @@ mkdirSync(join(root, 'tests/output'), { recursive: true });
 writeFileSync(join(root, 'tests/output/participant-template.html'), participant);
 
 // Web-App: dieselbe Anwendung mit Manifest, Symbolen und Service Worker. Nur eigene Dateien sind erlaubt.
-const web = page({
-  ...parts, script: await bundle('src/host/main.js', true), body: '',
-  csp: CSP.replace('img-src data: blob:', "img-src 'self' data: blob:").replace("connect-src 'none'", "connect-src 'none'; manifest-src 'self'; worker-src 'self'"),
+const { projectId } = JSON.parse(read('online/config.json'));
+if (projectId && !/^[a-z][a-z0-9-]{4,40}$/.test(projectId)) throw new Error('online/config.json: Die Projektkennung ist ungültig.');
+const webPage = async (online) => page({
+  ...parts, script: await bundle('src/host/main.js', true, online), body: '',
+  csp: CSP.replace('img-src data: blob:', "img-src 'self' data: blob:").replace("connect-src 'none'", `connect-src ${online ? 'https://firestore.googleapis.com' : "'none'"}; manifest-src 'self'; worker-src 'self'`),
   head: `<meta name="description" content="Wie gut kennst du deine Freunde wirklich? Fragen beantworten, zusammen raten.">
 <meta property="og:title" content="ANDERS ALS GEDACHT"><meta property="og:description" content="Wie gut kennst du deine Freunde wirklich?">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Anders"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 `,
 });
+const web = await webPage(projectId);
+// Für die Browsertests: dieselbe App mit einem ausgedachten Projekt
+writeFileSync(join(root, 'tests/output/web-online.html'), await webPage('demo-aag'));
 const out = join(root, 'dist/web');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

@@ -85,3 +85,10 @@ body[data-route=spiel] { overscroll-behavior: none; } .g-foot > .btn { white-spa
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after, ::backdrop { animation: none !important; } }
 html[data-motion=off] ::backdrop { animation: none !important; }
 @media (forced-colors: active) { .deck span { border: 1px solid; } .deck .is-answered { background: Highlight; } .answer:has(input:checked), .step:has(input:checked) { border-width: 4px; } }
+
+/* Einladung und Namenswahl */
+.online-panel { background: var(--ink, #20172F); color: #fff; border-radius: 22px; padding: 20px; display: grid; gap: 12px; justify-items: start; box-shadow: 0 4px 0 #6949B8; } .online-panel h2, .online-panel p { margin: 0; } .online-panel h2 { color: #fff; } .online-panel > p { color: #D9CFF0; }
+.online-panel .btn-primary { background: #FFC857; color: #20172F; border-color: #FFC857; --edge-color: #C8921F; } .online-panel .notice { color: #20172F; }
+.online-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.who { list-style: none; padding: 0; display: grid; gap: 12px; width: 100%; } .who button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px 20px; font: inherit; font-size: 1.15rem; text-align: left; color: inherit; background: #fff; border: 2px solid #A79BC0; border-radius: 18px; box-shadow: 0 4px 0 #D9CFEA; cursor: pointer; transition: transform .12s, box-shadow .12s; } .who button:active { transform: translateY(3px); box-shadow: 0 1px 0 #D9CFEA; } .who .hint { display: inline-flex; align-items: center; gap: 4px; margin: 0; }
+@media (max-width: 540px) { .online-panel .btn { width: 100%; } }

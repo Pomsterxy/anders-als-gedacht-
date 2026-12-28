@@ -13,8 +13,8 @@ import { cardBurst } from '../ui/motion.js';
 const CARD_COLORS = { alltag: '#FFC857', humor: '#F39AB9', dilemmata: '#A98EF2', hypothetisch: '#8DBEEA', persoenlichkeit: '#7FD1C7', freundschaft: '#FFAE7A', kindheit: '#F7D98A', reisen: '#6FC3DF', werte: '#B7A5E8', zukunft: '#8FD6A8', gefuehle: '#F2A0A0', gruppe: '#FFC857' };
 import * as D from './draft.js';
 
-/** mode: 'file' (eigene Datei), 'link' (Web-App über persönlichen Link) oder 'host' (Gastgebergerät) */
-export function createParticipantApp(root, pkg, { storage, mode = 'file', initialDraft = null, onDraft, onSubmit, onExit }) {
+/** mode: 'file' (eigene Datei), 'link' (Web-App über einen Link) oder 'host' (Gastgebergerät). submit: schickt Antworten direkt ab. */
+export function createParticipantApp(root, pkg, { storage, mode = 'file', initialDraft = null, onDraft, onSubmit, onExit, submit = null, sent = false, onSwitch = null }) {
   const key = `draft:${pkg.packageId}`;
   const items = D.itemsById(pkg);
   const host = mode === 'host'; const link = mode === 'link';
@@ -24,7 +24,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
   let exported = null;
   let timer = null;
   let restored = false;
-  let dirtyExport = false;
+  let dirtyExport = false; let sending = false;
   let deal = ''; // Richtung, aus der die nächste Karte kommt
 
   if (!host) {
@@ -48,6 +48,8 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
   const beforeUnload = (e) => { flush(); if (!host && dirtyExport && !storage.available) { e.preventDefault(); e.returnValue = ''; } };
   window.addEventListener('pagehide', flush);
   window.addEventListener('beforeunload', beforeUnload);
+
+  if (sent && view === 'finish' && D.buildResponse(pkg, draft).draft.revision === draft.revision) { exported = { sent: true }; view = 'done'; }
 
   function set(next, { silent } = {}) { draft = next; dirtyExport = true; persistSoon(); if (!silent) render(); }
   function go(next) { view = next; partial = null; persist(); render(); focusHeading(root); if (next === 'done') cardBurst(root.querySelector('.p-hero')); }
@@ -96,8 +98,9 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     return shell([
       h('div', { class: 'p-hero' }, h('h1', null, `Hallo ${pkg.participantName}!`), h('p', null, `Bei „${pkg.eventName}“ raten alle, was du geantwortet hast. Dafür brauchen wir deine Antworten auf ${plural(draft.slots.length, 'Frage', 'Fragen')}.`), pkg.deadline && h('p', { class: 'deadline' }, icon('clock', 18), ` Bitte zurück bis ${formatDate(pkg.deadline)}`)),
       h('ul', { class: 'facts' }, h('li', null, icon('skip', 20), 'Du kannst jede Frage überspringen, tauschen oder später zurückziehen.'), h('li', null, icon('eye', 20), host ? 'Deine Antworten erscheinen erst im Spiel, wenn sie bewusst aufgedeckt werden.' : 'Alle hören deine Antworten erst beim Spieleabend.'),
-        h('li', null, icon('lock', 20), host ? 'Danach verschwindet deine Eingabe. Andere Antworten siehst du hier nicht.' : link ? 'Alles bleibt auf deinem Gerät, bis du deine Antworten am Ende selbst verschickst.' : 'Alles bleibt auf deinem Gerät, bis du die Antwortdatei selbst verschickst. Sie ist nicht verschlüsselt.')),
+        h('li', null, icon('lock', 20), host ? 'Danach verschwindet deine Eingabe. Andere Antworten siehst du hier nicht.' : submit ? 'Deine Antworten werden erst abgeschickt, wenn du am Ende darauf tippst. Lesen kann sie nur das Gerät der gastgebenden Person.' : link ? 'Alles bleibt auf deinem Gerät, bis du deine Antworten am Ende selbst verschickst.' : 'Alles bleibt auf deinem Gerät, bis du die Antwortdatei selbst verschickst. Sie ist nicht verschlüsselt.')),
       comfortForm(comfortState, render),
+      onSwitch && h('p', null, button(`Ich bin nicht ${pkg.participantName}`, onSwitch, { kind: 'ghost', size: 'sm', icon: 'swap', key: 'switch' })),
     ], [button('Los geht’s', () => { saveComfort(comfortState); draft.index = visible()[0]?.i ?? 0; deal = 'deal-next'; go('questions'); }, { kind: 'primary', size: 'lg', icon: 'next', after: true })]);
   }
 
@@ -204,6 +207,12 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     if (!p.answered && !(await confirmDialog({ title: 'Ohne Antworten abgeben?', text: 'Du hast keine Frage beantwortet. Das ist erlaubt, du rätst beim Spiel einfach mit.', confirm: 'Trotzdem abgeben' }))) return;
     const response = build();
     if (host) { teardown(); onSubmit(response); return; }
+    if (submit) {
+      if (sending) return; sending = true;
+      const message = answerMessage(response); announce('Antworten werden abgeschickt …');
+      try { await submit(encodeAnswers(response)); exported = { sent: true }; dirtyExport = false; announce('Deine Antworten sind angekommen'); } catch (e) { exported = { sent: false, reason: e.message, message }; announce('Noch nicht abgeschickt', 'error'); } finally { sending = false; }
+      go('done'); return;
+    }
     if (link) { exported = { message: answerMessage(response) }; dirtyExport = false; go('done'); return; }
     exported = { name: fileName(response.responseRevision), text: JSON.stringify(response, null, 2), ok: false };
     exported.ok = download(exported.name, exported.text);
@@ -220,11 +229,26 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
       h('fieldset', { class: 'plain' }, h('legend', null, 'Dürfen deine Antworten auch anonym erscheinen?'), h('p', { class: 'hint' }, 'In „Wer war das?“ wird zuerst nur die Antwort gezeigt. Danach wird aufgelöst, dass sie von dir ist.'),
         radioCards('anon', draft.anonymousOk === null ? '' : draft.anonymousOk ? 'yes' : 'no', [{ id: 'yes', name: 'Ja, gern' }, { id: 'no', name: 'Lieber nicht' }], (v) => set({ ...draft, anonymousOk: v === 'yes' }), { cls: 'is-inline' })),
       host ? notice('lock', 'Nach dem Abschließen ist deine Eingabe nicht mehr zu sehen. Du kannst sie später über die Teilnehmerkarte wieder öffnen.')
+        : submit ? notice('lock', h('p', null, 'Mit dabei sind deine persönliche Grenze und deine freigegebenen Fragen. Die Grenze beachtet die App, ohne sie anzuzeigen.'), h('p', null, 'Alles wird auf deinem Gerät verschlüsselt. Nur das Gerät der gastgebenden Person kann es öffnen.'))
         : link ? notice('info', h('p', null, h('strong', null, 'So geht es weiter: '), 'Du schickst deine Antworten als WhatsApp-Nachricht zurück. Sie stecken in einem Link und sind nicht auf den ersten Blick lesbar, aber auch nicht verschlüsselt.'), h('p', null, 'Mit dabei sind deine persönliche Grenze und deine freigegebenen Fragen. Die Grenze beachtet die App, ohne sie anzuzeigen.'))
         : notice('info', h('p', null, h('strong', null, 'So geht es weiter: '), 'Die App erstellt eine Datei mit deinen Antworten. Du schickst sie selbst an die Person zurück, die dir den Fragebogen gegeben hat.'), h('p', null, 'Die Datei ist nicht verschlüsselt und enthält deine Antworten, deine persönliche Grenze und deine freigegebenen Fragen. Die Grenze beachtet die App bei Spontanrunden, ohne sie anzuzeigen.')),
-    ], [button('Zurück', () => go('own'), { icon: 'back', size: 'lg' }), button(host ? 'Abschließen und verbergen' : link ? 'Weiter zum Abschicken' : 'Antwortdatei erstellen', guarded(finish), { kind: 'primary', size: 'lg', icon: host ? 'lock' : link ? 'next' : 'download', after: link })]);
+    ], [button('Zurück', () => go('own'), { icon: 'back', size: 'lg' }), button(host ? 'Abschließen und verbergen' : submit ? 'Antworten abschicken' : link ? 'Weiter zum Abschicken' : 'Antwortdatei erstellen', guarded(finish), { kind: 'primary', size: 'lg', icon: host ? 'lock' : link ? 'next' : 'download', after: link })]);
+  }
+  function sentView() {
+    const change = button('Antworten ändern', () => { exported = null; go('overview'); }, { kind: 'ghost', icon: 'pen' });
+    if (exported.sent) return shell([
+      h('div', { class: 'p-hero done' }, h('h1', null, 'Angekommen!'), h('p', null, 'Danke, mehr musst du nicht tun. Bis zum Spieleabend!')),
+      h('p', { class: 'hint' }, 'Du willst doch etwas ändern oder zurückziehen? Öffne denselben Link auf diesem Gerät, passe deine Antworten an und schick sie noch einmal ab. Die neue Fassung ersetzt die alte.'),
+      h('div', { class: 'q-tools' }, change, button('Zwischenstand & Hilfe', helpDialog, { kind: 'ghost', icon: 'help' })),
+    ]);
+    return shell([
+      h('div', { class: 'p-hero' }, h('h1', null, 'Noch nicht abgeschickt'), h('p', { role: 'alert' }, exported.reason), h('p', null, 'Deine Antworten sind auf diesem Gerät gespeichert.')),
+      h('div', { class: 'stack' }, button('Noch einmal versuchen', guarded(finish), { kind: 'primary', size: 'lg', icon: 'swap', key: 'retry' }), exported.message && button('Stattdessen per WhatsApp senden', guarded(async () => { if ((await sendText(exported.message)) === 'copied') announce('Deine Antworten sind lang und wurden kopiert. Füge sie im Chat ein.'); }), { icon: 'chat' })),
+      h('div', { class: 'q-tools' }, change),
+    ]);
   }
   function done() {
+    if (submit) return sentView();
     if (link) {
       exported ||= { message: answerMessage(build()) };
       return shell([

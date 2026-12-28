@@ -11,7 +11,7 @@ Stand: 28. Dezember 2026, Version 1.0.0. Geprüft wurde die gebaute Datei `dist/
 | Echte Smartphones, Tablets, Fernseher | nicht getestet, siehe [Geräteplan](device-test-plan.md) |
 | Echte Screenreader | nicht getestet |
 
-Automatisch laufen 54 Logiktests (`tests/unit`) und 47 Browsertests (`tests/e2e`).
+Automatisch laufen 60 Logiktests (`tests/unit`) und 51 Browsertests (`tests/e2e`).
 
 ## Abnahmetests
 
@@ -78,6 +78,7 @@ Automatisch laufen 54 Logiktests (`tests/unit`) und 47 Browsertests (`tests/e2e`
 - **Build:** zwei Durchläufe ergeben bytegleiche Hauptdateien.
 - **Bedienablauf:** vom Schnellstart bis zur Löschung über die Oberfläche durchgespielt. Eine Probe mit echten unerfahrenen Personen gab es nicht.
 
+- **Online-Übergabe:** Einladen, Namen wählen, abschicken, abholen, ändern, erinnern, löschen, Verhalten ohne Netz, fremde Zugriffe. Bestanden gegen den offiziellen Firestore-Emulator (1.19.8) mit `online/firestore.rules` und gegen einen Nachbau für Läufe ohne Emulator. Gegen ein echtes Firebase-Projekt wurde noch nicht getestet.
 - **Handy als Hauptgerät:** Weiter-Knopf immer sichtbar, Zahlen per Plus/Minus, Sicherung über das Teilen-Menü, Bildschirm bleibt im Spiel an (beides mit nachgebildeten Browserfunktionen).
 - **Ruhe und Bewegung:** Beim Antworten verrutscht in keinem Format etwas. Animationen folgen nur auf eine Handlung und entfallen bei reduzierter Bewegung.
 - **Web-App:** Kompletter Weg über Links, Offline-Start nach dem ersten Besuch, iPhone-Hinweise (nachgestellt), beschädigte und manipulierte Links, Barrierefreiheit. Getestet mit einem lokalen Webserver. Der Server sah dabei nie Inhalte eines Links.

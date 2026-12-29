@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { catalog, makeEvent, readyEvent, respond } from '../fixtures/make.mjs';
 import { act, availability, playedEntries, restoreTimer, stateOf, summary, timerNow, TRANSITIONS } from '../../src/game/engine.js';
 import { cardRefs, cardView, deriveCards, groupLimits, spontaneousPool } from '../../src/game/cards.js';
-import { ACTIONS, ORDERS } from '../../src/core/config.js';
+import { ACTIONS, ORDERS, PROFILES } from '../../src/core/config.js';
 import { createPackages, packageFor, removeParticipant } from '../../src/state/event-store.js';
 import * as D from '../../src/participant/draft.js';
 import { analyzeBatch, commitImport } from '../../src/transfer/response-import.js';
@@ -253,4 +253,23 @@ test('T30 Jeder als verfügbar gezeigte Rundentyp lässt sich auch bei Gewicht 0
   const open = Object.entries(availability(e, catalog).byModule).filter(([, n]) => n > 0).map(([id]) => id);
   assert.ok(open.includes('spontaneous') && open.includes('who'));
   for (const id of open) assert.equal(act(e, catalog, 'special', { module: id }, 9000).session.current.module, id);
+});
+
+test('Alle eigenen Fragen aus den Fragebögen kommen im Spiel vor, früh und in jeder Reihenfolge', () => {
+  for (const profile of Object.keys(PROFILES)) for (const order of Object.keys(ORDERS)) {
+    let e = readyEvent(3, { count: 8 }); e = { ...e, gameSettings: { ...structuredClone(PROFILES[profile].game), order } };
+    e.participants.forEach((p, i) => { e.responses[p.id].customQuestions = [{ id: `cq_${i}`, text: `Eigene Frage ${i}?`, intensity: 1 }]; });
+    const at = []; e = begin(e);
+    for (let n = 0; n < 400 && e.session.notice !== 'exhausted' && at.length < 3; n += 1) { if (stateOf(e) !== 'choose' && e.session.current?.customId && at.at(-1)?.id !== e.session.current.customId) at.push({ id: e.session.current.customId, n: playedEntries(e.session).length }); e = step(e); }
+    assert.equal(new Set(at.map((x) => x.id)).size, 3, `${profile}/${order}`); assert.ok(at[2].n <= 20, `${profile}/${order}: ${at[2].n}`);
+  }
+});
+
+test('Eigene Fragen passen auch in ein kurzes Spiel und gehen am Ende nicht verloren', () => {
+  const own = (e, n) => { e.responses[e.participants[0].id].customQuestions = Array.from({ length: n }, (_, i) => ({ id: `cq_${i}`, text: `Eigene Frage ${i}?`, intensity: 1 })); return e; };
+  const seen = (e) => new Set([...e.session.history.map((h) => h.card), e.session.current].filter((c) => c?.customId).map((c) => c.customId)).size;
+  let e = begin(own(settings(readyEvent(3, { count: 8 }), { cardLimit: 6 }), 2)); for (let i = 0; i < 6 && stateOf(e) !== 'limit'; i += 1) e = step(e); assert.equal(seen(e), 2);
+  // Ganz ohne Antworten bleiben die eigenen Fragen spielbar; Gewicht 0 schaltet sie ab
+  const few = own(settings(readyEvent(2, { count: 1 }), { roundWeights: only('classic', 'custom') }), 6); assert.equal(seen(playOut(few)), 6);
+  assert.equal(seen(playOut(own(settings(readyEvent(2, { count: 3 }), { roundWeights: only('classic') }), 2))), 0);
 });

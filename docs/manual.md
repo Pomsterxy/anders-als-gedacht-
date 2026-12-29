@@ -86,7 +86,7 @@ Unter **Fragen** kannst du alle Fragen durchsuchen und filtern, eigene anlegen, 
 1. Speichere die HTML-Datei auf deinem Gerät und öffne sie in einem Browser, nicht nur in der Vorschau des Messengers.
 2. Wähle, wie persönlich es werden darf, und schließe auf Wunsch Themen aus. Das zeigt die App niemandem an.
 3. Beantworte die Fragen. Du kannst jede **überspringen**, mit **Andere Frage** tauschen und später ändern. Eine Begründung ist freiwillig.
-4. Auf Wunsch schlägst du eine eigene Frage für die Runde vor.
+4. Auf Wunsch schlägst du eigene Fragen für die Runde vor. Alle eigenen Fragen kommen im Spiel vor, spätestens nach je vier anderen Karten. Ausnahme: Eine Frage ist persönlicher, als es jemand in der Runde möchte.
 5. Tippe am Ende auf **Antwortdatei erstellen**. Mit **Per WhatsApp & Co. teilen** schickst du sie direkt zurück. Fehlt der Knopf, hänge die gespeicherte Datei im Chat als Dokument an.
 
 **Etwas ändern oder zurückziehen:** Öffne den Fragebogen wieder, passe die Antworten an und erstelle eine neue Datei. Sie bekommt automatisch die nächste Fassungsnummer. Was im Spiel schon gezeigt wurde, lässt sich nicht zurückholen.

@@ -81,13 +81,11 @@ test('T13/T19 Rücknahme und nicht freigegebene Inhalte verlassen das Gerät nic
   }
   await page.locator('[data-key="own-text"]').fill('Was war euer peinlichster Tanz?');
   await b(page, 'Frage hinzufügen').click();
-  await page.getByText('Bitte schalte zuerst die Freigabe').waitFor();
-  await page.locator('[data-key="own-consent"]').check({ force: true });
-  await b(page, 'Frage hinzufügen').click();
   await page.locator('.own-list li').waitFor();
-  await b(page, 'Weiter').click();
+  // Nur eingetippt, nicht „hinzugefügt“: geht trotzdem mit
+  await page.locator('[data-key="own-text"]').fill('Wer von euch singt am lautesten?'); await b(page, 'Frage übernehmen und weiter').click();
   const text = readFileSync(await save(page, () => b(page, 'Antwortdatei erstellen').click()), 'utf8');
-  assert.doesNotMatch(text, /ZURUECK|NICHTFREI/); assert.match(text, /OFFEN/); assert.match(text, /peinlichster Tanz/);
+  assert.doesNotMatch(text, /ZURUECK|NICHTFREI/); assert.match(text, /OFFEN/); assert.match(text, /peinlichster Tanz/); assert.match(text, /singt am lautesten/);
   // Korrektur ergibt die nächste Fassung
   await b(page, 'Antworten ändern').click(); await page.locator('.q-row').first().click(); await page.locator('[data-key="a-text"]').fill('NEU');
   await b(page, 'Übersicht').click(); await b(page, 'Zum Abschluss').click(); await b(page, 'Weiter').click();

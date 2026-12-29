@@ -1,5 +1,5 @@
 // Hält die App offline verfügbar. Sieht nie Inhalte: Der Teil hinter „#“ gehört nicht zur Anfrage.
-const CACHE = 'aag-fa0f20495217';
+const CACHE = 'aag-7d8d417fd5bc';
 const FILES = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 // Andere Apps auf derselben Adresse nicht anfassen

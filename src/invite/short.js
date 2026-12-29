@@ -4,6 +4,7 @@ import { canonical, clone, digest } from '../core/utils.js';
 import { isObject, isText, LIMITS } from '../core/schemas.js';
 import { PROFILES } from '../core/config.js';
 import { generateAssignments } from '../questions/generator.js';
+import { packRotation, unpackRotation } from '../questions/rotation.js';
 import { assignmentOf, packageFor } from '../state/event-store.js';
 import { decode, decodeInvite, encode, encodeInvite, fromSafe, toSafe } from '../transfer/link.js';
 import { longKey, SHORT_KEY, shortKey } from './crypto.js';
@@ -13,9 +14,9 @@ const base = (profile) => ({ ...clone(PROFILES[profile].prep), excludedSubs: [] 
 const print = (list) => list.map((q) => digest(q)).join();
 const checksum = (text) => parseInt(digest(text), 36) % 0x100000000;
 
-function replay(config, size, questions) {
+function replay(config, size, questions, rotation) {
   const participants = Array.from({ length: size }, (_, i) => ({ id: i }));
-  return generateAssignments({ questions, participants, targets: participants, config, seed: config.seed }).assignments.map((a) => ({ count: a.questions.length, list: [...a.questions, ...a.replacements].map((x) => x.q) }));
+  return generateAssignments({ questions, participants, targets: participants, config, seed: config.seed, rotation }).assignments.map((a) => ({ count: a.questions.length, list: [...a.questions, ...a.replacements].map((x) => x.q) }));
 }
 
 /** Liefert null, wenn sich dieser Abend nicht kurz fassen lässt. */
@@ -23,9 +24,9 @@ export function encodeShort(event, builtin, categoryNames) {
   const people = event.participants.filter((p) => p.packageId); const tags = people.map((p) => p.packageId.slice(4, 4 + TAG));
   // Kürzel müssen auch gegenüber früheren Fragebögen eindeutig sein
   const known = Object.keys(event.assignments).map((id) => id.slice(4, 4 + TAG)); if (new Set(known).size !== known.length || !tags.every((t) => /^[0-9a-f]{4}$/.test(t))) return null;
-  const { config, ids } = event.recipe || { config: event.config, ids: event.participants.map((p) => p.id) }; const { seed, ...rest } = config;
+  const { config, ids, rotation = null } = event.recipe || { config: event.config, ids: event.participants.map((p) => p.id) }; const { seed, ...rest } = config;
   if (!PROFILES[event.profile] || !Number.isInteger(seed)) return null;
-  const drawn = replay(config, ids.length, builtin); let prints = '';
+  const drawn = replay(config, ids.length, builtin, rotation); let prints = '';
   const rows = people.map((p) => {
     const a = assignmentOf(event, p.id); const at = ids.indexOf(p.id); const list = [...a.questions, ...a.replacements].map((x) => event.questionStore[x.key]); const own = print(list); prints += own;
     const same = at >= 0 && drawn[at].count === a.questions.length && print(drawn[at].list) === own && a.intensity.min === config.minIntensity && a.intensity.max === config.maxIntensity && (!a.roster || canonical(a.roster) === canonical(ids.filter((id) => id !== p.id)));
@@ -33,6 +34,7 @@ export function encodeShort(event, builtin, categoryNames) {
     return same ? at : [at, ...decode(encodeInvite(packageFor(event, p.id, categoryNames), a, builtin)).slice(6)];
   });
   const usual = base(event.profile); const changed = Object.fromEntries(Object.entries(rest).filter(([k, v]) => canonical(v) !== canonical(usual[k])));
+  if (rotation) changed.r = packRotation(rotation, config.categoryWeights);
   const names = people.map((p) => packageFor(event, p.id).participantName); const plain = people.length === ids.length && rows.every((r, i) => r === i);
   const head = [event.name, names, event.deadline || 0, event.profile, changed, plain ? 0 : [ids.length, rows]];
   while (head.at(-1) === 0 || (isObject(head.at(-1)) && !Object.keys(head.at(-1)).length)) head.pop();
@@ -61,7 +63,8 @@ export function decodeShort(code, builtin, categoryNames, broken) {
   const usual = base(profile); const config = { ...usual, ...Object.fromEntries(Object.entries(changed).filter(([k]) => Object.hasOwn(usual, k))), seed };
   const [size, rows] = special === 0 ? [names.length, names.map((_, i) => i)] : Array.isArray(special) ? special : [];
   if (!usable(config) || !Number.isInteger(size) || size < 1 || size > LIMITS.participants || !Array.isArray(rows) || rows.length !== names.length || !rows.every((r) => (Array.isArray(r) ? Number.isInteger(r[0]) : Number.isInteger(r) && r >= 0 && r < size))) throw broken();
-  let drawn; try { drawn = replay(config, size, builtin); } catch { throw broken(); }
+  const rotation = changed.r === undefined ? null : unpackRotation(changed.r, config.categoryWeights); if (changed.r !== undefined && !rotation) throw broken();
+  let drawn; try { drawn = replay(config, size, builtin, rotation); } catch { throw broken(); }
   const suffix = digest(pub); const places = rows.map((r) => (Array.isArray(r) ? r[0] : r));
   const people = rows.map((row, i) => {
     let parts = Array.isArray(row) ? row.slice(1) : null;

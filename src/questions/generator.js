@@ -1,5 +1,6 @@
 // Regelbasierter Fragengenerator: filtert, gewichtet, verteilt. Keine KI, kein Netzwerk.
 import { clone, createRng, digest, largestRemainder, uid } from '../core/utils.js';
+import { inOrder } from './rotation.js';
 
 export function filterPool(questions, config, playerCount) {
   const blocked = new Set(config.excludedSubs || []);
@@ -81,7 +82,7 @@ export function snapshot(q) {
  * Erzeugt Pakete für targets. Bestehende Pakete anderer Personen bleiben unberührt,
  * ihre gemeinsamen Fragen werden bei Nachzüglern wiederverwendet.
  */
-export function generateAssignments({ questions, participants, targets, config, seed, existing = [] }) {
+export function generateAssignments({ questions, participants, targets, config, seed, existing = [], rotation = null }) {
   const rng = createRng(seed);
   const pool = filterPool(questions, config, participants.length);
   const wanted = sharedCount(config);
@@ -89,22 +90,44 @@ export function generateAssignments({ questions, participants, targets, config, 
   const usage = new Map();
   for (const a of existing) for (const q of a.items) usage.set(q.id, (usage.get(q.id) || 0) + 1);
 
+  // Mit Rotation stammen die Hauptfragen aus dem nächsten Stück jedes Themas, Ersatzfragen aus der entfernten Hälfte.
+  // Reicht das Stück nicht, wird es schrittweise größer, zuletzt ist es der ganze Pool.
+  let front = []; let back = null;
+  const pick = (part, all, count, groups, used) => {
+    let out = [];
+    for (const list of [...(part || []), all]) { if (out.length < count) out = [...out, ...pickQuestions(list, count - out.length, config, rng, new Set([...groups, ...out.map((q) => q.semanticGroup)]), used)]; }
+    return out;
+  };
+  const cutPool = (missing) => {
+    if (!rotation) return;
+    const byCat = {}; for (const q of pool) (byCat[q.category] ||= []).push(q);
+    const weights = Object.fromEntries(Object.entries(config.categoryWeights).filter(([c, w]) => w > 0 && byCat[c]));
+    const together = largestRemainder(missing, weights); const own = largestRemainder(config.count - wanted, weights);
+    front = [1.15, 1.5, 2, 3].map(() => []); back = [];
+    for (const [c, list] of Object.entries(byCat)) {
+      const need = (together[c] || 0) + (own[c] || 0) * targets.length; const size = need && Math.ceil(need * 1.15) + 1; const cut = (f) => need && Math.ceil(need * f) + 1;
+      const order = inOrder(list, rotation[c] ?? 0); [1.15, 1.5, 2, 3].forEach((f, i) => front[i].push(...order.slice(0, cut(f)))); back.push(...order.slice(Math.max(size, Math.floor(order.length / 2))));
+    }
+  };
+
   // Gemeinsame Fragen: aus vorhandenen Paketen übernehmen, sonst neu wählen
   const allowed = new Set(pool.map((q) => q.id));
   let shared = [];
   if (existing.length) shared = existing[0].items.filter((q) => q.shared && allowed.has(q.id)).map((q) => q.snapshot).slice(0, wanted);
+  cutPool(wanted - shared.length);
   if (shared.length < wanted) {
     const groups = new Set(shared.map((q) => q.semanticGroup));
-    shared = [...shared, ...pickQuestions(pool, wanted - shared.length, config, rng, groups)];
+    shared = [...shared, ...pick(front, pool, wanted - shared.length, groups)];
   }
   const sharedIds = new Set(shared.map((q) => q.id));
   const sharedGroups = new Set(shared.map((q) => q.semanticGroup));
   const individualPool = pool.filter((q) => !sharedIds.has(q.id));
+  if (rotation) { front = front.map((l) => l.filter((q) => !sharedIds.has(q.id))); back = back.filter((q) => !sharedIds.has(q.id)); }
 
   const report = { shortages: [], overlaps: 0, shared: shared.length, pool: pool.length, reserveShort: [] };
   const packages = [];
   for (const person of targets) {
-    const own = pickQuestions(individualPool, config.count - shared.length, config, rng, sharedGroups, usage);
+    const own = pick(front, individualPool, config.count - shared.length, sharedGroups, usage);
     report.overlaps += own.filter((q) => usage.get(q.id)).length;
     for (const q of own) usage.set(q.id, (usage.get(q.id) || 0) + 1);
     const list = rng.shuffle([...shared.map((q) => ({ q, shared: true })), ...own.map((q) => ({ q, shared: false }))]);
@@ -115,9 +138,9 @@ export function generateAssignments({ questions, participants, targets, config, 
   for (const pack of packages) {
     const groups = new Set(pack.list.map((x) => x.q.semanticGroup));
     const size = Math.min(60, Math.max(6, Math.ceil(config.count * 0.8)));
-    const low = pickQuestions(individualPool.filter((q) => q.intensity === config.minIntensity), Math.ceil(size / 2), config, rng, groups, usage);
+    const low = pick(back && [back.filter((q) => q.intensity === config.minIntensity)], individualPool.filter((q) => q.intensity === config.minIntensity), Math.ceil(size / 2), groups, usage);
     for (const q of low) groups.add(q.semanticGroup);
-    const rest = pickQuestions(individualPool, size - low.length, config, rng, groups, usage);
+    const rest = pick(back && [back], individualPool, size - low.length, groups, usage);
     pack.replacements = [...low, ...rest];
     for (const q of pack.replacements) usage.set(q.id, (usage.get(q.id) || 0) + 1);
     if (pack.replacements.length < Math.min(3, config.count)) report.reserveShort.push(pack.person.id);

@@ -3,6 +3,7 @@ import { clone, randomSeed, uid } from '../core/utils.js';
 import { isObject, isText, LIMITS, validateQuestion, isValidAnswer } from '../core/schemas.js';
 import { PROFILES } from '../core/config.js';
 import { createParticipant, displayNames } from '../core/participants.js';
+import { advance } from '../questions/rotation.js';
 import { generateAssignments, questionKey, snapshot } from '../questions/generator.js';
 
 export function createEvent({ name, deadline = '', profile = 'cozy' }) {
@@ -74,17 +75,18 @@ function storeAssignment(event, a) {
 }
 
 /** Erzeugt Fragenpakete für die genannten Personen (Standard: alle ohne Paket). */
-export function createPackages(event, catalog, targetIds) {
+export function createPackages(event, catalog, targetIds, rotation = null) {
   const next = clone(event);
   const targets = next.participants.filter((p) => (targetIds ? targetIds.includes(p.id) : !p.packageId));
   const existing = next.participants.filter((p) => p.packageId && !targets.includes(p))
     .map((p) => ({ items: next.assignments[p.packageId].questions.map((x) => ({ id: next.questionStore[x.key].id, shared: x.shared, snapshot: next.questionStore[x.key] })) }));
   next.config.seed = (next.config.seed + 1) >>> 0;
-  const { assignments, report } = generateAssignments({ questions: catalog, participants: next.participants, targets, config: next.config, seed: next.config.seed, existing });
+  const { assignments, report } = generateAssignments({ questions: catalog, participants: next.participants, targets, config: next.config, seed: next.config.seed, existing, rotation });
   for (const a of assignments) storeAssignment(next, a);
   // Daraus lassen sich dieselben Fragen noch einmal zusammenstellen; das hält den Gruppenlink kurz
-  if (targets.length === next.participants.length) next.recipe = { config: clone(next.config), ids: targets.map((p) => p.id) };
-  return { event: collectGarbage(next), report };
+  if (targets.length === next.participants.length) next.recipe = { config: clone(next.config), ids: targets.map((p) => p.id), ...(rotation && { rotation }) };
+  const used = assignments.flatMap((a) => a.questions.map((x) => x.q));
+  return { event: collectGarbage(next), report, used, rotation: rotation && advance(rotation, used) };
 }
 
 /** Manuelle Kontrolle: neue Fragenliste für eine Person; das Paket erhält eine neue Identität. */

@@ -1,6 +1,7 @@
 // Anwendungszustand der Hauptanwendung: ein aktiver Spieleabend, Bibliothek, Einstellungen, Navigation.
 import { createStorage } from '../state/storage.js';
-import { validateEvent } from '../state/event-store.js';
+import { createPackages, validateEvent } from '../state/event-store.js';
+import { startRotation } from '../questions/rotation.js';
 import { effectiveCatalog, effectiveCategories, emptyLibrary, validateLibrary } from '../state/library-store.js';
 import { initialSettings } from '../core/config.js';
 import { displayInitials, displayNames } from '../core/participants.js';
@@ -44,9 +45,21 @@ export function createContext(render) {
     },
     /** Einziger Schreibweg für Veranstaltungsdaten */
     commit(event, { silent } = {}) {
+      const card = event.session?.current; if (card && card.cardId !== ctx.event?.session?.current?.cardId) ctx.remember([card.group, card.story].filter(Boolean));
       ctx.event = event;
       if (storage.available) storage.write(`event:${event.id}`, event); else memory[`event:${event.id}`] = event;
       if (!silent) render();
+    },
+    /** Was an früheren Abenden dran war, das Neueste zuletzt. Bleibt auf diesem Gerät. */
+    seen: () => (Array.isArray(ctx.settings.seen) ? ctx.settings.seen.filter((x) => typeof x === 'string') : []),
+    remember(keys) { if (keys.length) { const now = new Set(keys); ctx.saveSettings({ seen: [...ctx.seen().filter((x) => !now.has(x)), ...now].slice(-1500) }); } },
+    /** Neue Fragebögen; macht in jedem Thema dort weiter, wo der letzte Abend aufgehört hat */
+    createPackages(event, ids) {
+      const known = new Set(ctx.settings.rotation ? [] : ctx.events().flatMap((e) => Object.values(e.questionStore).map((q) => q.id)));
+      const start = startRotation(ctx.settings.rotation, event.config.categoryWeights, ctx.catalog(), known);
+      const result = createPackages(event, ctx.catalog(), ids, start);
+      ctx.saveSettings({ rotation: { ...ctx.settings.rotation, ...result.rotation } }); ctx.remember(result.used.map((q) => q.semanticGroup));
+      return result;
     },
     deleteEvent(id) {
       storage.remove(`event:${id}`);

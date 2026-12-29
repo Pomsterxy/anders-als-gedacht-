@@ -91,11 +91,22 @@ function categoryWeight(event, s, category) {
   return base * (s.themeBoost?.left > 0 && s.themeBoost.category === category ? 40 : 1);
 }
 
+/** Unverbrauchtes zuerst; geht es aus, kommt das, was am längsten zurückliegt. avoid: Neuestes zuletzt */
+const ENOUGH = 8;
+function freshFirst(list, avoid, keyOf) {
+  if (!Array.isArray(avoid) || !avoid.length) return list;
+  const rank = new Map(avoid.map((k, i) => [k, i])); const age = (x) => rank.get(keyOf(x)) ?? -1;
+  const fresh = list.filter((x) => age(x) < 0);
+  return fresh.length >= ENOUGH ? fresh : [...list].sort((a, b) => age(a) - age(b)).slice(0, ENOUGH);
+}
+const poolKind = (q) => (q.spontaneousKind === 'who' ? 'who' : q.answerType === 'dilemma' ? 'dilemma' : 'open');
+const freshPool = (pool, avoid) => ['who', 'dilemma', 'open'].flatMap((k) => freshFirst(pool.filter((q) => poolKind(q) === k), avoid, (q) => q.semanticGroup));
+
 /** Aktuell verfügbare, noch nicht gezeigte Karten je Rundentyp */
 export function availability(event, catalog, session = null) {
   const s = session || { usedRefs: [], usedCards: [], usedGroups: [], usedCustom: [] };
   const prepared = deriveCards(event).filter((c) => isPreparedCardFresh(c, s));
-  const pool = spontaneousPool(event, catalog, s.usedGroups);
+  const pool = freshPool(spontaneousPool(event, catalog, s.usedGroups), s.avoid);
   const custom = customPool(event, s.usedCustom);
   const byModule = Object.fromEntries(Object.keys(MODULES).map((m) => [m, 0]));
   for (const c of prepared) byModule[c.module] += 1;
@@ -147,13 +158,13 @@ function buildAction(id, event, s, rng, av, catalog) {
     case 'perspective': return dilemmas.length ? make({ ...take(dilemmas), personIds: two(), instruction: 'Was würde {1} wählen? {0} legt sich fest und begründet. Danach verrät {1} die eigene Wahl.' }) : null;
     case 'brave_choice': return dilemmas.length ? make({ ...take(dilemmas), instruction: 'Einigt euch als Gruppe auf eine Seite. Wer überzeugt die anderen?' }) : null;
     case 'tell_more': {
-      const list = STORY_PROMPTS.map((t, i) => [t, i]).filter(([, i]) => !s.usedStories.includes(`s${i}`));
+      const list = freshFirst(STORY_PROMPTS.map((t, i) => [t, i]).filter(([, i]) => !s.usedStories.includes(`s${i}`)), s.avoid, ([, i]) => `s${i}`);
       if (!list.length) return null;
       const [text, i] = rng.pick(list);
       return make({ cardId: `action:tell_more:${i}`, story: `s${i}`, prompt: text, personIds: [least(rng, ids, guess)], instruction: 'Wenn du magst, {0}: Erzähl! Sonst übernimmt, wer Lust hat.' });
     }
     case 'common_ground': {
-      const list = COMMON_TOPICS.map((t, i) => [t, i]).filter(([, i]) => !s.usedStories.includes(`c${i}`));
+      const list = freshFirst(COMMON_TOPICS.map((t, i) => [t, i]).filter(([, i]) => !s.usedStories.includes(`c${i}`)), s.avoid, ([, i]) => `c${i}`);
       if (!list.length) return null;
       const [text, i] = rng.pick(list);
       return make({ cardId: `action:common_ground:${i}`, story: `c${i}`, prompt: text, instruction: 'Findet drei Beispiele, denen wirklich alle zustimmen.' });
@@ -356,7 +367,7 @@ export function act(event, catalog, type, payload = {}, now = Date.now()) {
       const g = event.gameSettings;
       next.session = {
         status: 'active', seed, rng: seed, serial: 0, lockUntil: 0, current: null, phase: 'hidden', hint: false, view: null, notice: null, history: [],
-        usedCards: [], usedRefs: [], usedGroups: [], usedCustom: [], usedStories: [], pointer: { subject: null, category: null, left: 0 }, sinceAction: 0, themeBoost: null,
+        usedCards: [], usedRefs: [], usedGroups: [], usedCustom: [], usedStories: [], avoid: payload.avoid || [], pointer: { subject: null, category: null, left: 0 }, sinceAction: 0, themeBoost: null,
         timer: { activeMs: 0, pausedMs: 0, running: true, since: now, mark: now }, limits: { cards: g.cardLimit || 0, timeMs: (g.timeLimitMin || 0) * 60000 }, startedAt: now, endedAt: null, messages: [],
       };
       if (!draw(next, next.session, catalog, now)) next.session.notice = 'exhausted';

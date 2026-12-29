@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { PROFILES } from '../../src/core/config.js';
 import { addParticipant, applyProfile, createPackages, packageFor, removeParticipant, renameParticipant, validateEvent } from '../../src/state/event-store.js';
 import { CATEGORY_NAMES, builtinCatalog } from '../../src/questions/builtin-catalog.js';
+import { startRotation } from '../../src/questions/rotation.js';
 import { analyzeBatch, pastedEntries } from '../../src/transfer/response-import.js';
 import { decode, encode, encodeAnswers, fromSafe, toSafe } from '../../src/transfer/link.js';
 import { groupLink, readGroup, findEvent, inviteMark, newInvite, sealedCodes, sealedUrl, unlockText } from '../../src/invite/group.js';
@@ -25,8 +26,8 @@ async function reply(e, i, options) {
 
 test('Kurzer Link: jede Person bekommt genau ihren Fragebogen, in allen Profilen', async () => {
   for (const [n, count] of [[2, 6], [4, 12], [8, 15], [12, 15]]) for (const profile of Object.keys(PROFILES)) {
-    const start = applyProfile(makeEvent(n, {}), profile); start.config.count = count; const e = { ...createPackages(start, builtin).event, invite: await newInvite() };
-    const link = linkOf(e); assert.equal(link.kind, 'short'); assert.ok(link.code.length < 110 + n * 14, `${n} Personen: ${link.code.length}`); matches(e, read(link).people);
+    const start = applyProfile(makeEvent(n, {}), profile); start.config.count = count; const rotation = n === 8 ? null : startRotation({}, start.config.categoryWeights, builtin); const e = { ...createPackages(start, builtin, undefined, rotation).event, invite: await newInvite() };
+    const link = linkOf(e); assert.equal(link.kind, 'short'); assert.ok(link.code.length < 138 + n * 14, `${n} Personen: ${link.code.length}`); matches(e, read(link).people);
   }
 });
 

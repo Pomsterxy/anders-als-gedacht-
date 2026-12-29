@@ -28,7 +28,7 @@ export function gameSetupView(ctx) {
     h('div', { class: 'panel' }, h('h2', { class: 'h3' }, 'Spielprofil'), h('div', { class: 'chips' }, Object.entries(PROFILES).filter(([id]) => id !== 'custom').map(([id, p]) => button(p.name, () => { update({ ...clone(p.game), timeLimitMin: g.timeLimitMin, cardLimit: g.cardLimit }); announce(`Spielmischung „${p.name}“ übernommen`); }, { icon: p.icon, key: `gp-${id}` })))),
     limitFields(g, update), h('h2', null, 'Feineinstellungen'), gameSettings(ctx, g, update, { availability: av.byModule }),
     !playable && notice('error', av.answers ? 'Mit den gewählten Rundentypen gibt es keine vorbereitete Karte. Erhöhe das Gewicht eines möglichen Rundentyps.' : 'Es liegen noch keine spielbaren Antworten vor.'),
-    h('div', { class: 'wizard-nav' }, button('Zurück', () => ctx.go('abend'), { icon: 'back' }), button('Spiel starten', () => { ctx.commit(act(ctx.event, ctx.catalog(), 'start'), { silent: true }); play('special'); ctx.go('spiel'); }, { kind: 'primary', size: 'lg', icon: 'play', disabled: !playable })));
+    h('div', { class: 'wizard-nav' }, button('Zurück', () => ctx.go('abend'), { icon: 'back' }), button('Spiel starten', () => { ctx.commit(act(ctx.event, ctx.catalog(), 'start', { avoid: ctx.seen() }), { silent: true }); play('special'); ctx.go('spiel'); }, { kind: 'primary', size: 'lg', icon: 'play', disabled: !playable })));
 }
 
 /** Rechnet mit Layoutmaßen, weil die Drehanimation die sichtbaren Maße kurz verfälscht. */

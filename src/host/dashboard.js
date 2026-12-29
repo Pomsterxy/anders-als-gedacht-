@@ -118,7 +118,7 @@ function textFormDialog(ctx, pid) {
 async function regenerate(ctx, pid) {
   const p = E.participantOf(ctx.event, pid); const name = ctx.names()[pid];
   if (p.packageId && !(await confirmDialog({ title: `Neue Fragen für ${name}?`, confirm: 'Neue Fragen erstellen', danger: Boolean(ctx.event.responses[pid]), text: ['Es entsteht ein neues Fragenpaket nach den aktuellen Einstellungen.', p.fileCreatedAt ? 'Der bisherige Fragebogen wird ungültig. Antworten darauf lassen sich nicht mehr importieren.' : '', ctx.event.responses[pid] ? 'Bereits importierte Antworten dieser Person werden gelöscht.' : ''].filter(Boolean) }))) return;
-  const { event, report } = E.createPackages(ctx.event, ctx.catalog(), [pid]);
+  const { event, report } = ctx.createPackages(ctx.event, [pid]);
   ctx.commit(event);
   announce(report.shortages.length ? 'Weniger Fragen als gewünscht, weil passende fehlen.' : `Neue Fragen für ${name} erstellt`, report.shortages.length ? 'error' : 'ok');
 }
@@ -183,7 +183,7 @@ export function dashboardView(ctx) {
     h('div', { class: 'dash-head' }, h('div', null, h('h1', null, e.name), h('p', { class: 'lead' }, web ? `${returned} von ${e.participants.length} haben geantwortet` : `${returned} von ${e.participants.length} Rückgaben importiert`, e.deadline && ` · Rückgabe bis ${formatDate(e.deadline)}`), h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': e.participants.length, 'aria-valuenow': returned, 'aria-label': 'Importierte Rückgaben' }, h('span', { style: { width: `${e.participants.length ? (returned / e.participants.length) * 100 : 0}%` } }))),
       !(web && !canPlay && !e.session && e.participants.some((p) => p.packageId)) && h('div', { class: 'dash-actions' }, button(e.session ? 'Zum Spiel' : 'Spiel vorbereiten', () => ctx.go(e.session ? (e.session.status === 'finished' ? 'rueckblick' : 'spiel') : 'spielstart'), { kind: canPlay ? 'primary' : 'secondary', size: 'lg', icon: 'play', disabled: !canPlay && !e.session }), !canPlay && !e.session && h('p', { class: 'hint' }, 'Sobald mindestens eine Rückgabe mit Antworten da ist, kann es losgehen. Wer nichts abgibt, rät trotzdem mit.'))),
     ctx.undo && notice('ok', h('p', null, ctx.undo.label), button('Rückgängig machen', () => { const before = ctx.undo.event; ctx.undo = null; ctx.commit(before); announce('Import rückgängig gemacht'); }, { size: 'sm', icon: 'undo' })),
-    withoutPack.length > 0 && notice('info', h('p', null, `${plural(withoutPack.length, 'Person hat', 'Personen haben')} noch keine Fragen.`), button('Jetzt erstellen', guarded(() => { const { event, report } = E.createPackages(ctx.event, ctx.catalog(), withoutPack.map((p) => p.id)); ctx.commit(event); announce(report.shortages.length ? 'Weniger Fragen als gewünscht, weil passende fehlen.' : 'Fragen erstellt', report.shortages.length ? 'error' : 'ok'); }), { size: 'sm', icon: 'plus' })),
+    withoutPack.length > 0 && notice('info', h('p', null, `${plural(withoutPack.length, 'Person hat', 'Personen haben')} noch keine Fragen.`), button('Jetzt erstellen', guarded(() => { const { event, report } = ctx.createPackages(ctx.event, withoutPack.map((p) => p.id)); ctx.commit(event); announce(report.shortages.length ? 'Weniger Fragen als gewünscht, weil passende fehlen.' : 'Fragen erstellt', report.shortages.length ? 'error' : 'ok'); }), { size: 'sm', icon: 'plus' })),
     web && invitePanel(ctx),
     h('div', { class: 'toolbar' }, !web && button('Rückgaben importieren', () => importDialog(ctx), { kind: 'primary', icon: 'upload' }), !web && button('Alle Dateien als ZIP', guarded(() => saveAll(ctx)), { icon: 'download', disabled: !e.participants.some((p) => p.packageId) }), button('Person hinzufügen', () => addDialog(ctx), { icon: 'plus' }), button('Einstellungen', () => ctx.go('einrichten/3'), { icon: 'sliders' }), button('Sicherung', () => backupDialog(ctx), { icon: 'save' })),
     h('ul', { class: 'persons' }, e.participants.map(card)),
@@ -194,7 +194,7 @@ export function dashboardView(ctx) {
 
 function addDialog(ctx) {
   const input = h('input', { type: 'text', maxlength: LIMITS.name, key: 'late-name', autocomplete: 'off' });
-  const save = guarded(() => { ctx.commit(E.createPackages(E.addParticipant(ctx.event, input.value), ctx.catalog()).event); d.close(); announce('Person hinzugefügt und Fragen erstellt'); });
+  const save = guarded(() => { ctx.commit(ctx.createPackages(E.addParticipant(ctx.event, input.value)).event); d.close(); announce('Person hinzugefügt und Fragen erstellt'); });
   const d = openDialog({ title: 'Person hinzufügen', body: [field('Name', input), h('p', { class: 'hint' }, 'Bestehende Pakete bleiben gültig. In schon erstellten Fragebögen steht die neue Person bei Personenwahl-Fragen nicht zur Auswahl.')], actions: (x) => [button('Abbrechen', () => x.close()), button('Hinzufügen', save, { kind: 'primary' })] });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); save(); } });
   input.focus();

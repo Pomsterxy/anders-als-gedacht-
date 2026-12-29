@@ -24,6 +24,8 @@ Die folgenden Abschnitte beschreiben alle Funktionen. Wo dort von Dateien die Re
 
 1. Lege `ANDERS_ALS_GEDACHT.html` in einen festen Ordner und öffne sie mit einem Doppelklick.
 2. Tippe auf **Neuer Spieleabend** und wähle ein Profil: Partyabend, Beste Freunde, Gemütliche Runde, Deep Talk, Sinnlicher Abend (ab 18) oder Eigene Mischung. Das Thema **Sinnlich & spicy** kommt sonst nirgends vor. In anderen Abenden mischst du es im Schritt **Fragen** unter **Experte** dazu.
+
+**Wenig Wiederholungen:** Die App merkt sich auf deinem Gerät, wie weit ihr in jedem Thema seid. Jeder neue Abend macht dort weiter. Eine Frage kommt erst wieder, wenn das Thema einmal durch ist. Auch Spontankarten früherer Abende werden gemieden. Das klappt nur, wenn du die Abende immer auf demselben Gerät anlegst.
 3. Trage die Namen ein, mehrere mit Komma getrennt. Spielst du mit, trag dich auch ein.
 4. Prüfe Fragenzahl und Intensität. Unter **Experte** steuerst du Themen, Formate, Rundentypen, Reihenfolge und Aktionskarten.
 5. Tippe auf **Fragen zusammenstellen**. Du siehst nur Zahlen, damit du dich selbst überraschen lassen kannst.

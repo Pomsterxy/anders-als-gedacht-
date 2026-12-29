@@ -64,7 +64,7 @@ export function setupView(ctx, step) {
       const adult = ADULT.some((id) => c.categoryWeights[id] > 0);
       const create = guarded(async () => {
         if (adult && !(await confirmDialog({ title: 'Sind alle mindestens 18?', text: ['Dieser Abend enthält sinnliche Fragen. Lade nur Erwachsene ein, die Lust darauf haben.', 'Jede Person kann Fragen überspringen, eine Grenze setzen oder das Thema ganz ausschließen.'], confirm: 'Ja, alle sind 18 oder älter' }))) return;
-        const { event, report } = E.createPackages(ctx.event, ctx.catalog(), missing.map((p) => p.id));
+        const { event, report } = ctx.createPackages(ctx.event, missing.map((p) => p.id));
         ctx.commit(event, { silent: true });
         if (report.shortages.length) announce('Einige Pakete sind kleiner als gewünscht, weil passende Fragen fehlen.', 'error');
         else announce(report.overlaps ? `Fertig. ${plural(report.overlaps, 'individuelle Frage kommt', 'individuelle Fragen kommen')} mehrfach vor, weil der Pool knapp ist.` : 'Fragen zusammengestellt');

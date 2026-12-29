@@ -37,7 +37,7 @@ test('T40 Katalog: keine wortgleichen Fragen, keine Platzhalter, keine sehr ähn
 
 test('T40 Fragenbibliothek aus der Tabelle: vollständig, richtig zugeordnet, ohne mechanische Spieltexte', () => {
   const lib = questions.filter((q) => q.id.startsWith('q_bib_'));
-  assert.equal(lib.length, 1192); assert.equal(questions.length, 2564);
+  assert.equal(lib.length, 1192); assert.equal(questions.length, 2644);
   const subs = new Map(categories.map((c) => [c.id, c.subcategories.map((s) => s.id)]));
   for (const c of categories) { assert.equal(new Set(subs.get(c.id)).size, c.subcategories.length, c.id); assert.equal(new Set(c.subcategories.map((s) => s.name.replace('&', 'und').toLowerCase())).size, c.subcategories.length, c.id); }
   for (const q of lib) { assert.ok(subs.get(q.category).includes(q.subcategory), q.id); assert.doesNotMatch(q.promptGameTemplate, /^Was hat \{person\} geantwortet/); }

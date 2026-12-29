@@ -82,6 +82,8 @@ export function createPackages(event, catalog, targetIds) {
   next.config.seed = (next.config.seed + 1) >>> 0;
   const { assignments, report } = generateAssignments({ questions: catalog, participants: next.participants, targets, config: next.config, seed: next.config.seed, existing });
   for (const a of assignments) storeAssignment(next, a);
+  // Daraus lassen sich dieselben Fragen noch einmal zusammenstellen; das hält den Gruppenlink kurz
+  if (targets.length === next.participants.length) next.recipe = { config: clone(next.config), ids: targets.map((p) => p.id) };
   return { event: collectGarbage(next), report };
 }
 
@@ -142,6 +144,7 @@ export function validateEvent(e) {
   try {
     if (!isObject(e) || e.schemaVersion !== 1 || !/^evt_/.test(e.id) || !isText(e.name, LIMITS.eventName)) return false;
     if (!Array.isArray(e.participants) || e.participants.length > LIMITS.participants || !isObject(e.config) || !isObject(e.gameSettings) || !validInvite(e.invite)) return false;
+    if (e.recipe !== undefined && !(isObject(e.recipe) && isObject(e.recipe.config) && Array.isArray(e.recipe.ids) && e.recipe.ids.length <= LIMITS.participants)) return false;
     if (!e.participants.every((p) => /^pt_/.test(p.id) && isText(p.name, LIMITS.name) && /^(#[0-9A-Fa-f]{6}|hsl\([\d.]+ [\d.]+% [\d.]+%\))$/.test(p.color))) return false;
     if (new Set(e.participants.map((p) => p.id)).size !== e.participants.length) return false;
     const c = e.config;

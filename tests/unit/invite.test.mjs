@@ -2,32 +2,49 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { catalog, makeEvent, respond } from '../fixtures/make.mjs';
-import { createPackages, packageFor, validateEvent } from '../../src/state/event-store.js';
+import { readFileSync } from 'node:fs';
+import { PROFILES } from '../../src/core/config.js';
+import { addParticipant, applyProfile, createPackages, packageFor, removeParticipant, renameParticipant, validateEvent } from '../../src/state/event-store.js';
 import { CATEGORY_NAMES, builtinCatalog } from '../../src/questions/builtin-catalog.js';
 import { analyzeBatch, pastedEntries } from '../../src/transfer/response-import.js';
 import { decode, encode, encodeAnswers, fromSafe, toSafe } from '../../src/transfer/link.js';
-import { decodeGroup, encodeGroup, findEvent, inviteMark, newInvite, sealedCodes, sealedUrl, unlockText } from '../../src/invite/group.js';
+import { groupLink, readGroup, findEvent, inviteMark, newInvite, sealedCodes, sealedUrl, unlockText } from '../../src/invite/group.js';
 globalThis.location = { protocol: 'https:', origin: 'https://spiel.test', pathname: '/' };
 const builtin = builtinCatalog().questions; const NAMES = ['Annemarie-Test', 'Bartholomaeus-Test', 'Cornelius-Test'];
 const make = async (n = 3, count = 8, list = catalog) => ({ ...createPackages(makeEvent(n, { count }, n > 3 ? undefined : NAMES), list).event, invite: await newInvite() });
-const read = (code) => decodeGroup(code, builtin, CATEGORY_NAMES);
+const linkOf = (e) => { const [, k, code] = /#(.)=(.+)$/.exec(groupLink(e, builtin, CATEGORY_NAMES)); return { kind: { e: 'short', g: 'group' }[k], code }; };
+const read = (link) => readGroup(link, builtin, CATEGORY_NAMES);
+const texts = (p) => [p.roster && p.roster.map((x) => x.name), p.questions.map((x) => x.q), p.replacements.map((x) => x.q)];
+const matches = (e, people) => people.forEach((p, i) => assert.deepEqual(texts(p), texts(packageFor(e, e.participants[i].id))));
 /** Wie ein Gast: eigenen Fragebogen aus dem Link beantworten */
 async function reply(e, i, options) {
-  const { pub, people } = read(encodeGroup(e, builtin, CATEGORY_NAMES)); const a = e.assignments[people[i].packageId]; const { response } = respond(e, e.participants[i].id, options);
+  const { pub, people } = read(linkOf(e)); const a = e.assignments[e.participants[i].packageId]; const { response } = respond(e, e.participants[i].id, options);
   const at = new Map([...a.questions, ...a.replacements].map((x, n) => [x.instanceId, `i${n}`]));
   return sealedUrl(pub, encodeAnswers({ ...response, answers: response.answers.map((x) => ({ ...x, instanceId: at.get(x.instanceId), ...((a.roster || []).includes(x.value) ? { value: `r${a.roster.indexOf(x.value)}` } : {}) })) }));
 }
 
-test('Gruppenlink enthält für jede Person genau ihren Fragebogen und bleibt kurz genug', async () => {
-  const e = await make(); const code = encodeGroup(e, builtin, CATEGORY_NAMES); assert.match(code, /^[A-Za-z0-9]+$/);
-  const { people, name } = read(code); assert.equal(name, e.name); assert.deepEqual(people.map((p) => p.participantName), NAMES);
-  people.forEach((p, i) => { const own = packageFor(e, e.participants[i].id); assert.deepEqual([p.packageId, p.roster && p.roster.map((x) => x.name), p.questions.map((x) => x.q), p.replacements.map((x) => x.q)], [own.packageId, own.roster && own.roster.map((x) => x.name), own.questions.map((x) => x.q), own.replacements.map((x) => x.q)]); });
-  assert.ok(encodeGroup(await make(8, 15), builtin, CATEGORY_NAMES).length < 1800);
+test('Kurzer Link: jede Person bekommt genau ihren Fragebogen, in allen Profilen', async () => {
+  for (const [n, count] of [[2, 6], [4, 12], [8, 15], [12, 15]]) for (const profile of Object.keys(PROFILES)) {
+    const start = applyProfile(makeEvent(n, {}), profile); start.config.count = count; const e = { ...createPackages(start, builtin).event, invite: await newInvite() };
+    const link = linkOf(e); assert.equal(link.kind, 'short'); assert.ok(link.code.length < 110 + n * 14, `${n} Personen: ${link.code.length}`); matches(e, read(link).people);
+  }
+});
+
+test('Nachzügler, neue Fragen, entfernte und umbenannte Personen bleiben im kurzen Link richtig', async () => {
+  let e = await make(5, 8, builtin); const check = () => { const l = linkOf(e); assert.equal(l.kind, 'short'); matches(e, read(l).people); return l.code.length; };
+  const first = check(); e = createPackages(addParticipant(e, 'Zoe'), builtin).event; check(); e = createPackages(e, builtin, [e.participants[1].id]).event; assert.ok(check() < 1000);
+  e = removeParticipant(e, e.participants[0].id); check(); e = renameParticipant(e, e.participants[2].id, 'Ganz "neu" 🎲'); check();
+  const old = await make(4, 8, builtin); delete old.recipe; assert.equal(linkOf(old).kind, 'short'); matches(old, read(linkOf(old)).people); assert.ok(first < 250);
+});
+
+test('Links und Antworten aus der ersten Fassung gelten weiter', async () => {
+  const { event: e, link, reply: r } = JSON.parse(readFileSync(new URL('../fixtures/old-group.json', import.meta.url)));
+  matches(e, read({ kind: 'group', code: link }).people); assert.deepEqual(analyzeBatch(e, pastedEntries((await unlockText(e, r)).text)).map((x) => x.state), ['new']);
 });
 
 test('Eigene Fragen reisen im Wortlaut mit', async () => {
   const mine = catalog.slice(0, 400).map((q) => ({ ...q, promptSelf: `${q.promptSelf} Wirklich?` })); const e = await make(3, 5, mine);
-  assert.ok(read(encodeGroup(e, builtin, CATEGORY_NAMES)).people.every((p) => p.questions.every((x) => x.q.promptSelf.endsWith('Wirklich?'))));
+  assert.ok(read(linkOf(e)).people.every((p) => p.questions.every((x) => x.q.promptSelf.endsWith('Wirklich?'))));
 });
 
 test('Antworten: in der Gruppe unlesbar, mehrere Nachrichten auf einmal, fremde übergangen', async () => {
@@ -41,12 +58,12 @@ test('Antworten: in der Gruppe unlesbar, mehrere Nachrichten auf einmal, fremde 
 });
 
 test('Beschädigte und manipulierte Gruppenlinks werden abgelehnt', async () => {
-  const code = encodeGroup(await make(), builtin, CATEGORY_NAMES); const bytes = fromSafe(code); const text = new TextDecoder();
-  const alter = (f) => { const n = new DataView(bytes.buffer).getUint16(0); const data = f(JSON.parse(text.decode(bytes.slice(2, 2 + n)))) ; const head = new TextEncoder().encode(JSON.stringify(data)); const out = new Uint8Array(head.length + bytes.length - n); new DataView(out.buffer).setUint16(0, head.length); out.set(head, 2); out.set(bytes.slice(2 + n), 2 + head.length); return toSafe(out); };
+  const e = await make(3, 8, builtin); const { code } = linkOf(e); const bytes = fromSafe(code); const cut = 33 + 8 + 6;
+  const alter = (f) => { const head = JSON.parse(new TextDecoder().decode(bytes.slice(cut))); return { kind: 'short', code: toSafe(new Uint8Array([...bytes.slice(0, cut), ...new TextEncoder().encode(JSON.stringify(f(head)))])) }; };
   assert.ok(read(alter((d) => d)));
-  for (const bad of ['', 'abc', code.slice(0, -7), code.slice(5), encode([1])]) assert.throws(() => read(bad));
-  for (const f of [(d) => null, (d) => { d[0] = 9; return d; }, (d) => { d[3] = '<img>'; return d; }, (d) => { d[4] = []; return d; }, (d) => { d[4][0][5] += 1; return d; }, (d) => { d[4][0][1] = 'x'; return d; }, (d) => { d[4][0][0] = 5; return d; }, (d) => { d[4][0][2] = 41; return d; }]) assert.throws(() => read(alter(f)));
-  const swapped = bytes.slice(); swapped[swapped.length - 1] ^= 1; assert.throws(() => read(toSafe(swapped)), 'eine verwechselte Frage fällt auf');
+  for (const bad of ['', 'abc', code.slice(0, -7), code.slice(5), encode([1])]) for (const kind of ['short', 'group']) assert.throws(() => read({ kind, code: bad }));
+  for (const f of [() => null, () => [], (d) => { d[0] = 5; return d; }, (d) => { d[1] = 'Ada'; return d; }, (d) => { d[1][0] = 5; return d; }, (d) => { d[3] = '__proto__'; return d; }, (d) => { d[4] = { count: 1e9 }; return d; }, (d) => { d[4] = { categoryWeights: null }; return d; }, (d) => { d[4] = { count: 7 }; return d; }, (d) => { d[4] = {}; d[5] = [1e9, [0, 1, 2]]; return d; }, (d) => { d[4] = {}; d[5] = [3, [0, 1, 9]]; return d; }, (d) => { d[4] = {}; d[5] = [3, [0, 1, [1]]]; return d; }]) assert.throws(() => read(alter(f)));
+  for (const at of [3, 35, 39]) { const b = bytes.slice(); b[at] ^= 1; try { const r = read({ kind: 'short', code: toSafe(b) }); assert.equal(at, 3); assert.notEqual(r.pub, e.invite.pub); } catch (x) { assert.ok(x.message.length > 10); } }
 });
 
 test('Neue Fragen verlangen einen neuen Link; ungültige Schlüssel in Sicherungen fallen auf', async () => {

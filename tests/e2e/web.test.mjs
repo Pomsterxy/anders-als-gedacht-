@@ -100,7 +100,7 @@ test('Barrierefreiheit der neuen Ansichten', async () => {
 test('Kompletter Weg: ein Link für die Gruppe, Namen antippen, alle Antworten auf einmal einfügen', async () => {
   const host = await visit(`${base}#/abend`, { event: event() }); assert.equal(await overflow(host.page), '');
   await b(host.page, 'Einladung verschicken').click(); assert.equal(await overflow(host.page), ''); await b(host.page, 'In WhatsApp öffnen').click();
-  const text = await sent(host.page); const link = linkIn(text); assert.match(text, /^Hallo zusammen/); assert.ok(link.length < 1000); await b(host.page, 'Schließen').first().click();
+  const text = await sent(host.page); const link = linkIn(text); assert.match(text, /1\. Link öffnen\n2\. Deinen Namen antippen/); assert.ok(link.length < 230, String(link.length)); await b(host.page, 'Schließen').first().click();
   await host.page.getByText('Es fehlen noch Ada, Bruno und Cem').waitFor();
   const answer = async (name, wrong) => {
     const guest = await visit(link); await guest.page.getByRole('heading', { name: 'Wer bist du?' }).waitFor(); assert.equal(await overflow(guest.page), '');
@@ -111,7 +111,7 @@ test('Kompletter Weg: ein Link für die Gruppe, Namen antippen, alle Antworten a
     assert.deepEqual(guest.log.errors, []); assert.ok(guest.log.requests.every((u) => u.startsWith(base)), 'nur die eigene Adresse');
     const reply = await sent(guest.page); await guest.page.reload(); await guest.page.getByRole('heading', { name: 'Fast geschafft' }).waitFor(); return reply;
   };
-  const [ada, bruno] = await Promise.all([answer('Ada', 'Cem'), answer('Bruno')]); assert.match(linkIn(ada), /#x=/);
+  const [ada, bruno] = await Promise.all([answer('Ada', 'Cem'), answer('Bruno')]); assert.match(linkIn(ada), /#y=/);
   await host.page.evaluate((t) => navigator.clipboard.writeText(t), `[28.12.26, 20:15] Ada: ${ada}\n[28.12.26, 20:19] Cem: Haha\n[28.12.26, 20:20] Bruno: ${bruno}`);
   await b(host.page, 'Antworten einfügen').click(); await host.page.getByText('2 von 3 haben geantwortet').waitFor(); await host.page.getByText('Ada und Bruno sind dabei').first().waitFor(); await host.page.getByText('Es fehlt noch Cem').waitFor();
   assert.ok(!(await host.page.locator('body').innerText()).includes('GEHEIM')); await b(host.page, 'Antworten einfügen').click(); await host.page.getByText('Diese Antworten sind schon da').waitFor();
@@ -120,7 +120,7 @@ test('Kompletter Weg: ein Link für die Gruppe, Namen antippen, alle Antworten a
   // Antwort im Chat angetippt: auf dem Gerät mit dem Spieleabend sofort übernommen, sonst Anleitung. Abgeschnitten: klare Meldung.
   await host.page.goto('about:blank'); await host.page.goto(linkIn(bruno)); await host.page.getByText('1 von 3 haben geantwortet').waitFor();
   const other = await visit(linkIn(bruno)); await other.page.getByRole('heading', { name: 'Antworten für deinen Spieleabend' }).waitFor(); await b(other.page, 'Antworten kopieren').click(); await other.page.getByText('Kopiert. Öffne').waitFor(); assert.equal(await other.page.evaluate(() => navigator.clipboard.readText()), linkIn(bruno));
-  const cut = await visit(link.slice(0, 300)); await cut.page.getByText('Mehr lesen').waitFor();
+  const cut = await visit(link.slice(0, 120)); await cut.page.getByText('nicht vollständig').waitFor();
 
   // Neue Fragen: Die App verlangt einen neuen Link
   await b(host.page, 'Optionen für Ada').click(); await b(host.page, 'Fragen neu erstellen').click(); await b(host.page, 'Neue Fragen erstellen').click(); await b(host.page, 'Neuen Link schicken').waitFor();

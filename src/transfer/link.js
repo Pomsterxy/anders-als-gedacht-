@@ -122,4 +122,4 @@ export const answerCodes = (text) => [...new Set([...String(text).slice(0, LIMIT
 export const webBase = () => (/^https?:$/.test(globalThis.location?.protocol ?? '') ? location.origin + location.pathname : null);
 export const inviteUrl = (code) => `${webBase()}#f=${code}`;
 export const answerUrl = (code) => `${webBase()}#a=${code}`;
-export const linkInHash = () => { const m = /^#([fagx])=([A-Za-z0-9]+)/.exec(location.hash); return m && { kind: { f: 'invite', a: 'answer', g: 'group', x: 'sealed' }[m[1]], code: m[2] }; };
+export const linkInHash = () => { const m = /^#([fagexy])=([A-Za-z0-9]+)/.exec(location.hash); return m && { kind: { f: 'invite', a: 'answer', g: 'group', e: 'short', x: 'sealed', y: 'sealed' }[m[1]], code: m[2] }; };

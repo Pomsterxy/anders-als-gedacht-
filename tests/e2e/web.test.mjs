@@ -10,10 +10,10 @@ import { catalog, makeEvent } from '../fixtures/make.mjs';
 import { createPackages } from '../../src/state/event-store.js';
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-let server; let base; let up = true; const paths = [];
+let server; let base; let up = true; let lag = 0; const paths = [];
 before(async () => {
-  server = createServer((req, res) => {
-    paths.push(req.url);
+  server = createServer(async (req, res) => {
+    paths.push(req.url); if (lag) await new Promise((r) => { setTimeout(r, lag); });
     if (!up) { req.socket.destroy(); return; }
     const path = req.url.replace(/^\/spiel\//, ''); const file = join(ROOT, 'dist/web', path || 'index.html');
     if (!req.url.startsWith('/spiel/') || !existsSync(file)) { res.writeHead(404).end(); return; }
@@ -148,4 +148,14 @@ test('Zwei Abende hintereinander: neue Fragen, neue Spontankarten und weiterhin 
   }
   const lists = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes('event:')).map((k) => { const e = JSON.parse(localStorage[k]); const ev = e.questionStore ? e : e.value || e.data; return Object.values(ev.assignments).flatMap((a) => a.questions.map((x) => ev.questionStore[x.key].id)); }));
   assert.equal(lists.length, 2); assert.equal(lists[0].filter((id) => lists[1].includes(id)).length, 0); assert.deepEqual(host.log.errors, []);
+});
+
+test('Handy mit alter gespeicherter Fassung: Der Link lädt von selbst die neue und öffnet sich', async () => {
+  const [link] = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/old-links.json'), 'utf8')).filter((x) => x.from === 'e1d410c' && x.profile === 'sensual');
+  const { page, log } = await visit(base); await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForTimeout(300);
+  // Nachgestellt: gespeicherte Fassung, die diesen Stand nicht kennt, und ein Netz, das für die erste Antwort zu langsam ist
+  await page.evaluate(async () => { for (const k of await caches.keys()) { const c = await caches.open(k); const r = await c.match('./'); const t = await r.text(); await c.put('./', new Response(t.replaceAll('[15,20]', '[15,15]'), { headers: { 'content-type': 'text/html' } })); } });
+  lag = 3600; try { await page.goto('about:blank'); await page.goto(`${base}#e=${link.code}`); await page.getByText('Einen Moment').waitFor(); } finally { lag = 0; }
+  await page.getByText('Wer bist du?').waitFor(); assert.deepEqual(log.errors, []);
+  await page.goto('about:blank'); await page.goto(`${base}#e=${link.code.slice(0, 60)}`); await page.getByText('Der Link lässt sich nicht öffnen').waitFor(); await b(page, 'Neu laden').click(); await page.getByText('nicht vollständig').waitFor();
 });

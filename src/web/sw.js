@@ -19,3 +19,9 @@ async function page() {
   const slow = new Promise((done) => { setTimeout(() => done(stored), 3000); });
   return Promise.race([fresh.then((r) => (r.ok ? r : stored)), slow]).catch(() => stored);
 }
+/** Die Seite bittet um die neueste Fassung, wenn ein Link nicht zur gespeicherten passt. Ohne Netz bleibt die gespeicherte. */
+self.addEventListener('message', (e) => {
+  if (e.data !== 'aag:frisch') return;
+  const load = async () => { const r = await fetch(new Request('./', { cache: 'reload' })); if (!r.ok) return false; await (await caches.open(CACHE)).put('./', r); return true; };
+  e.waitUntil(load().catch(() => false).then((ok) => e.ports[0]?.postMessage(ok)));
+});

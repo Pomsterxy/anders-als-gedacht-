@@ -23,6 +23,7 @@ import { findEvent } from '../invite/group.js';
 import { openGuest } from '../invite/guest.js';
 import { takeText } from './invite.js';
 import { keepAwake } from '../ui/awake.js';
+import { loadNewest, retryOnce } from '../ui/refresh.js';
 
 const root = document.getElementById('app');
 let ctx = null;
@@ -106,12 +107,12 @@ function safeRender(navigated) {
 /* ---------- Persönliche Links ---------- */
 const linkPage = (title, ...content) => { document.title = `${title} · ANDERS ALS GEDACHT`; mount(root, h('main', { class: 'page narrow link-page' }, logoMark(64), h('h1', null, title), ...content)); focusHeading(root); };
 
-function openInvite(code) {
+async function openInvite(code) {
   try {
     const pkg = decodeInvite(code, builtinCatalog().questions, CATEGORY_NAMES);
     document.title = `${pkg.eventName} · Fragebogen für ${pkg.participantName}`;
     createParticipantApp(root, pkg, { storage: createStorage(), mode: 'link' });
-  } catch (e) { linkPage('Der Fragebogen lässt sich nicht öffnen', h('p', null, e.message), button('Neu laden', () => location.reload(), { kind: 'primary' })); }
+  } catch (e) { if (!(await retryOnce(code.slice(0, 40)))) linkPage('Der Fragebogen lässt sich nicht öffnen', h('p', null, e.message), button('Neu laden', loadNewest, { kind: 'primary' })); }
 }
 
 /** Antwort-Link: Liegt der Spieleabend auf diesem Gerät, direkt übernehmen. Sonst den Weg in die App erklären. */

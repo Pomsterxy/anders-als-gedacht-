@@ -145,3 +145,24 @@ export function builtinCatalog() {
   }
   return cache;
 }
+
+/* ---------- Frühere Stände ---------- */
+// Der kurze Gruppenlink lost aus dem Fragenbestand seines Tages. Kommen Fragen dazu, muss der alte Bestand herstellbar bleiben,
+// sonst öffnen sich schon verschickte Links nicht mehr. Je Stand: Thema und die Nummern der später eingefügten Fragen, neuester Stand zuerst.
+// tests/fixtures/old-links.json enthält echte Links aller Stände.
+const EARLIER = [
+  { category: 'sinnlich', added: [[15, 20], [35, 40], [53, 58], [73, 78], [95, 101], [117, 123], [140, 146], [177, 188], [200, 205], [214, 218], [240, 251]] },
+];
+export function* earlierStocks(questions) {
+  let list = questions;
+  for (const { category, added } of EARLIER) {
+    const prefix = `q_${category}_`; let n = 0;
+    list = list.flatMap((q) => {
+      if (!q.id.startsWith(prefix)) return [q];
+      const at = Number(q.id.slice(prefix.length)); if (added.some(([a, b]) => at >= a && at <= b)) return [];
+      n += 1; const id = `${prefix}${String(n).padStart(4, '0')}`;
+      return [{ ...q, id, semanticGroup: q.semanticGroup === q.id ? id : q.semanticGroup }];
+    });
+    yield list;
+  }
+}

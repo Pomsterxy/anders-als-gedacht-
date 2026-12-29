@@ -3,6 +3,7 @@
 import { canonical, clone, digest } from '../core/utils.js';
 import { isObject, isText, LIMITS } from '../core/schemas.js';
 import { PROFILES } from '../core/config.js';
+import { earlierStocks } from '../questions/builtin-catalog.js';
 import { generateAssignments } from '../questions/generator.js';
 import { packRotation, unpackRotation } from '../questions/rotation.js';
 import { assignmentOf, packageFor } from '../state/event-store.js';
@@ -47,7 +48,14 @@ export function encodeShort(event, builtin, categoryNames) {
 const level = (n) => [1, 2, 3, 4].includes(n);
 const usable = (c) => Number.isInteger(c.count) && c.count > 0 && c.count <= LIMITS.questionsPerPackage && level(c.minIntensity) && level(c.maxIntensity) && isObject(c.categoryWeights) && Object.values(c.categoryWeights).every((w) => Number.isFinite(w) && w >= 0) && isObject(c.formats) && Array.isArray(c.excludedSubs) && Number.isFinite(c.sharedPct) && ['identical', 'individual', 'mixed'].includes(c.distribution);
 
+const outdated = () => new Error('Der Link und diese Seite haben verschiedene Fassungen. Lade die Seite neu. Hilft das nicht, lass dir den Link noch einmal schicken.');
+/** Erst mit dem heutigen Fragenbestand, dann mit den früheren */
 export function decodeShort(code, builtin, categoryNames, broken) {
+  const now = readShort(code, builtin, categoryNames, broken); if (now) return now;
+  for (const stock of earlierStocks(builtin)) { const then = readShort(code, stock, categoryNames, broken); if (then) return then; }
+  throw outdated();
+}
+function readShort(code, builtin, categoryNames, broken) {
   let pub; let head; let seed; let sum; let tags;
   try {
     const bytes = fromSafe(code); const view = new DataView(bytes.buffer); pub = longKey(bytes.slice(0, SHORT_KEY)); seed = view.getUint32(SHORT_KEY); sum = view.getUint32(SHORT_KEY + 4);
@@ -75,6 +83,6 @@ export function decodeShort(code, builtin, categoryNames, broken) {
     // Der gemeinsame Weg prüft jede Angabe, bevor sie verwendet wird
     return decodeInvite(encode([1, `pkg_${tags[i]}-${suffix}`, 1, name, names[i], deadline || '', ...parts]), builtin, categoryNames);
   });
-  if (checksum(people.map((p) => print([...p.questions, ...p.replacements].map((x) => x.q))).join('')) !== sum) throw new Error('Die App wurde inzwischen aktualisiert. Lade die Seite neu oder lass dir einen neuen Link schicken.');
+  if (checksum(people.map((p) => print([...p.questions, ...p.replacements].map((x) => x.q))).join('')) !== sum) return null;
   return { name, pub, people };
 }

@@ -91,11 +91,21 @@ export const STORY_PROMPTS = [
   'Erzähl von etwas, das du nur einmal gemacht hast und nie wieder tun wirst.', 'Erzähl von einem Essen, das du nie vergessen wirst, egal ob gut oder schlecht.',
   'Erzähl von einem Ort, den es so nicht mehr gibt.', 'Erzähl von einem Zufall, der dir fast keiner glaubt.',
   'Erzähl von einem Geschenk, das genau richtig war.', 'Erzähl von einer Sache, die du als Kind ganz sicher wusstest.',
+  'Erzähl von einer Reise, bei der nichts nach Plan lief.', 'Erzähl von deinem ersten eigenen Geld und wofür es draufging.', 'Erzähl von einem Missverständnis, über das du heute lachst.',
+  'Erzähl von einem Abend, der eigentlich nur kurz werden sollte.', 'Erzähl von einer Wette, die du bereut oder gefeiert hast.', 'Erzähl von einem Tier, das dir in Erinnerung geblieben ist.',
+  'Erzähl von einem Umzug und dem, was dabei verloren ging.', 'Erzähl von einem Lehrer oder einer Lehrerin, an die du noch denkst.', 'Erzähl von einem Gespräch mitten in der Nacht.',
+  'Erzähl von einer Frisur oder einem Kleidungsstück mit Geschichte.', 'Erzähl von einem Moment, in dem du unerwartet Hilfe bekommen hast.', 'Erzähl von einem Nachbarn, den du nie vergisst.',
+  'Erzähl von etwas, das du selbst repariert oder endgültig kaputt gemacht hast.', 'Erzähl von einem Konzert, Fest oder Spiel, bei dem du dabei warst.', 'Erzähl von deinem größten Glück im Unglück.',
+  'Erzähl von einem Ort, an dem du dich einmal richtig verlaufen hast.', 'Erzähl von einem ersten Tag, der gründlich danebenging.', 'Erzähl von einer Entscheidung, die du aus dem Bauch getroffen hast.',
 ];
 export const COMMON_TOPICS = [
   'Essen, das ihr alle mögt', 'Orte, an denen ihr alle schon einmal wart', 'Dinge, die ihr alle verlegt', 'Serien oder Filme, die alle kennen',
   'Ängste, über die man lachen kann', 'Dinge, die ihr alle als Kind getan habt', 'Geräusche, die euch alle nerven', 'Pläne, die ihr alle vor euch herschiebt',
   'Lieder, bei denen alle mitsingen können', 'Gewohnheiten am Morgen', 'Dinge, für die ihr alle dankbar seid', 'Fähigkeiten, die euch allen fehlen',
+  'Dinge, die ihr alle zu spät erledigt', 'Snacks, bei denen niemand Nein sagt', 'Sätze, die eure Eltern immer gesagt haben', 'Dinge, die ihr nie wegwerfen könnt', 'Reiseziele, die euch alle reizen',
+  'Gerüche, die ihr alle liebt', 'Dinge, die ihr alle heimlich googelt', 'Aufgaben im Haushalt, die alle hassen', 'Wetter, bei dem ihr alle gute Laune habt', 'Berufe, die für euch alle nichts wären',
+  'Spiele, die ihr alle kennt', 'Dinge, die früher besser waren', 'Dinge, die heute besser sind', 'Momente, in denen ihr alle das Handy weglegt', 'Ausreden, die ihr alle schon benutzt habt',
+  'Kleine Dinge, die euch den Tag retten', 'Superkräfte, die ihr alle nehmen würdet', 'Tiere, die ihr alle mögt',
 ];
 
 export const PALETTE = ['#FFC857', '#7FD1C7', '#F08FB3', '#9DB8FF', '#C3E07A', '#FFA37A', '#C7A6FF', '#7ED0F2', '#F2A6D8', '#E3D26F', '#8FE0A3', '#FF9C9C'];

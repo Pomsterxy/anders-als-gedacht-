@@ -86,7 +86,7 @@ export function helpView(ctx) {
   const step = (n, t, ...c) => h('li', null, h('h2', { class: 'h3' }, t), ...c.map((x) => h('p', null, x)));
   return h('div', { class: 'page narrow prose' }, h('h1', null, 'So funktioniert’s'),
     h('ol', { class: 'big-steps' },
-      step(1, 'Abend einrichten', 'Wähle ein Profil, trage Namen ein und lass die Fragen automatisch zusammenstellen. Du siehst nur Zahlen, nicht die Fragen der anderen.'),
+      step(1, 'Abend einrichten', 'Wähle ein Profil, trage Namen ein und lass die Fragen automatisch zusammenstellen. Du siehst nur Zahlen, nicht die Fragen der anderen. Neue Abende nehmen zuerst Fragen, die ihr noch nicht hattet.'),
       web ? step(2, 'Alle einladen', 'Tippe auf „Einladung verschicken“ und wähle eure WhatsApp-Gruppe. Alle öffnen denselben Link, tippen ihren Namen an und antworten.') : step(2, 'Dateien verschicken', 'Jede Person bekommt ihre eigene HTML-Datei. Mit „Per WhatsApp“ gibst du sie direkt an den Chat weiter. Andere Wege wie E-Mail gehen auch. Abgeschickt wird erst, wenn du es im Chat tust.'),
       web ? step(3, 'Antworten einfügen', 'Die Antworten kommen als Nachricht in die Gruppe. Halte sie gedrückt, tippe auf „Kopieren“ und dann in der App auf „Antworten einfügen“. Das geht auch mit mehreren auf einmal. Lesen kannst du sie nicht.') : step(3, 'Rückgaben importieren', 'Alle schicken dir ihre Antwortdatei zurück. Du importierst sie gesammelt. Die Antworten bleiben auch für dich verborgen.'),
       step(4, 'Zusammen spielen', 'Dein Handy genügt. Leg es in die Mitte oder gebt es reihum. Eine Karte zeigt, um wen es geht. Ihr ratet laut und deckt dann auf. Es gibt keine Punkte und keine Gewinner.')),

@@ -138,3 +138,14 @@ test('Sinnlicher Abend: Altersabfrage, Hinweis in der Einladung und im Frageboge
   const guest = await visit(linkIn(text)); await b(guest.page, 'Bruno').click(); await guest.page.getByText('enthält sinnliche Fragen').waitFor(); assert.equal(await overflow(guest.page), '');
   await b(guest.page, 'Los geht’s').click(); await guest.page.getByText('Sinnlich & spicy').first().waitFor(); assert.deepEqual([...host.log.errors, ...guest.log.errors], []);
 });
+
+test('Zwei Abende hintereinander: neue Fragen, neue Spontankarten und weiterhin gültige Links', async () => {
+  const host = await visit(base); const page = host.page; const next = () => page.locator('[data-key="wizard-next"]').click();
+  for (let i = 0; i < 2; i += 1) {
+    await page.goto(`${base}#/neu`); await page.locator('[data-key="profile-friends"]').click(); await page.locator('[data-key="add-name"]').fill('Ada, Bruno, Cleo'); await page.keyboard.press('Enter');
+    await next(); await next(); await next(); await b(page, 'Einladung verschicken').click(); await b(page, 'In WhatsApp öffnen').click(); const link = linkIn(await sent(page)); assert.ok(link.length < 235, `${link.length}`);
+    const guest = await visit(link); await b(guest.page, 'Cleo').click(); await b(guest.page, 'Los geht’s').waitFor(); assert.deepEqual(guest.log.errors, []); await guest.context?.close(); await page.keyboard.press('Escape'); await page.evaluate(() => { window.sent = undefined; });
+  }
+  const lists = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes('event:')).map((k) => { const e = JSON.parse(localStorage[k]); const ev = e.questionStore ? e : e.value || e.data; return Object.values(ev.assignments).flatMap((a) => a.questions.map((x) => ev.questionStore[x.key].id)); }));
+  assert.equal(lists.length, 2); assert.equal(lists[0].filter((id) => lists[1].includes(id)).length, 0); assert.deepEqual(host.log.errors, []);
+});

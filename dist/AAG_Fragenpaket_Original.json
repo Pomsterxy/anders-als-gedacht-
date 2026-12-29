@@ -38649,14 +38649,14 @@
    "id": "q_sinnlich_0015",
    "revision": 1,
    "category": "sinnlich",
-   "subcategory": "anziehung",
+   "subcategory": "flirt",
    "intensity": 2,
    "tags": [
-    "anziehung",
-    "ausstrahlung"
+    "flirt",
+    "knistern"
    ],
-   "promptSelf": "Welche Kleinigkeit findest du an anderen unwiderstehlich?",
-   "promptGameTemplate": "Welche Kleinigkeit findet {person} unwiderstehlich?",
+   "promptSelf": "Woran merkst du, dass aus Spaß gerade Ernst wird?",
+   "promptGameTemplate": "",
    "answerType": "text",
    "context": "prepared",
    "allowReason": true,
@@ -38675,6 +38675,218 @@
    "id": "q_sinnlich_0016",
    "revision": 1,
    "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 2,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Wo flirtest du am mutigsten?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0016",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Im Urlaub"
+    },
+    {
+     "id": "b",
+     "label": "Auf einer Hochzeit"
+    },
+    {
+     "id": "c",
+     "label": "Im Chat"
+    },
+    {
+     "id": "d",
+     "label": "An der Bar"
+    },
+    {
+     "id": "e",
+     "label": "Im Supermarkt"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0017",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 1,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Würdest du lieber beim Flirten zu direkt sein oder beim Flirten übersehen werden?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Beim Flirten zu direkt sein“ oder „Beim Flirten übersehen werden“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0017",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Beim Flirten zu direkt sein"
+    },
+    {
+     "id": "b",
+     "label": "Beim Flirten übersehen werden"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0018",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 2,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Wie sehr genießt du es, jemanden zappeln zu lassen?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0018",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Das kann ich gar nicht",
+   "maxLabel": "Das ist die halbe Freude",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0019",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 2,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Mit welchem Getränk in der Hand flirtest du am besten?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0019",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0020",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 2,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Was tust du, wenn dir jemand tief in die Augen schaut?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0020",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Zurückschauen"
+    },
+    {
+     "id": "b",
+     "label": "Rot werden"
+    },
+    {
+     "id": "c",
+     "label": "Einen Witz machen"
+    },
+    {
+     "id": "d",
+     "label": "Näher rücken"
+    },
+    {
+     "id": "e",
+     "label": "Auf den Mund schauen"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0021",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Welche Kleinigkeit findest du an anderen unwiderstehlich?",
+   "promptGameTemplate": "Welche Kleinigkeit findet {person} unwiderstehlich?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0021",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0022",
+   "revision": 1,
+   "category": "sinnlich",
    "subcategory": "anziehung",
    "intensity": 2,
    "tags": [
@@ -38687,7 +38899,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0016",
+   "semanticGroup": "q_sinnlich_0022",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -38723,7 +38935,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0017",
+   "id": "q_sinnlich_0023",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -38738,7 +38950,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0017",
+   "semanticGroup": "q_sinnlich_0023",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -38769,7 +38981,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0018",
+   "id": "q_sinnlich_0024",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -38784,7 +38996,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0018",
+   "semanticGroup": "q_sinnlich_0024",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -38816,7 +39028,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0019",
+   "id": "q_sinnlich_0025",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -38831,7 +39043,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0019",
+   "semanticGroup": "q_sinnlich_0025",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -38842,7 +39054,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0020",
+   "id": "q_sinnlich_0026",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -38857,7 +39069,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0020",
+   "semanticGroup": "q_sinnlich_0026",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -38868,7 +39080,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0021",
+   "id": "q_sinnlich_0027",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -38883,7 +39095,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0021",
+   "semanticGroup": "q_sinnlich_0027",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -38898,7 +39110,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0022",
+   "id": "q_sinnlich_0028",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -38913,7 +39125,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0022",
+   "semanticGroup": "q_sinnlich_0028",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -38945,7 +39157,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0023",
+   "id": "q_sinnlich_0029",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -38960,7 +39172,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0023",
+   "semanticGroup": "q_sinnlich_0029",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -38971,7 +39183,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0024",
+   "id": "q_sinnlich_0030",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -38986,7 +39198,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "Bei wem in der Runde ist es Kochen?",
-   "semanticGroup": "q_sinnlich_0024",
+   "semanticGroup": "q_sinnlich_0030",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -38997,7 +39209,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0025",
+   "id": "q_sinnlich_0031",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -39012,7 +39224,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0025",
+   "semanticGroup": "q_sinnlich_0031",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -39027,7 +39239,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0026",
+   "id": "q_sinnlich_0032",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -39042,7 +39254,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0026",
+   "semanticGroup": "q_sinnlich_0032",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39074,7 +39286,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0027",
+   "id": "q_sinnlich_0033",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -39089,7 +39301,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0027",
+   "semanticGroup": "q_sinnlich_0033",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -39100,7 +39312,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0028",
+   "id": "q_sinnlich_0034",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "anziehung",
@@ -39115,7 +39327,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0028",
+   "semanticGroup": "q_sinnlich_0034",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39136,7 +39348,219 @@
    ]
   },
   {
-   "id": "q_sinnlich_0029",
+   "id": "q_sinnlich_0035",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Welche Hände gefallen dir?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0035",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Kräftig und rau"
+    },
+    {
+     "id": "b",
+     "label": "Schmal und gepflegt"
+    },
+    {
+     "id": "c",
+     "label": "Immer warm"
+    },
+    {
+     "id": "d",
+     "label": "Mit Ringen"
+    },
+    {
+     "id": "e",
+     "label": "Hauptsache, sie wissen, was sie tun"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0036",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 3,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Welches Körperteil wird völlig unterschätzt?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0036",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0037",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Würdest du lieber dem schönsten Rücken folgen oder in die schönsten Augen schauen?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Dem schönsten Rücken folgen“ oder „In die schönsten Augen schauen“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0037",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Dem schönsten Rücken folgen"
+    },
+    {
+     "id": "b",
+     "label": "In die schönsten Augen schauen"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0038",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Welcher Look macht dich schwach?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0038",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Frisch geduscht"
+    },
+    {
+     "id": "b",
+     "label": "Verschwitzt nach dem Sport"
+    },
+    {
+     "id": "c",
+     "label": "Elegant ausgehfertig"
+    },
+    {
+     "id": "d",
+     "label": "Verschlafen und zerzaust"
+    },
+    {
+     "id": "e",
+     "label": "Nur ein Handtuch"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0039",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Wie schnell weißt du, ob du jemanden begehrst?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0039",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Das wächst über Monate",
+   "maxLabel": "In der ersten Sekunde",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0040",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 3,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Was hat dich an deiner letzten großen Schwärmerei verrückt gemacht?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0040",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0041",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39151,7 +39575,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "Seid ihr euch einig?",
-   "semanticGroup": "q_sinnlich_0029",
+   "semanticGroup": "q_sinnlich_0041",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -39162,7 +39586,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0030",
+   "id": "q_sinnlich_0042",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39177,7 +39601,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0030",
+   "semanticGroup": "q_sinnlich_0042",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39209,7 +39633,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0031",
+   "id": "q_sinnlich_0043",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39224,7 +39648,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0031",
+   "semanticGroup": "q_sinnlich_0043",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39256,7 +39680,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0032",
+   "id": "q_sinnlich_0044",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39271,7 +39695,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0032",
+   "semanticGroup": "q_sinnlich_0044",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -39282,7 +39706,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0033",
+   "id": "q_sinnlich_0045",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39297,7 +39721,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0033",
+   "semanticGroup": "q_sinnlich_0045",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -39312,7 +39736,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0034",
+   "id": "q_sinnlich_0046",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39327,7 +39751,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0034",
+   "semanticGroup": "q_sinnlich_0046",
    "active": true,
    "origin": "built_in",
    "unit": "Minuten",
@@ -39340,7 +39764,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0035",
+   "id": "q_sinnlich_0047",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39355,7 +39779,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0035",
+   "semanticGroup": "q_sinnlich_0047",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -39366,7 +39790,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0036",
+   "id": "q_sinnlich_0048",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39381,7 +39805,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0036",
+   "semanticGroup": "q_sinnlich_0048",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39413,7 +39837,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0037",
+   "id": "q_sinnlich_0049",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39428,7 +39852,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0037",
+   "semanticGroup": "q_sinnlich_0049",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39449,7 +39873,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0038",
+   "id": "q_sinnlich_0050",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39464,7 +39888,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0038",
+   "semanticGroup": "q_sinnlich_0050",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39485,7 +39909,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0039",
+   "id": "q_sinnlich_0051",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39500,7 +39924,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0039",
+   "semanticGroup": "q_sinnlich_0051",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -39515,7 +39939,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0040",
+   "id": "q_sinnlich_0052",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "kuss",
@@ -39530,7 +39954,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0040",
+   "semanticGroup": "q_sinnlich_0052",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -39541,7 +39965,219 @@
    ]
   },
   {
-   "id": "q_sinnlich_0041",
+   "id": "q_sinnlich_0053",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Wohin gehören die Hände beim Küssen?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0053",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "In die Haare"
+    },
+    {
+     "id": "b",
+     "label": "Ans Gesicht"
+    },
+    {
+     "id": "c",
+     "label": "An die Hüfte"
+    },
+    {
+     "id": "d",
+     "label": "Auf den Po"
+    },
+    {
+     "id": "e",
+     "label": "Unters Shirt"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0054",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Nach wem oder was soll ein Kuss niemals schmecken?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0054",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0055",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Würdest du lieber beim Küssen gegen eine Wand gedrückt werden oder beim Küssen auf den Schoß gezogen werden?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Beim Küssen gegen eine Wand gedrückt werden“ oder „Beim Küssen auf den Schoß gezogen werden“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0055",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Beim Küssen gegen eine Wand gedrückt werden"
+    },
+    {
+     "id": "b",
+     "label": "Beim Küssen auf den Schoß gezogen werden"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0056",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 3,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Welche Stelle sollte viel öfter geküsst werden?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0056",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Kniekehle"
+    },
+    {
+     "id": "b",
+     "label": "Bauch"
+    },
+    {
+     "id": "c",
+     "label": "Innenseite der Schenkel"
+    },
+    {
+     "id": "d",
+     "label": "Schlüsselbein"
+    },
+    {
+     "id": "e",
+     "label": "Unterer Rücken"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0057",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 3,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Wie gern wirst du beim Küssen sanft gebissen?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0057",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Finger weg",
+   "maxLabel": "Unbedingt",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0058",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 3,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Welcher Kuss hätte eigentlich nie passieren dürfen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0058",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0059",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39556,7 +40192,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0041",
+   "semanticGroup": "q_sinnlich_0059",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39588,7 +40224,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0042",
+   "id": "q_sinnlich_0060",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39603,7 +40239,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0042",
+   "semanticGroup": "q_sinnlich_0060",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39639,7 +40275,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0043",
+   "id": "q_sinnlich_0061",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39654,7 +40290,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0043",
+   "semanticGroup": "q_sinnlich_0061",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -39669,7 +40305,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0044",
+   "id": "q_sinnlich_0062",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39684,7 +40320,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0044",
+   "semanticGroup": "q_sinnlich_0062",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -39695,7 +40331,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0045",
+   "id": "q_sinnlich_0063",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39710,7 +40346,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0045",
+   "semanticGroup": "q_sinnlich_0063",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39742,7 +40378,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0046",
+   "id": "q_sinnlich_0064",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39757,7 +40393,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0046",
+   "semanticGroup": "q_sinnlich_0064",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39788,7 +40424,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0047",
+   "id": "q_sinnlich_0065",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39803,7 +40439,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0047",
+   "semanticGroup": "q_sinnlich_0065",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -39814,7 +40450,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0048",
+   "id": "q_sinnlich_0066",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39829,7 +40465,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0048",
+   "semanticGroup": "q_sinnlich_0066",
    "active": true,
    "origin": "built_in",
    "unit": "Minuten",
@@ -39842,7 +40478,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0049",
+   "id": "q_sinnlich_0067",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39857,7 +40493,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0049",
+   "semanticGroup": "q_sinnlich_0067",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39878,7 +40514,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0050",
+   "id": "q_sinnlich_0068",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39893,7 +40529,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0050",
+   "semanticGroup": "q_sinnlich_0068",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39914,7 +40550,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0051",
+   "id": "q_sinnlich_0069",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39929,7 +40565,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0051",
+   "semanticGroup": "q_sinnlich_0069",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -39961,7 +40597,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0052",
+   "id": "q_sinnlich_0070",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -39976,7 +40612,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0052",
+   "semanticGroup": "q_sinnlich_0070",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -39987,7 +40623,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0053",
+   "id": "q_sinnlich_0071",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -40002,7 +40638,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0053",
+   "semanticGroup": "q_sinnlich_0071",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -40017,7 +40653,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0054",
+   "id": "q_sinnlich_0072",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "beruehrung",
@@ -40032,7 +40668,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0054",
+   "semanticGroup": "q_sinnlich_0072",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -40043,7 +40679,215 @@
    ]
   },
   {
-   "id": "q_sinnlich_0055",
+   "id": "q_sinnlich_0073",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Wie magst du Fingernägel auf der Haut?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0073",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Gar nicht"
+    },
+    {
+     "id": "b",
+     "label": "Hauchzart"
+    },
+    {
+     "id": "c",
+     "label": "Deutlich spürbar"
+    },
+    {
+     "id": "d",
+     "label": "Sie dürfen Spuren hinterlassen"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0074",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Wo beginnt für dich eine Massage, die keine bleiben soll?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0074",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0075",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Würdest du lieber heißes Wachs auf der Haut oder Eiswürfel auf der Haut?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Heißes Wachs auf der Haut“ oder „Eiswürfel auf der Haut“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0075",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Heißes Wachs auf der Haut"
+    },
+    {
+     "id": "b",
+     "label": "Eiswürfel auf der Haut"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0076",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Was tust du beim gemeinsamen Duschen zuerst?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0076",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Einseifen"
+    },
+    {
+     "id": "b",
+     "label": "Küssen"
+    },
+    {
+     "id": "c",
+     "label": "Das warme Wasser stehlen"
+    },
+    {
+     "id": "d",
+     "label": "Nur schauen"
+    },
+    {
+     "id": "e",
+     "label": "Die Dusche ist mir dafür zu eng"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0077",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Wie viel Lust weckt bei dir Haut auf Haut, ganz ohne Ziel?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0077",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Sie beruhigt mich nur",
+   "maxLabel": "Dann ist es um mich geschehen",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0078",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Welche Berührung würdest du dir nie selbst wünschen, aber sofort genießen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0078",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0079",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40058,7 +40902,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0055",
+   "semanticGroup": "q_sinnlich_0079",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40099,7 +40943,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0056",
+   "id": "q_sinnlich_0080",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40114,7 +40958,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0056",
+   "semanticGroup": "q_sinnlich_0080",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -40125,7 +40969,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0057",
+   "id": "q_sinnlich_0081",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40140,7 +40984,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0057",
+   "semanticGroup": "q_sinnlich_0081",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40172,7 +41016,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0058",
+   "id": "q_sinnlich_0082",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40187,7 +41031,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0058",
+   "semanticGroup": "q_sinnlich_0082",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -40198,7 +41042,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0059",
+   "id": "q_sinnlich_0083",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40213,7 +41057,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0059",
+   "semanticGroup": "q_sinnlich_0083",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40245,7 +41089,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0060",
+   "id": "q_sinnlich_0084",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40260,7 +41104,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0060",
+   "semanticGroup": "q_sinnlich_0084",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40292,7 +41136,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0061",
+   "id": "q_sinnlich_0085",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40307,7 +41151,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0061",
+   "semanticGroup": "q_sinnlich_0085",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -40322,7 +41166,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0062",
+   "id": "q_sinnlich_0086",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40337,7 +41181,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0062",
+   "semanticGroup": "q_sinnlich_0086",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40369,7 +41213,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0063",
+   "id": "q_sinnlich_0087",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40384,7 +41228,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0063",
+   "semanticGroup": "q_sinnlich_0087",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -40395,7 +41239,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0064",
+   "id": "q_sinnlich_0088",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40410,7 +41254,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0064",
+   "semanticGroup": "q_sinnlich_0088",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -40421,7 +41265,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0065",
+   "id": "q_sinnlich_0089",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40436,7 +41280,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0065",
+   "semanticGroup": "q_sinnlich_0089",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40457,7 +41301,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0066",
+   "id": "q_sinnlich_0090",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40472,7 +41316,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0066",
+   "semanticGroup": "q_sinnlich_0090",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40493,7 +41337,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0067",
+   "id": "q_sinnlich_0091",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40508,7 +41352,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0067",
+   "semanticGroup": "q_sinnlich_0091",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40529,7 +41373,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0068",
+   "id": "q_sinnlich_0092",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40544,7 +41388,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0068",
+   "semanticGroup": "q_sinnlich_0092",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40576,7 +41420,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0069",
+   "id": "q_sinnlich_0093",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40591,7 +41435,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0069",
+   "semanticGroup": "q_sinnlich_0093",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -40602,7 +41446,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0070",
+   "id": "q_sinnlich_0094",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "stimmung",
@@ -40617,7 +41461,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0070",
+   "semanticGroup": "q_sinnlich_0094",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -40628,7 +41472,247 @@
    ]
   },
   {
-   "id": "q_sinnlich_0071",
+   "id": "q_sinnlich_0095",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 3,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Was ziehst du für eine heiße Nacht an?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0095",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Spitze"
+    },
+    {
+     "id": "b",
+     "label": "Etwas ganz Schlichtes"
+    },
+    {
+     "id": "c",
+     "label": "Ein Hemd und sonst nichts"
+    },
+    {
+     "id": "d",
+     "label": "Leder"
+    },
+    {
+     "id": "e",
+     "label": "Gar nichts"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0096",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 3,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Wie würdest du jemanden verführen, wenn du kein Wort sagen dürftest?",
+   "promptGameTemplate": "Wie würde {person} jemanden ganz ohne Worte verführen?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0096",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0097",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 3,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Würdest du lieber Verführung am Frühstückstisch oder Verführung auf dem Heimweg?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Verführung am Frühstückstisch“ oder „Verführung auf dem Heimweg“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0097",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Verführung am Frühstückstisch"
+    },
+    {
+     "id": "b",
+     "label": "Verführung auf dem Heimweg"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0098",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Welche Farbe hat für dich die Verführung?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0098",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Rot"
+    },
+    {
+     "id": "b",
+     "label": "Schwarz"
+    },
+    {
+     "id": "c",
+     "label": "Gold"
+    },
+    {
+     "id": "d",
+     "label": "Nachtblau"
+    },
+    {
+     "id": "e",
+     "label": "Hautfarben"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0099",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Wie viele Kerzen wären bei dir noch romantisch und nicht schon gefährlich?",
+   "promptGameTemplate": "",
+   "answerType": "number",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0099",
+   "active": true,
+   "origin": "built_in",
+   "unit": "Kerzen",
+   "min": 0,
+   "max": 150,
+   "integer": true,
+   "eligibleModules": [
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0100",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Welche drei Dinge packst du für ein Wochenende voller Leidenschaft ein?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0100",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0101",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Wie wichtig ist dir ein frisch gemachtes Bett?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0101",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Der Teppich tut es auch",
+   "maxLabel": "Ohne frische Laken läuft nichts",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0102",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -40643,7 +41727,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0071",
+   "semanticGroup": "q_sinnlich_0102",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -40654,7 +41738,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0072",
+   "id": "q_sinnlich_0103",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -40669,7 +41753,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0072",
+   "semanticGroup": "q_sinnlich_0103",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40705,7 +41789,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0073",
+   "id": "q_sinnlich_0104",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -40720,7 +41804,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0073",
+   "semanticGroup": "q_sinnlich_0104",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -40735,7 +41819,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0074",
+   "id": "q_sinnlich_0105",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -40750,7 +41834,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "Was hält einen davon ab?",
-   "semanticGroup": "q_sinnlich_0074",
+   "semanticGroup": "q_sinnlich_0105",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -40761,7 +41845,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0075",
+   "id": "q_sinnlich_0106",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -40776,7 +41860,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0075",
+   "semanticGroup": "q_sinnlich_0106",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40808,7 +41892,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0076",
+   "id": "q_sinnlich_0107",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -40823,7 +41907,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0076",
+   "semanticGroup": "q_sinnlich_0107",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40844,7 +41928,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0077",
+   "id": "q_sinnlich_0108",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -40859,7 +41943,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0077",
+   "semanticGroup": "q_sinnlich_0108",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40880,7 +41964,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0078",
+   "id": "q_sinnlich_0109",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -40895,7 +41979,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0078",
+   "semanticGroup": "q_sinnlich_0109",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -40916,7 +42000,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0079",
+   "id": "q_sinnlich_0110",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -40931,7 +42015,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0079",
+   "semanticGroup": "q_sinnlich_0110",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -40942,7 +42026,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0080",
+   "id": "q_sinnlich_0111",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -40957,7 +42041,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0080",
+   "semanticGroup": "q_sinnlich_0111",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -40972,7 +42056,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0081",
+   "id": "q_sinnlich_0112",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -40987,7 +42071,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0081",
+   "semanticGroup": "q_sinnlich_0112",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41019,7 +42103,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0082",
+   "id": "q_sinnlich_0113",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -41034,7 +42118,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0082",
+   "semanticGroup": "q_sinnlich_0113",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -41045,7 +42129,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0083",
+   "id": "q_sinnlich_0114",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -41060,7 +42144,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0083",
+   "semanticGroup": "q_sinnlich_0114",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41081,7 +42165,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0084",
+   "id": "q_sinnlich_0115",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -41096,7 +42180,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0084",
+   "semanticGroup": "q_sinnlich_0115",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41128,7 +42212,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0085",
+   "id": "q_sinnlich_0116",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "fantasie",
@@ -41143,7 +42227,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0085",
+   "semanticGroup": "q_sinnlich_0116",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -41154,7 +42238,255 @@
    ]
   },
   {
-   "id": "q_sinnlich_0086",
+   "id": "q_sinnlich_0117",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Welche Uniform bringt deine Gedanken zum Wandern?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0117",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Feuerwehr"
+    },
+    {
+     "id": "b",
+     "label": "Pilotin oder Pilot"
+    },
+    {
+     "id": "c",
+     "label": "Arztkittel"
+    },
+    {
+     "id": "d",
+     "label": "Kochjacke"
+    },
+    {
+     "id": "e",
+     "label": "Gar keine"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0118",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 4,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Wie beginnt die Fantasie, zu der du immer wieder zurückkehrst?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0118",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0119",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 4,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Würdest du lieber eine Fantasie mit einer Person mehr oder eine Fantasie mit völlig vertauschten Rollen?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Eine Fantasie mit einer Person mehr“ oder „Eine Fantasie mit völlig vertauschten Rollen“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0119",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Eine Fantasie mit einer Person mehr"
+    },
+    {
+     "id": "b",
+     "label": "Eine Fantasie mit völlig vertauschten Rollen"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0120",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 4,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Was davon würdest du einmal vor einem Spiegel tun?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0120",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Mich ausziehen"
+    },
+    {
+     "id": "b",
+     "label": "Tanzen"
+    },
+    {
+     "id": "c",
+     "label": "Mich berühren lassen"
+    },
+    {
+     "id": "d",
+     "label": "Sex haben"
+    },
+    {
+     "id": "e",
+     "label": "Nur die Haare kämmen"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0121",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 4,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Wie gern würdest du eine heiße Szene mit dir selbst auf Video sehen?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0121",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Auf keinen Fall",
+   "maxLabel": "Ich drücke auf Start",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0122",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "In welcher Epoche hättest du gern eine verbotene Affäre gehabt?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0122",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0123",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Würdest du lieber einen Abend lang jeden Wunsch erfüllt bekommen oder einen Abend lang jeden Wunsch erfüllen?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Einen Abend lang jeden Wunsch erfüllt bekommen“ oder „Einen Abend lang jeden Wunsch erfüllen“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0123",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Einen Abend lang jeden Wunsch erfüllt bekommen"
+    },
+    {
+     "id": "b",
+     "label": "Einen Abend lang jeden Wunsch erfüllen"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0124",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41169,7 +42501,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0086",
+   "semanticGroup": "q_sinnlich_0124",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41201,7 +42533,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0087",
+   "id": "q_sinnlich_0125",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41216,7 +42548,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0087",
+   "semanticGroup": "q_sinnlich_0125",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41237,7 +42569,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0088",
+   "id": "q_sinnlich_0126",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41252,7 +42584,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0088",
+   "semanticGroup": "q_sinnlich_0126",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41273,7 +42605,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0089",
+   "id": "q_sinnlich_0127",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41288,7 +42620,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0089",
+   "semanticGroup": "q_sinnlich_0127",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -41303,7 +42635,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0090",
+   "id": "q_sinnlich_0128",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41318,7 +42650,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0090",
+   "semanticGroup": "q_sinnlich_0128",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -41333,7 +42665,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0091",
+   "id": "q_sinnlich_0129",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41348,7 +42680,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0091",
+   "semanticGroup": "q_sinnlich_0129",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -41359,7 +42691,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0092",
+   "id": "q_sinnlich_0130",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41374,7 +42706,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0092",
+   "semanticGroup": "q_sinnlich_0130",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41406,7 +42738,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0093",
+   "id": "q_sinnlich_0131",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41421,7 +42753,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0093",
+   "semanticGroup": "q_sinnlich_0131",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -41432,7 +42764,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0094",
+   "id": "q_sinnlich_0132",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41447,7 +42779,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0094",
+   "semanticGroup": "q_sinnlich_0132",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41479,7 +42811,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0095",
+   "id": "q_sinnlich_0133",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41494,7 +42826,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0095",
+   "semanticGroup": "q_sinnlich_0133",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -41505,7 +42837,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0096",
+   "id": "q_sinnlich_0134",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41520,7 +42852,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0096",
+   "semanticGroup": "q_sinnlich_0134",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -41535,7 +42867,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0097",
+   "id": "q_sinnlich_0135",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41550,7 +42882,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0097",
+   "semanticGroup": "q_sinnlich_0135",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -41561,7 +42893,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0098",
+   "id": "q_sinnlich_0136",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41576,7 +42908,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0098",
+   "semanticGroup": "q_sinnlich_0136",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -41587,7 +42919,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0099",
+   "id": "q_sinnlich_0137",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41602,7 +42934,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0099",
+   "semanticGroup": "q_sinnlich_0137",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41630,7 +42962,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0100",
+   "id": "q_sinnlich_0138",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41645,7 +42977,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0100",
+   "semanticGroup": "q_sinnlich_0138",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41666,7 +42998,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0101",
+   "id": "q_sinnlich_0139",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "lust",
@@ -41681,7 +43013,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0101",
+   "semanticGroup": "q_sinnlich_0139",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41709,7 +43041,243 @@
    ]
   },
   {
-   "id": "q_sinnlich_0102",
+   "id": "q_sinnlich_0140",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 4,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Was ist dir beim Oralsex lieber?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0140",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Geben"
+    },
+    {
+     "id": "b",
+     "label": "Empfangen"
+    },
+    {
+     "id": "c",
+     "label": "Beides gleichzeitig"
+    },
+    {
+     "id": "d",
+     "label": "Nicht mein Ding"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0141",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 4,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Was sollte jemand unbedingt wissen, bevor er mit dir im Bett landet?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0141",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0142",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 4,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Wie viele Minuten dauert für dich richtig guter Sex?",
+   "promptGameTemplate": "",
+   "answerType": "number",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0142",
+   "active": true,
+   "origin": "built_in",
+   "unit": "Minuten",
+   "min": 1,
+   "max": 240,
+   "integer": true,
+   "eligibleModules": [
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0143",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 4,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Wie oft denkst du mitten am Tag an Sex?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0143",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Fast nie",
+   "maxLabel": "Gerade eben erst",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0144",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 4,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Würdest du lieber nur noch Sex im Hellen oder nur noch Sex im Dunkeln?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Nur noch Sex im Hellen“ oder „Nur noch Sex im Dunkeln“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0144",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Nur noch Sex im Hellen"
+    },
+    {
+     "id": "b",
+     "label": "Nur noch Sex im Dunkeln"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0145",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Was hält deine Lust am ehesten wach?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0145",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Neue Orte"
+    },
+    {
+     "id": "b",
+     "label": "Neue Ideen"
+    },
+    {
+     "id": "c",
+     "label": "Lange Vorfreude"
+    },
+    {
+     "id": "d",
+     "label": "Streit und Versöhnung"
+    },
+    {
+     "id": "e",
+     "label": "Viel Zeit füreinander"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0146",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Bei welcher Musik kannst du dich am besten fallen lassen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0146",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0147",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -41724,7 +43292,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0102",
+   "semanticGroup": "q_sinnlich_0147",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41756,7 +43324,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0103",
+   "id": "q_sinnlich_0148",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -41771,7 +43339,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0103",
+   "semanticGroup": "q_sinnlich_0148",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -41782,7 +43350,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0104",
+   "id": "q_sinnlich_0149",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -41797,7 +43365,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0104",
+   "semanticGroup": "q_sinnlich_0149",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41833,7 +43401,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0105",
+   "id": "q_sinnlich_0150",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -41848,7 +43416,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0105",
+   "semanticGroup": "q_sinnlich_0150",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41869,7 +43437,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0106",
+   "id": "q_sinnlich_0151",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -41884,7 +43452,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0106",
+   "semanticGroup": "q_sinnlich_0151",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41905,7 +43473,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0107",
+   "id": "q_sinnlich_0152",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -41920,7 +43488,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0107",
+   "semanticGroup": "q_sinnlich_0152",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -41956,7 +43524,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0108",
+   "id": "q_sinnlich_0153",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -41971,7 +43539,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0108",
+   "semanticGroup": "q_sinnlich_0153",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -41982,7 +43550,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0109",
+   "id": "q_sinnlich_0154",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -41997,7 +43565,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0109",
+   "semanticGroup": "q_sinnlich_0154",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -42012,7 +43580,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0110",
+   "id": "q_sinnlich_0155",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42027,7 +43595,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0110",
+   "semanticGroup": "q_sinnlich_0155",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -42042,7 +43610,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0111",
+   "id": "q_sinnlich_0156",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42057,7 +43625,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0111",
+   "semanticGroup": "q_sinnlich_0156",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42089,7 +43657,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0112",
+   "id": "q_sinnlich_0157",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42104,7 +43672,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0112",
+   "semanticGroup": "q_sinnlich_0157",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -42115,7 +43683,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0113",
+   "id": "q_sinnlich_0158",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42130,7 +43698,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0113",
+   "semanticGroup": "q_sinnlich_0158",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42151,7 +43719,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0114",
+   "id": "q_sinnlich_0159",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42166,7 +43734,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0114",
+   "semanticGroup": "q_sinnlich_0159",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42187,7 +43755,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0115",
+   "id": "q_sinnlich_0160",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42202,7 +43770,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0115",
+   "semanticGroup": "q_sinnlich_0160",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42234,7 +43802,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0116",
+   "id": "q_sinnlich_0161",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42249,7 +43817,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0116",
+   "semanticGroup": "q_sinnlich_0161",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -42264,7 +43832,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0117",
+   "id": "q_sinnlich_0162",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42279,7 +43847,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0117",
+   "semanticGroup": "q_sinnlich_0162",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42311,7 +43879,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0118",
+   "id": "q_sinnlich_0163",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42326,7 +43894,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0118",
+   "semanticGroup": "q_sinnlich_0163",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -42337,7 +43905,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0119",
+   "id": "q_sinnlich_0164",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42352,7 +43920,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0119",
+   "semanticGroup": "q_sinnlich_0164",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42373,7 +43941,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0120",
+   "id": "q_sinnlich_0165",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42388,7 +43956,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0120",
+   "semanticGroup": "q_sinnlich_0165",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42420,7 +43988,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0121",
+   "id": "q_sinnlich_0166",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42435,7 +44003,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0121",
+   "semanticGroup": "q_sinnlich_0166",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -42446,7 +44014,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0122",
+   "id": "q_sinnlich_0167",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42461,7 +44029,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0122",
+   "semanticGroup": "q_sinnlich_0167",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42492,7 +44060,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0123",
+   "id": "q_sinnlich_0168",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42507,7 +44075,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0123",
+   "semanticGroup": "q_sinnlich_0168",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42543,7 +44111,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0124",
+   "id": "q_sinnlich_0169",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42558,7 +44126,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0124",
+   "semanticGroup": "q_sinnlich_0169",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42579,7 +44147,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0125",
+   "id": "q_sinnlich_0170",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42594,7 +44162,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0125",
+   "semanticGroup": "q_sinnlich_0170",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42612,7 +44180,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0126",
+   "id": "q_sinnlich_0171",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42627,7 +44195,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0126",
+   "semanticGroup": "q_sinnlich_0171",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42645,7 +44213,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0127",
+   "id": "q_sinnlich_0172",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42660,7 +44228,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0127",
+   "semanticGroup": "q_sinnlich_0172",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42678,7 +44246,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0128",
+   "id": "q_sinnlich_0173",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42693,7 +44261,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0128",
+   "semanticGroup": "q_sinnlich_0173",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "who",
@@ -42702,7 +44270,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0129",
+   "id": "q_sinnlich_0174",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42717,7 +44285,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0129",
+   "semanticGroup": "q_sinnlich_0174",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "who",
@@ -42726,7 +44294,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0130",
+   "id": "q_sinnlich_0175",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42741,7 +44309,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0130",
+   "semanticGroup": "q_sinnlich_0175",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "who",
@@ -42750,7 +44318,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0131",
+   "id": "q_sinnlich_0176",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "heiss",
@@ -42765,7 +44333,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0131",
+   "semanticGroup": "q_sinnlich_0176",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "open",
@@ -42774,7 +44342,392 @@
    ]
   },
   {
-   "id": "q_sinnlich_0132",
+   "id": "q_sinnlich_0177",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wohin gehört ein Klaps?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0177",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Auf den Po, fest"
+    },
+    {
+     "id": "b",
+     "label": "Auf den Po, zart"
+    },
+    {
+     "id": "c",
+     "label": "Nirgendwohin"
+    },
+    {
+     "id": "d",
+     "label": "Kommt auf den Moment an"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0178",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Welche drei Wörter beschreiben dich im Bett?",
+   "promptGameTemplate": "Welche drei Wörter beschreiben {person} im Bett?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0178",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0179",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Was soll als Erstes ausgezogen werden?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0179",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Oberteil"
+    },
+    {
+     "id": "b",
+     "label": "Hose oder Rock"
+    },
+    {
+     "id": "c",
+     "label": "Unterwäsche"
+    },
+    {
+     "id": "d",
+     "label": "Alles gleichzeitig"
+    },
+    {
+     "id": "e",
+     "label": "Die Socken, bitte die Socken"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0180",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Würdest du lieber Sex unter freiem Sternenhimmel oder Sex im Luxushotel am Fenster?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Sex unter freiem Sternenhimmel“ oder „Sex im Luxushotel am Fenster“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0180",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Sex unter freiem Sternenhimmel"
+    },
+    {
+     "id": "b",
+     "label": "Sex im Luxushotel am Fenster"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0181",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wie gern lässt du dir sagen, was du tun sollst?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0181",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Das bestimme ich",
+   "maxLabel": "Sag mir einfach, was du willst",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0182",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Was muss passieren, damit du um mehr bettelst?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0182",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0183",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Würdest du lieber ferngesteuertes Spielzeug im Restaurant tragen oder die Fernbedienung in der Hand halten?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Ferngesteuertes Spielzeug im Restaurant tragen“ oder „Die Fernbedienung in der Hand halten“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0183",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Ferngesteuertes Spielzeug im Restaurant tragen"
+    },
+    {
+     "id": "b",
+     "label": "Die Fernbedienung in der Hand halten"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0184",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Welche Runde ist die beste?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0184",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Die erste, gierig"
+    },
+    {
+     "id": "b",
+     "label": "Die zweite, mit mehr Ruhe"
+    },
+    {
+     "id": "c",
+     "label": "Die am nächsten Morgen"
+    },
+    {
+     "id": "d",
+     "label": "Die völlig ungeplante"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0185",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Welcher Ort in deiner Wohnung hat schon am meisten erlebt?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0185",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0186",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 3,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wer würde eher beim Vorlesen einer Sexszene kein bisschen rot werden?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0186",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0187",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wer würde eher ein Paar Handschellen besitzen und den Schlüssel verlieren?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0187",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0188",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Welche Fantasie haben vermutlich fast alle, aber kaum jemand spricht darüber?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0188",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0189",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "geheimnis",
@@ -42789,7 +44742,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0132",
+   "semanticGroup": "q_sinnlich_0189",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -42800,7 +44753,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0133",
+   "id": "q_sinnlich_0190",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "geheimnis",
@@ -42815,7 +44768,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "Was ist das beste Mittel gegen Peinlichkeit?",
-   "semanticGroup": "q_sinnlich_0133",
+   "semanticGroup": "q_sinnlich_0190",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -42826,7 +44779,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0134",
+   "id": "q_sinnlich_0191",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "geheimnis",
@@ -42841,7 +44794,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0134",
+   "semanticGroup": "q_sinnlich_0191",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42869,7 +44822,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0135",
+   "id": "q_sinnlich_0192",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "geheimnis",
@@ -42884,7 +44837,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0135",
+   "semanticGroup": "q_sinnlich_0192",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -42916,7 +44869,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0136",
+   "id": "q_sinnlich_0193",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "geheimnis",
@@ -42931,7 +44884,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0136",
+   "semanticGroup": "q_sinnlich_0193",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -42942,7 +44895,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0137",
+   "id": "q_sinnlich_0194",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "geheimnis",
@@ -42957,7 +44910,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0137",
+   "semanticGroup": "q_sinnlich_0194",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -42972,7 +44925,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0138",
+   "id": "q_sinnlich_0195",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "geheimnis",
@@ -42987,7 +44940,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0138",
+   "semanticGroup": "q_sinnlich_0195",
    "active": true,
    "origin": "built_in",
    "maxLength": 300,
@@ -42998,7 +44951,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0139",
+   "id": "q_sinnlich_0196",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "geheimnis",
@@ -43013,7 +44966,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0139",
+   "semanticGroup": "q_sinnlich_0196",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -43045,7 +44998,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0140",
+   "id": "q_sinnlich_0197",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "geheimnis",
@@ -43060,7 +45013,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0140",
+   "semanticGroup": "q_sinnlich_0197",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -43071,7 +45024,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0141",
+   "id": "q_sinnlich_0198",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "geheimnis",
@@ -43086,7 +45039,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0141",
+   "semanticGroup": "q_sinnlich_0198",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -43118,7 +45071,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0142",
+   "id": "q_sinnlich_0199",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "geheimnis",
@@ -43133,7 +45086,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0142",
+   "semanticGroup": "q_sinnlich_0199",
    "active": true,
    "origin": "built_in",
    "unit": "Dates",
@@ -43146,7 +45099,215 @@
    ]
   },
   {
-   "id": "q_sinnlich_0143",
+   "id": "q_sinnlich_0200",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 3,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Welche heiße Erinnerung schießt dir manchmal im unpassendsten Moment in den Kopf?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0200",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0201",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 3,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Was hast du schon einmal vorgetäuscht?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0201",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Kopfschmerzen"
+    },
+    {
+     "id": "b",
+     "label": "Einen Orgasmus"
+    },
+    {
+     "id": "c",
+     "label": "Tiefschlaf"
+    },
+    {
+     "id": "d",
+     "label": "Interesse an Fußball"
+    },
+    {
+     "id": "e",
+     "label": "Nichts davon"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0202",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 3,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Hast du schon einmal deine Unterwäsche bewusst weggelassen?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0202",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Nie"
+    },
+    {
+     "id": "b",
+     "label": "Einmal, als Mutprobe"
+    },
+    {
+     "id": "c",
+     "label": "Öfter, als man denkt"
+    },
+    {
+     "id": "d",
+     "label": "Heute zum Beispiel"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0203",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 3,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Welche Ausrede hast du nach einer langen Nacht benutzt?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0203",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0204",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 3,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Wie viele deiner Bettgeschichten könntest du hier erzählen?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0204",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Keine einzige",
+   "maxLabel": "Alle, mit Vergnügen",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0205",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 3,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Würdest du lieber dein Suchverlauf wird vorgelesen oder deine heißesten Chats werden vorgelesen?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Dein Suchverlauf wird vorgelesen“ oder „Deine heißesten Chats werden vorgelesen“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0205",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Dein Suchverlauf wird vorgelesen"
+    },
+    {
+     "id": "b",
+     "label": "Deine heißesten Chats werden vorgelesen"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0206",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "vertrauen",
@@ -43161,7 +45322,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0143",
+   "semanticGroup": "q_sinnlich_0206",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -43172,7 +45333,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0144",
+   "id": "q_sinnlich_0207",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "vertrauen",
@@ -43187,7 +45348,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "Wie wünscht ihr euch ein Nein?",
-   "semanticGroup": "q_sinnlich_0144",
+   "semanticGroup": "q_sinnlich_0207",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -43198,7 +45359,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0145",
+   "id": "q_sinnlich_0208",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "vertrauen",
@@ -43213,7 +45374,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0145",
+   "semanticGroup": "q_sinnlich_0208",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -43245,7 +45406,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0146",
+   "id": "q_sinnlich_0209",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "vertrauen",
@@ -43260,7 +45421,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0146",
+   "semanticGroup": "q_sinnlich_0209",
    "active": true,
    "origin": "built_in",
    "min": 1,
@@ -43275,7 +45436,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0147",
+   "id": "q_sinnlich_0210",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "vertrauen",
@@ -43290,7 +45451,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0147",
+   "semanticGroup": "q_sinnlich_0210",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -43301,7 +45462,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0148",
+   "id": "q_sinnlich_0211",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "vertrauen",
@@ -43316,7 +45477,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0148",
+   "semanticGroup": "q_sinnlich_0211",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -43327,7 +45488,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0149",
+   "id": "q_sinnlich_0212",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "vertrauen",
@@ -43342,7 +45503,7 @@
    "context": "both",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0149",
+   "semanticGroup": "q_sinnlich_0212",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -43363,7 +45524,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0150",
+   "id": "q_sinnlich_0213",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "vertrauen",
@@ -43378,7 +45539,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0150",
+   "semanticGroup": "q_sinnlich_0213",
    "active": true,
    "origin": "built_in",
    "maxLength": 800,
@@ -43389,7 +45550,168 @@
    ]
   },
   {
-   "id": "q_sinnlich_0151",
+   "id": "q_sinnlich_0214",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 4,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Welche Vorliebe hast du dich lange nicht getraut auszusprechen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0214",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0215",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 3,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Wie erfährst du am liebsten, dass du etwas gut machst?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0215",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Durch Worte"
+    },
+    {
+     "id": "b",
+     "label": "Durch ein Stöhnen"
+    },
+    {
+     "id": "c",
+     "label": "Durch festes Zupacken"
+    },
+    {
+     "id": "d",
+     "label": "Durch ein Lächeln danach"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0216",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 3,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Wie leicht fällt es dir, beim Sex zu lachen?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0216",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Dann ist die Stimmung weg",
+   "maxLabel": "Das gehört unbedingt dazu",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0217",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 3,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Was sollte man vor einem gemeinsamen Experiment unbedingt klären?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0217",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0218",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 3,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Würdest du lieber nur sagen, was dir gefällt oder nur zeigen, was dir gefällt?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Nur sagen, was dir gefällt“ oder „Nur zeigen, was dir gefällt“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0218",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Nur sagen, was dir gefällt"
+    },
+    {
+     "id": "b",
+     "label": "Nur zeigen, was dir gefällt"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0219",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43404,7 +45726,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0151",
+   "semanticGroup": "q_sinnlich_0219",
    "active": true,
    "origin": "built_in",
    "eligibleModules": [
@@ -43413,7 +45735,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0152",
+   "id": "q_sinnlich_0220",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43428,7 +45750,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0152",
+   "semanticGroup": "q_sinnlich_0220",
    "active": true,
    "origin": "built_in",
    "eligibleModules": [
@@ -43437,7 +45759,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0153",
+   "id": "q_sinnlich_0221",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43452,7 +45774,7 @@
    "context": "prepared",
    "allowReason": true,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0153",
+   "semanticGroup": "q_sinnlich_0221",
    "active": true,
    "origin": "built_in",
    "eligibleModules": [
@@ -43461,7 +45783,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0154",
+   "id": "q_sinnlich_0222",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43476,7 +45798,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0154",
+   "semanticGroup": "q_sinnlich_0222",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "who",
@@ -43485,7 +45807,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0155",
+   "id": "q_sinnlich_0223",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43500,7 +45822,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0155",
+   "semanticGroup": "q_sinnlich_0223",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "who",
@@ -43509,7 +45831,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0156",
+   "id": "q_sinnlich_0224",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43524,7 +45846,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0156",
+   "semanticGroup": "q_sinnlich_0224",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "who",
@@ -43533,7 +45855,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0157",
+   "id": "q_sinnlich_0225",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43548,7 +45870,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0157",
+   "semanticGroup": "q_sinnlich_0225",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "who",
@@ -43557,7 +45879,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0158",
+   "id": "q_sinnlich_0226",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43572,7 +45894,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0158",
+   "semanticGroup": "q_sinnlich_0226",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "who",
@@ -43581,7 +45903,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0159",
+   "id": "q_sinnlich_0227",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43596,7 +45918,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0159",
+   "semanticGroup": "q_sinnlich_0227",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "who",
@@ -43605,7 +45927,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0160",
+   "id": "q_sinnlich_0228",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43620,7 +45942,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0160",
+   "semanticGroup": "q_sinnlich_0228",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "who",
@@ -43629,7 +45951,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0161",
+   "id": "q_sinnlich_0229",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43644,7 +45966,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0161",
+   "semanticGroup": "q_sinnlich_0229",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "open",
@@ -43653,7 +45975,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0162",
+   "id": "q_sinnlich_0230",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43668,7 +45990,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0162",
+   "semanticGroup": "q_sinnlich_0230",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "open",
@@ -43677,7 +45999,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0163",
+   "id": "q_sinnlich_0231",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43692,7 +46014,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0163",
+   "semanticGroup": "q_sinnlich_0231",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "open",
@@ -43701,7 +46023,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0164",
+   "id": "q_sinnlich_0232",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43716,7 +46038,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0164",
+   "semanticGroup": "q_sinnlich_0232",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "open",
@@ -43725,7 +46047,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0165",
+   "id": "q_sinnlich_0233",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43740,7 +46062,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0165",
+   "semanticGroup": "q_sinnlich_0233",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "open",
@@ -43749,7 +46071,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0166",
+   "id": "q_sinnlich_0234",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43764,7 +46086,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0166",
+   "semanticGroup": "q_sinnlich_0234",
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "open",
@@ -43773,7 +46095,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0167",
+   "id": "q_sinnlich_0235",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43788,7 +46110,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0167",
+   "semanticGroup": "q_sinnlich_0235",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -43806,7 +46128,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0168",
+   "id": "q_sinnlich_0236",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43821,7 +46143,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0168",
+   "semanticGroup": "q_sinnlich_0236",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -43839,7 +46161,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0169",
+   "id": "q_sinnlich_0237",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43854,7 +46176,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0169",
+   "semanticGroup": "q_sinnlich_0237",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -43872,7 +46194,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0170",
+   "id": "q_sinnlich_0238",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43887,7 +46209,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0170",
+   "semanticGroup": "q_sinnlich_0238",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -43905,7 +46227,7 @@
    ]
   },
   {
-   "id": "q_sinnlich_0171",
+   "id": "q_sinnlich_0239",
    "revision": 1,
    "category": "sinnlich",
    "subcategory": "runde",
@@ -43920,7 +46242,7 @@
    "context": "spontaneous",
    "allowReason": false,
    "discussionPrompt": "",
-   "semanticGroup": "q_sinnlich_0171",
+   "semanticGroup": "q_sinnlich_0239",
    "active": true,
    "origin": "built_in",
    "options": [
@@ -43931,6 +46253,321 @@
     {
      "id": "b",
      "label": "Hände gebunden"
+    }
+   ],
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0240",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer aus der Runde hat vermutlich die wildesten Träume?",
+   "promptGameTemplate": "Wer hat laut {person} die wildesten Träume?",
+   "answerType": "person",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0240",
+   "active": true,
+   "origin": "built_in",
+   "eligibleModules": [
+    "who",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0241",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer aus der Runde könnte erotische Hörbücher einsprechen?",
+   "promptGameTemplate": "Wer könnte laut {person} erotische Hörbücher einsprechen?",
+   "answerType": "person",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0241",
+   "active": true,
+   "origin": "built_in",
+   "eligibleModules": [
+    "who",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0242",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer würde eher einen Kurs für erotische Massage buchen?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0242",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0243",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer würde eher ein Aktbild von sich über das Sofa hängen?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0243",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0244",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer würde eher im falschen Hotelzimmer landen und einfach bleiben?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0244",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0245",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer würde eher mit einem Augenaufschlag ein Knöllchen verhindern?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0245",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0246",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wo endet Flirten und wo beginnt Fremdgehen?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0246",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0247",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Was lernt man über Sex leider viel zu spät?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0247",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0248",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Welches Aphrodisiakum wirkt wirklich, und welches ist nur ein Gerücht?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0248",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0249",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Was bringt mehr Spannung?",
+   "promptGameTemplate": "",
+   "answerType": "dilemma",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0249",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Warten"
+    },
+    {
+     "id": "b",
+     "label": "Zugreifen"
+    }
+   ],
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0250",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Was macht mehr an?",
+   "promptGameTemplate": "",
+   "answerType": "dilemma",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0250",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Flüstern"
+    },
+    {
+     "id": "b",
+     "label": "Stöhnen"
+    }
+   ],
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0251",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wann ist es am besten?",
+   "promptGameTemplate": "",
+   "answerType": "dilemma",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0251",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Vor dem Frühstück"
+    },
+    {
+     "id": "b",
+     "label": "Nach Mitternacht"
     }
    ],
    "eligibleModules": [

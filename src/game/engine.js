@@ -285,6 +285,23 @@ function present(event, s, rng, card, now) {
   else if (s.themeBoost?.left > 0) s.themeBoost.left -= 1;
 }
 
+/**
+ * Eigene Fragen der Runde kommen verlässlich dran: spätestens nach vier anderen Karten, bei knappem Kartenlimit früher,
+ * und auf jeden Fall, bevor der Abend mangels Karten endet. Gewicht 0 schaltet sie ab.
+ */
+const CUSTOM_EVERY = 4;
+const customsOn = (event, av) => av.custom.length > 0 && event.gameSettings.roundWeights.custom > 0;
+function customDue(event, s, av) {
+  if (!customsOn(event, av)) return false;
+  const since = s.history.length - 1 - s.history.map((h) => Boolean(h.card.customId)).lastIndexOf(true);
+  const room = s.limits.cards ? Math.floor((s.limits.cards - playedEntries(s).length) / av.custom.length) - 1 : CUSTOM_EVERY;
+  return since >= Math.min(CUSTOM_EVERY, room);
+}
+function pickCustom(event, rng, av) {
+  const low = Math.min(...av.custom.map((c) => c.intensity));
+  return fromCustom(rng.pick(event.gameSettings.ramp ? av.custom.filter((c) => c.intensity === low) : av.custom));
+}
+
 function draw(event, s, catalog, now, options = {}) {
   const rng = createRng(s.rng);
   const g = event.gameSettings;
@@ -298,10 +315,11 @@ function draw(event, s, catalog, now, options = {}) {
     const card = drawAction(event, s, rng, av, catalog);
     if (card) { s.sinceAction = 0; present(event, s, rng, card, now); return true; }
   }
-  if (g.order === 'manual' && !options.subject && !options.module && !options.onlyTalk && !options.auto) {
+  if (g.order === 'manual' && !customDue(event, s, av) && !options.subject && !options.module && !options.onlyTalk && !options.auto) {
     if (av.prepared.some((c) => (g.roundWeights[c.module] || 0) > 0)) { Object.assign(s, { current: null, phase: 'hidden', hint: false, notice: 'choose' }); return true; }
   }
-  const card = pickCard(event, s, rng, av, options);
+  const free = !options.module && !options.subject && !options.onlyTalk;
+  const card = (free && customDue(event, s, av) && pickCustom(event, rng, av)) || pickCard(event, s, rng, av, options) || (free && customsOn(event, av) && pickCustom(event, rng, av));
   if (!card) return false;
   s.sinceAction += 1;
   present(event, s, rng, card, now);

@@ -184,17 +184,21 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
 
   /* ---------- Eigene Fragen ---------- */
   function own() {
-    let text = ''; let level = pkg.intensity.min; let consent = false;
-    const area = h('textarea', { rows: 3, maxlength: LIMITS.customQuestion, key: 'own-text', placeholder: 'Zum Beispiel: Welche Geschichte erzählt ihr seit Jahren falsch?', onInput: (e) => { text = e.target.value; } });
+    let text = ''; let level = pkg.intensity.min;
+    const label = () => (text.trim() ? 'Frage übernehmen und weiter' : draft.customQuestions.length ? 'Weiter' : 'Ohne eigene Frage weiter');
+    // Eine eingetippte Frage geht nie verloren, auch wenn „Frage hinzufügen“ nicht angetippt wurde
+    const take = () => { if (text.trim()) draft = D.addCustomQuestion(draft, text, level, true); };
+    const next = button(label(), guarded(() => { take(); persist(); go('finish'); }), { kind: 'primary', size: 'lg', icon: 'next', after: true, key: 'own-next' });
+    const area = h('textarea', { rows: 3, maxlength: LIMITS.customQuestion, key: 'own-text', placeholder: 'Zum Beispiel: Welche Geschichte erzählt ihr seit Jahren falsch?', onInput: (e) => { text = e.target.value; next.querySelector('span').textContent = label(); } });
     const levels = [1, 2, 3, 4].filter((l) => l >= pkg.intensity.min && l <= draft.comfort.maxIntensity);
     return shell([
       h('h1', null, 'Hast du selbst eine Frage?'), h('p', { class: 'lead' }, 'Freiwillig: Schlage eine Frage vor, die ihr am Abend gemeinsam besprecht. Die App verrät nicht, von wem sie kommt.'),
       h('div', { class: 'panel' }, field('Deine Frage an die Runde', area),
         levels.length > 1 && field('Wie persönlich ist sie?', h('select', { key: 'own-level', value: String(level), onChange: (e) => { level = Number(e.target.value); } }, levels.map((l) => h('option', { value: l }, INTENSITIES[l].name)))),
-        toggle('Diese Frage darf im Spiel vorkommen', consent, (v) => { consent = v; }, { key: 'own-consent' }),
-        button('Frage hinzufügen', guarded(() => { if (!consent) throw new Error('Bitte schalte zuerst die Freigabe für das Spiel ein.'); set(D.addCustomQuestion(draft, text, level, consent)); announce('Frage hinzugefügt'); }), { icon: 'plus' })),
+        h('p', { class: 'hint' }, 'Alle Fragen, die du hier einträgst, kommen im Spiel vor.'),
+        button('Frage hinzufügen', guarded(() => { set(D.addCustomQuestion(draft, text, level, true)); announce('Frage hinzugefügt'); }), { icon: 'plus' })),
       draft.customQuestions.length > 0 && h('ul', { class: 'own-list' }, draft.customQuestions.map((c) => h('li', null, h('div', null, h('p', null, c.text), h('span', { class: 'hint' }, `${INTENSITIES[c.intensity].name} · ${c.consent ? 'freigegeben' : 'nicht freigegeben, bleibt hier'}`)), button('Frage entfernen', () => set({ ...draft, customQuestions: draft.customQuestions.filter((x) => x.id !== c.id) }), { icon: 'trash', iconOnly: true, kind: 'ghost', key: `rm-${c.id}` })))),
-    ], [button('Zurück', () => go('questions'), { icon: 'back', size: 'lg' }), button(draft.customQuestions.length ? 'Weiter' : 'Ohne eigene Frage weiter', () => go('finish'), { kind: 'primary', size: 'lg', icon: 'next', after: true })]);
+    ], [button('Zurück', guarded(() => { take(); persist(); go('questions'); }), { icon: 'back', size: 'lg' }), next]);
   }
 
   /* ---------- Abschluss ---------- */

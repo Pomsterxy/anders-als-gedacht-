@@ -6,7 +6,7 @@
 .btn-xl { --edge: 5px; } .btn-lg { --edge: 4px; }
 .answer:not(.is-disabled), .step { box-shadow: 0 3px 0 #D3C8E6; transition: background-color .14s, border-color .14s, color .14s, box-shadow .08s; } .answer:has(input:checked), .answer.is-on { box-shadow: 0 3px 0 #4A3392; } .answer:active, .step:active { box-shadow: 0 0 0 transparent; }
 .panel, .person, .profile, .home-link, .event-list li, .install, .lib, .summary, .big-steps li { box-shadow: 0 3px 0 #DDD3EE; } .dialog :is(.summary, .home-link) { box-shadow: none; }
-.profile-party { box-shadow: 0 4px 0 #E8C673; } .profile-friends { box-shadow: 0 4px 0 #B9A6E4; } .profile-cozy { box-shadow: 0 4px 0 #9FCFCD; } .profile-deep { box-shadow: 0 4px 0 #DDA9BF; }
+.profile-party { box-shadow: 0 4px 0 #E8C673; } .profile-friends { box-shadow: 0 4px 0 #B9A6E4; } .profile-cozy { box-shadow: 0 4px 0 #9FCFCD; } .profile-deep { box-shadow: 0 4px 0 #DDA9BF; } .profile-sensual { box-shadow: 0 4px 0 #E79A94; }
 .profile, .home-link { transition: transform .1s, box-shadow .1s, border-color .15s; } .profile:active, .home-link:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
 
 /* Gewählte Antwort: Karte wird ausgespielt */

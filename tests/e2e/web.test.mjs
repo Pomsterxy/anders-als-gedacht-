@@ -127,3 +127,14 @@ test('Kompletter Weg: ein Link für die Gruppe, Namen antippen, alle Antworten a
   await host.page.evaluate((t) => navigator.clipboard.writeText(t), ada); await b(host.page, 'Antworten einfügen').click(); await host.page.getByText('älteren Fragenpaket').waitFor();
   assert.deepEqual(host.log.errors, []);
 });
+
+test('Sinnlicher Abend: Altersabfrage, Hinweis in der Einladung und im Fragebogen', async () => {
+  const host = await visit(base); await b(host.page, 'Neuer Spieleabend').click(); await host.page.locator('[data-key="profile-sensual"]').click();
+  await host.page.locator('[data-key="add-name"]').fill('Ada, Bruno'); await host.page.keyboard.press('Enter');
+  const next = () => host.page.locator('[data-key="wizard-next"]').click(); await next(); await next(); await next();
+  await host.page.getByText('Sind alle mindestens 18?').waitFor(); assert.equal(await overflow(host.page), ''); await b(host.page, 'Abbrechen').click(); await host.page.getByRole('heading', { name: 'Alles richtig?' }).waitFor();
+  await next(); await b(host.page, 'Ja, alle sind 18 oder älter').click(); await b(host.page, 'Einladung verschicken').click(); await b(host.page, 'In WhatsApp öffnen').click();
+  const text = await sent(host.page); assert.match(text, /Ab 18/); assert.ok(linkIn(text).length < 230);
+  const guest = await visit(linkIn(text)); await b(guest.page, 'Bruno').click(); await guest.page.getByText('enthält sinnliche Fragen').waitFor(); assert.equal(await overflow(guest.page), '');
+  await b(guest.page, 'Los geht’s').click(); await guest.page.getByText('Sinnlich & spicy').first().waitFor(); assert.deepEqual([...host.log.errors, ...guest.log.errors], []);
+});

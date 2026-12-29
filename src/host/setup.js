@@ -6,6 +6,7 @@ import { PROFILES } from '../core/config.js';
 import { INTENSITIES, LIMITS } from '../core/schemas.js';
 import { plural } from '../core/utils.js';
 import * as E from '../state/event-store.js';
+import { ADULT } from '../questions/builtin-catalog.js';
 import { checkFeasibility } from '../questions/generator.js';
 import { gameSettings, intensityFields, numberInput, questionSettings } from './settings-form.js';
 
@@ -60,7 +61,9 @@ export function setupView(ctx, step) {
       const c = e.config;
       const total = Object.values(c.categoryWeights).reduce((a, b) => a + b, 0);
       const missing = e.participants.filter((p) => !p.packageId);
+      const adult = ADULT.some((id) => c.categoryWeights[id] > 0);
       const create = guarded(async () => {
+        if (adult && !(await confirmDialog({ title: 'Sind alle mindestens 18?', text: ['Dieser Abend enthält sinnliche Fragen. Lade nur Erwachsene ein, die Lust darauf haben.', 'Jede Person kann Fragen überspringen, eine Grenze setzen oder das Thema ganz ausschließen.'], confirm: 'Ja, alle sind 18 oder älter' }))) return;
         const { event, report } = E.createPackages(ctx.event, ctx.catalog(), missing.map((p) => p.id));
         ctx.commit(event, { silent: true });
         if (report.shortages.length) announce('Einige Pakete sind kleiner als gewünscht, weil passende Fragen fehlen.', 'error');

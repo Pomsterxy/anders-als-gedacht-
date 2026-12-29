@@ -10,7 +10,7 @@ import { answerUrl, encodeAnswers } from '../transfer/link.js';
 import { cardBurst } from '../ui/motion.js';
 
 /** Jedes Thema hat seine eigene Kartenfarbe */
-const CARD_COLORS = { alltag: '#FFC857', humor: '#F39AB9', dilemmata: '#A98EF2', hypothetisch: '#8DBEEA', persoenlichkeit: '#7FD1C7', freundschaft: '#FFAE7A', kindheit: '#F7D98A', reisen: '#6FC3DF', werte: '#B7A5E8', zukunft: '#8FD6A8', gefuehle: '#F2A0A0', gruppe: '#FFC857' };
+const CARD_COLORS = { alltag: '#FFC857', humor: '#F39AB9', dilemmata: '#A98EF2', hypothetisch: '#8DBEEA', persoenlichkeit: '#7FD1C7', freundschaft: '#FFAE7A', kindheit: '#F7D98A', reisen: '#6FC3DF', werte: '#B7A5E8', zukunft: '#8FD6A8', gefuehle: '#F2A0A0', gruppe: '#FFC857', sinnlich: '#F58A94' };
 import * as D from './draft.js';
 
 /** mode: 'file' (eigene Datei), 'link' (Web-App über einen Link) oder 'host' (Gastgebergerät). seal: verschlüsselt die Antworten zu einem Link. */
@@ -97,6 +97,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
       h('div', { class: 'p-hero' }, h('h1', null, `Hallo ${pkg.participantName}!`), h('p', null, `Bei „${pkg.eventName}“ raten alle, was du geantwortet hast. Dafür brauchen wir deine Antworten auf ${plural(draft.slots.length, 'Frage', 'Fragen')}.`), pkg.deadline && h('p', { class: 'deadline' }, icon('clock', 18), ` Bitte zurück bis ${formatDate(pkg.deadline)}`)),
       h('ul', { class: 'facts' }, h('li', null, icon('skip', 20), 'Du kannst jede Frage überspringen, tauschen oder später zurückziehen.'), h('li', null, icon('eye', 20), host ? 'Deine Antworten erscheinen erst im Spiel, wenn sie bewusst aufgedeckt werden.' : 'Alle hören deine Antworten erst beim Spieleabend.'),
         h('li', null, icon('lock', 20), host ? 'Danach verschwindet deine Eingabe. Andere Antworten siehst du hier nicht.' : link ? 'Alles bleibt auf deinem Gerät, bis du deine Antworten am Ende selbst verschickst.' : 'Alles bleibt auf deinem Gerät, bis du die Antwortdatei selbst verschickst. Sie ist nicht verschlüsselt.')),
+      pkg.categories.sinnlich && notice('info', h('p', null, h('strong', null, 'Ab 18: '), 'Dieser Fragebogen enthält sinnliche Fragen. Du entscheidest, wie weit sie gehen, und kannst das Thema unten ganz ausschließen.')),
       comfortForm(comfortState, render),
       onSwitch && h('p', null, button(`Ich bin nicht ${pkg.participantName}`, onSwitch, { kind: 'ghost', size: 'sm', icon: 'swap', key: 'switch' })),
     ], [button('Los geht’s', () => { saveComfort(comfortState); draft.index = visible()[0]?.i ?? 0; deal = 'deal-next'; go('questions'); }, { kind: 'primary', size: 'lg', icon: 'next', after: true })]);

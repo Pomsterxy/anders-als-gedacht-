@@ -1,5 +1,6 @@
 // Fragebogen und Antworten als Link. Alles steht hinter dem „#“, das Browser nie an einen Server senden.
 // Links sind untrusted: Jede Angabe wird vor der Verwendung geprüft.
+import { earlierStocks } from '../questions/builtin-catalog.js';
 import { digest } from '../core/utils.js';
 import { isObject, isText, LIMITS, validateQuestion } from '../core/schemas.js';
 import { snapshot } from '../questions/generator.js';
@@ -48,6 +49,8 @@ export function encodeInvite(pkg, assignment, builtin) {
     pkg.roster ? pkg.roster.map((r) => [assignment.roster.indexOf(r.id), r.name]) : 0, pkg.questions.length, keys, own, own.map((q) => pkg.categories[q.category])]);
 }
 
+/** Fragen aus Links, die vor einer Erweiterung des Fragenbestands verschickt wurden */
+function fromEarlier(builtin, key) { for (const stock of earlierStocks(builtin)) { const q = contentIndex(stock).get(key); if (q) return q; } return null; }
 const level = (n) => [1, 2, 3, 4].includes(n);
 const idText = (v) => typeof v === 'string' && /^[\w-]{1,80}$/.test(v);
 export function decodeInvite(code, builtin, categoryNames) {
@@ -69,7 +72,7 @@ export function decodeInvite(code, builtin, categoryNames) {
       q = own[n]; name = ownNames[n]; n += 1;
       if (!isObject(q) || !isText(name, 200) || validateQuestion(q).length) bad();
     } else {
-      q = index.get(k);
+      q = index.get(k) || fromEarlier(builtin, k);
       if (!q) throw new Error('Einige Fragen fehlen in dieser Version der App. Lade die Seite neu oder lass dir einen neuen Link schicken.');
       name = categoryNames[q.category] || q.category;
     }

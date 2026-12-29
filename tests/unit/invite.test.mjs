@@ -71,3 +71,10 @@ test('Neue Fragen verlangen einen neuen Link; ungültige Schlüssel in Sicherung
   const e = await make(); assert.ok(validateEvent(e)); assert.notEqual(inviteMark(e), inviteMark(createPackages(e, catalog, [e.participants[0].id]).event)); assert.equal(inviteMark(e), inviteMark({ ...e, name: 'Anders' }));
   for (const bad of [{ pub: '<' }, { priv: null }, { mark: 3 }, { priv: { ...e.invite.priv, d: '"' } }]) assert.equal(validateEvent({ ...e, invite: { ...e.invite, ...bad } }), false);
 });
+
+test('Schon verschickte kurze Links aller veröffentlichten Stände öffnen sich weiterhin', () => {
+  const old = JSON.parse(readFileSync(new URL('../fixtures/old-links.json', import.meta.url))); assert.ok(old.length > 40);
+  for (const { from, profile, people, code } of old) { const r = read({ kind: 'short', code }); assert.equal(r.people.length, people, `${from} ${profile}`); }
+  // Ein Link aus einem unbekannten Stand wird abgelehnt statt falsch geöffnet
+  const bytes = fromSafe(old[0].code); bytes[38] ^= 5; assert.throws(() => read({ kind: 'short', code: toSafe(bytes) }), /verschiedene Fassungen/);
+});

@@ -19,8 +19,9 @@ import { builtinCatalog, CATEGORY_NAMES } from '../questions/builtin-catalog.js'
 import { answerUrl, decode, decodeInvite, linkInHash, webBase } from '../transfer/link.js';
 import { copyText } from '../transfer/file-io.js';
 import { setupWeb } from './web.js';
-import { startOnline } from './online.js';
-import { openGuest } from '../online/guest.js';
+import { findEvent } from '../invite/group.js';
+import { openGuest } from '../invite/guest.js';
+import { takeText } from './invite.js';
 import { keepAwake } from '../ui/awake.js';
 
 const root = document.getElementById('app');
@@ -114,27 +115,27 @@ function openInvite(code) {
 }
 
 /** Antwort-Link: Liegt der Spieleabend auf diesem Gerät, direkt übernehmen. Sonst den Weg in die App erklären. */
-function openAnswer(code) {
-  let packageId = null;
-  try { packageId = decode(code)[1]; } catch { /* der Import meldet beschädigte Links verständlich */ }
-  const event = ctx.events().find((e) => typeof packageId === 'string' && Object.hasOwn(e.assignments, packageId));
+async function openAnswer({ kind, code }) {
+  let packageId = null; const sealed = kind === 'sealed'; const text = `#${sealed ? 'x' : 'a'}=${code}`;
+  if (!sealed) try { packageId = decode(code)[1]; } catch { /* der Import meldet beschädigte Links verständlich */ }
+  const event = sealed ? await findEvent(ctx.events(), code) : ctx.events().find((e) => typeof packageId === 'string' && Object.hasOwn(e.assignments, packageId));
   if (event) {
     ctx.open(event.id);
     history.replaceState(null, '', '#/abend');
     safeRender(true);
-    importDialog(ctx, null, `#a=${code}`);
+    if (sealed) await takeText(ctx, text); else importDialog(ctx, null, text);
     return;
   }
   linkPage('Antworten für deinen Spieleabend', h('p', null, 'In diesem Browser gibt es den passenden Spieleabend nicht. Hast du die App auf dem Home-Bildschirm, geht es so weiter:'),
-    h('ol', { class: 'steps' }, h('li', null, 'Tippe hier auf „Antworten kopieren“.'), h('li', null, 'Öffne die App vom Home-Bildschirm und dort deinen Spieleabend.'), h('li', null, 'Tippe auf „Antworten einfügen“ und dann auf „Einfügen“.')),
-    h('div', { class: 'stack' }, button('Antworten kopieren', async () => { const ok = await copyText(answerUrl(code)); announce(ok ? 'Kopiert. Öffne jetzt die App.' : 'Kopieren nicht möglich. Kopiere die Nachricht in WhatsApp.', ok ? 'ok' : 'error'); }, { kind: 'primary', size: 'lg', icon: 'copy' }), button('Zur Startseite', () => { location.hash = '#/start'; }, {})));
+    h('ol', { class: 'steps' }, h('li', null, 'Tippe hier auf „Antworten kopieren“.'), h('li', null, 'Öffne die App vom Home-Bildschirm und dort deinen Spieleabend.'), h('li', null, 'Tippe auf „Antworten einfügen“.')),
+    h('div', { class: 'stack' }, button('Antworten kopieren', async () => { const ok = await copyText(sealed ? `${webBase()}${text}` : answerUrl(code)); announce(ok ? 'Kopiert. Öffne jetzt die App.' : 'Kopieren nicht möglich. Kopiere die Nachricht in WhatsApp.', ok ? 'ok' : 'error'); }, { kind: 'primary', size: 'lg', icon: 'copy' }), button('Zur Startseite', () => { location.hash = '#/start'; }, {})));
 }
 
 const opened = linkInHash();
 if (opened?.kind === 'invite') {
   openInvite(opened.code);
   window.addEventListener('hashchange', () => location.reload());
-} else if (__ONLINE__ && opened?.kind === 'round') {
+} else if (opened?.kind === 'group') {
   openGuest(root, opened.code, createStorage());
   window.addEventListener('hashchange', () => location.reload());
 } else startHost();
@@ -142,11 +143,10 @@ if (webBase()) setupWeb(() => ctx);
 
 function startHost() {
   ctx = createContext(safeRender);
-  window.addEventListener('hashchange', () => { const l = linkInHash(); if (l?.kind === 'invite' || l?.kind === 'round') { location.reload(); return; } document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (l) openAnswer(l.code); else safeRender(true); });
+  window.addEventListener('hashchange', () => { const l = linkInHash(); if (l?.kind === 'invite' || l?.kind === 'group') { location.reload(); return; } document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (l) openAnswer(l); else safeRender(true); });
   ctx.storage.onStatus(() => { const el = root.querySelector('.save-status'); if (el) el.replaceWith(saveStatus(ctx.storage.status)); });
   // Dateien, die neben der Ablagefläche landen, sollen die App nicht verlassen
   window.addEventListener('dragover', (e) => e.preventDefault());
   window.addEventListener('drop', (e) => { e.preventDefault(); if (ctx.route()[0] === 'abend' && !document.querySelector('dialog[open]') && e.dataTransfer.files.length) importDialog(ctx, [...e.dataTransfer.files]); });
-  if (__ONLINE__) startOnline(ctx);
-  if (opened?.kind === 'answer') openAnswer(opened.code); else safeRender(false);
+  if (opened) openAnswer(opened); else safeRender(false);
 }

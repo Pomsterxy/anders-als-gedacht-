@@ -16,7 +16,7 @@ import { filterQuestions } from '../state/library-store.js';
 import { importDialog } from './import-dialog.js';
 import { backupDialog, deleteFlow } from './home.js';
 import { removeFlow } from './setup.js';
-import { invitedState, leaveRound, onlinePanel } from './online.js';
+import { invitedState, invitePanel } from './invite.js';
 
 let templateText = null;
 const template = () => (templateText ??= JSON.parse(document.getElementById('aag-participant-template').textContent));
@@ -148,7 +148,7 @@ async function manualControl(ctx, pid) {
 
 /* ---------- Ansicht ---------- */
 export function dashboardView(ctx) {
-  const web = Boolean(webBase()); const online = Boolean(__ONLINE__ && web);
+  const web = Boolean(webBase());
   const e = ctx.event; const names = ctx.names(); const initials = ctx.initials();
   const ready = e.participants.filter((p) => E.answeredCount(e.responses[p.id]));
   const returned = e.participants.filter((p) => e.responses[p.id]).length;
@@ -157,37 +157,37 @@ export function dashboardView(ctx) {
   const set = (pid, patch) => ctx.commit({ ...ctx.event, participants: ctx.event.participants.map((p) => (p.id === pid ? { ...p, ...patch } : p)) });
 
   const card = (p) => {
-    const st = (__ONLINE__ && !e.responses[p.id] && !p.problem && invitedState(e, p)) || E.statusOf(e, p); const r = e.responses[p.id]; const a = E.assignmentOf(e, p.id);
+    const st = (web && invitedState(e, p)) || E.statusOf(e, p); const r = e.responses[p.id]; const a = E.assignmentOf(e, p.id);
     const primary = !p.packageId ? button('Fragen erstellen', guarded(() => regenerate(ctx, p.id)), { kind: 'primary', size: 'sm', icon: 'plus', key: `gen-${p.id}` })
-      : online ? (r ? null : button('Hier antworten', () => captureFlow(ctx, p.id), { size: 'sm', icon: 'lock', key: `here-${p.id}` })) : r || (web && !p.fileCreatedAt) ? null : !p.fileCreatedAt ? button('Datei speichern', guarded(() => saveOne(ctx, p.id)), { size: 'sm', icon: 'download', key: `save-${p.id}` })
+      : web ? (r ? null : button('Hier antworten', () => captureFlow(ctx, p.id), { size: 'sm', icon: 'lock', key: `here-${p.id}` })) : r ? null : !p.fileCreatedAt ? button('Datei speichern', guarded(() => saveOne(ctx, p.id)), { size: 'sm', icon: 'download', key: `save-${p.id}` })
         : !p.sentAt ? button('Als verschickt markieren', () => set(p.id, { sentAt: new Date().toISOString() }), { size: 'sm', icon: 'check', key: `sent-${p.id}` })
-          : button('Erinnerung senden', () => (web ? linkDialog : messageDialog)(ctx, p.id), { kind: 'primary', size: 'sm', icon: 'chat', key: `rem-${p.id}` });
+          : button('Erinnerung senden', () => messageDialog(ctx, p.id), { kind: 'primary', size: 'sm', icon: 'chat', key: `rem-${p.id}` });
     return h('li', { class: `person is-${st.key} ${ctx.ui.fresh?.includes(p.id) ? 'is-fresh' : ''}`, style: { '--person': p.color } },
       h('div', { class: 'person-head' }, avatar(p, initials[p.id]), h('div', null, h('h3', null, names[p.id]), h('p', { class: 'person-state' }, icon({ ready: 'check', returned: 'check', problem: 'warn', sent: 'share', created: 'download', missing: 'list', none: 'clock' }[st.key], 16), ` ${st.label}`)),
         button(`Optionen für ${names[p.id]}`, () => personMenu(p), { icon: 'dots', iconOnly: true, kind: 'ghost', key: `menu-${p.id}` })),
       h('p', { class: 'hint' }, r ? `${plural(E.answeredCount(r), 'Antwort', 'Antworten')} · Fassung ${r.revision} · importiert ${formatDate(r.importedAt, true)}` : st.hint + (a ? ` · ${plural(a.questions.length, 'Frage', 'Fragen')}` : '')),
-      !r && h('div', { class: 'person-foot' }, !online && p.packageId && !p.sentAt && button('Per WhatsApp', guarded(() => sendDialog(ctx, p.id)), { kind: 'primary', size: 'sm', icon: 'chat', key: `wa-${p.id}` }), primary));
+      !r && h('div', { class: 'person-foot' }, !web && p.packageId && !p.sentAt && button('Per WhatsApp', guarded(() => sendDialog(ctx, p.id)), { kind: 'primary', size: 'sm', icon: 'chat', key: `wa-${p.id}` }), primary));
   };
   const personMenu = (p) => {
     const has = Boolean(p.packageId);
     const item = (label, ic, fn, extra) => button(label, () => { d.close(); fn(); }, { kind: 'menu', icon: ic, ...extra });
     const d = openDialog({ title: names[p.id], cls: 'dialog-menu', body: [h('div', { class: 'menu-list' },
-      has && item(online ? 'Eigenen Link schicken' : 'Per WhatsApp senden', 'chat', guarded(() => sendDialog(ctx, p.id))), has && !web && item('HTML-Datei speichern', 'download', guarded(() => saveOne(ctx, p.id))), has && !web && item('Nachricht oder Erinnerung', 'copy', () => messageDialog(ctx, p.id)),
-      has && !online && item(p.sentAt ? '„Verschickt“ zurücknehmen' : 'Als verschickt markieren', 'share', () => set(p.id, { sentAt: p.sentAt ? null : new Date().toISOString() })),
+      has && item(web ? 'Eigenen Link schicken' : 'Per WhatsApp senden', 'chat', guarded(() => sendDialog(ctx, p.id))), has && !web && item('HTML-Datei speichern', 'download', guarded(() => saveOne(ctx, p.id))), has && !web && item('Nachricht oder Erinnerung', 'copy', () => messageDialog(ctx, p.id)),
+      has && !web && item(p.sentAt ? '„Verschickt“ zurücknehmen' : 'Als verschickt markieren', 'share', () => set(p.id, { sentAt: p.sentAt ? null : new Date().toISOString() })),
       has && item('Hier am Gerät antworten', 'lock', () => captureFlow(ctx, p.id)), has && item('Textfragebogen', 'chat', () => textFormDialog(ctx, p.id)),
       item(has ? 'Fragen neu erstellen' : 'Fragen erstellen', 'swap', guarded(() => regenerate(ctx, p.id))), has && item('Fragen ansehen und bearbeiten', 'eye', () => manualControl(ctx, p.id)),
       item('Umbenennen', 'pen', () => renameDialog(ctx, p.id)), item('Entfernen', 'trash', () => removeFlow(ctx, p.id), { cls: 'is-danger' }))] });
   };
 
   return h('div', { class: 'page' },
-    h('div', { class: 'dash-head' }, h('div', null, h('h1', null, e.name), h('p', { class: 'lead' }, online ? `${returned} von ${e.participants.length} haben geantwortet` : `${returned} von ${e.participants.length} Rückgaben importiert`, e.deadline && ` · Rückgabe bis ${formatDate(e.deadline)}`), h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': e.participants.length, 'aria-valuenow': returned, 'aria-label': 'Importierte Rückgaben' }, h('span', { style: { width: `${e.participants.length ? (returned / e.participants.length) * 100 : 0}%` } }))),
-      !(online && !canPlay && !e.session && e.participants.some((p) => p.packageId)) && h('div', { class: 'dash-actions' }, button(e.session ? 'Zum Spiel' : 'Spiel vorbereiten', () => ctx.go(e.session ? (e.session.status === 'finished' ? 'rueckblick' : 'spiel') : 'spielstart'), { kind: canPlay ? 'primary' : 'secondary', size: 'lg', icon: 'play', disabled: !canPlay && !e.session }), !canPlay && !e.session && h('p', { class: 'hint' }, 'Sobald mindestens eine Rückgabe mit Antworten da ist, kann es losgehen. Wer nichts abgibt, rät trotzdem mit.'))),
+    h('div', { class: 'dash-head' }, h('div', null, h('h1', null, e.name), h('p', { class: 'lead' }, web ? `${returned} von ${e.participants.length} haben geantwortet` : `${returned} von ${e.participants.length} Rückgaben importiert`, e.deadline && ` · Rückgabe bis ${formatDate(e.deadline)}`), h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': e.participants.length, 'aria-valuenow': returned, 'aria-label': 'Importierte Rückgaben' }, h('span', { style: { width: `${e.participants.length ? (returned / e.participants.length) * 100 : 0}%` } }))),
+      !(web && !canPlay && !e.session && e.participants.some((p) => p.packageId)) && h('div', { class: 'dash-actions' }, button(e.session ? 'Zum Spiel' : 'Spiel vorbereiten', () => ctx.go(e.session ? (e.session.status === 'finished' ? 'rueckblick' : 'spiel') : 'spielstart'), { kind: canPlay ? 'primary' : 'secondary', size: 'lg', icon: 'play', disabled: !canPlay && !e.session }), !canPlay && !e.session && h('p', { class: 'hint' }, 'Sobald mindestens eine Rückgabe mit Antworten da ist, kann es losgehen. Wer nichts abgibt, rät trotzdem mit.'))),
     ctx.undo && notice('ok', h('p', null, ctx.undo.label), button('Rückgängig machen', () => { const before = ctx.undo.event; ctx.undo = null; ctx.commit(before); announce('Import rückgängig gemacht'); }, { size: 'sm', icon: 'undo' })),
     withoutPack.length > 0 && notice('info', h('p', null, `${plural(withoutPack.length, 'Person hat', 'Personen haben')} noch keine Fragen.`), button('Jetzt erstellen', guarded(() => { const { event, report } = E.createPackages(ctx.event, ctx.catalog(), withoutPack.map((p) => p.id)); ctx.commit(event); announce(report.shortages.length ? 'Weniger Fragen als gewünscht, weil passende fehlen.' : 'Fragen erstellt', report.shortages.length ? 'error' : 'ok'); }), { size: 'sm', icon: 'plus' })),
-    __ONLINE__ && online && onlinePanel(),
-    h('div', { class: 'toolbar' }, !online && button(web ? 'Antworten einfügen' : 'Rückgaben importieren', () => importDialog(ctx), { kind: 'primary', icon: web ? 'copy' : 'upload' }), !web && button('Alle Dateien als ZIP', guarded(() => saveAll(ctx)), { icon: 'download', disabled: !e.participants.some((p) => p.packageId) }), button('Person hinzufügen', () => addDialog(ctx), { icon: 'plus' }), button('Einstellungen', () => ctx.go('einrichten/3'), { icon: 'sliders' }), button('Sicherung', () => backupDialog(ctx), { icon: 'save' }), online && button('Antworten einfügen', () => importDialog(ctx), { icon: 'copy' })),
+    web && invitePanel(ctx),
+    h('div', { class: 'toolbar' }, !web && button('Rückgaben importieren', () => importDialog(ctx), { kind: 'primary', icon: 'upload' }), !web && button('Alle Dateien als ZIP', guarded(() => saveAll(ctx)), { icon: 'download', disabled: !e.participants.some((p) => p.packageId) }), button('Person hinzufügen', () => addDialog(ctx), { icon: 'plus' }), button('Einstellungen', () => ctx.go('einrichten/3'), { icon: 'sliders' }), button('Sicherung', () => backupDialog(ctx), { icon: 'save' })),
     h('ul', { class: 'persons' }, e.participants.map(card)),
-    !online && h('p', { class: 'hint' }, 'Die App weiß nur, was hier passiert. Ob jemand schon mit dem Ausfüllen begonnen hat, erfährst du erst durch die Rückgabe.'),
+    !web && h('p', { class: 'hint' }, 'Die App weiß nur, was hier passiert. Ob jemand schon mit dem Ausfüllen begonnen hat, erfährst du erst durch die Rückgabe.'),
     e.importLog.length > 0 && h('details', { class: 'group' }, h('summary', null, 'Importverlauf'), h('ul', { class: 'log' }, e.importLog.slice(0, 40).map((l) => h('li', null, `${formatDate(l.at, true)} · ${l.participantId && names[l.participantId] ? names[l.participantId] : l.name}${l.revision ? ` · Fassung ${l.revision}` : ''} · ${l.result}`)))),
     h('div', { class: 'danger-zone' }, button('Spieleabend löschen', () => deleteFlow(ctx, e), { kind: 'ghost', icon: 'trash' })));
 }

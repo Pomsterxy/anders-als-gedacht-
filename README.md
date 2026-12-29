@@ -1,6 +1,6 @@
 # ANDERS ALS GEDACHT
 
-*Wie gut kennst du deine Freunde wirklich?* Ein Partyspiel als Web-App für den Home-Bildschirm. Ohne Konto für Mitspielende, nach dem ersten Öffnen auch offline spielbar. Einladungen und Antworten laufen auf Wunsch verschlüsselt über einen [Online-Speicher](docs/online-einrichten.md).
+*Wie gut kennst du deine Freunde wirklich?* Ein Partyspiel als Web-App für den Home-Bildschirm. Ohne Konto, ohne Datenbank, nach dem ersten Öffnen auch offline.
 
 **Spielen:** Adresse der Web-App öffnen und auf den Home-Bildschirm legen. Mehr dazu in der [Benutzeranleitung](docs/manual.md). Ohne Webserver geht es weiter mit der einzelnen Datei `dist/ANDERS_ALS_GEDACHT.html`.
 

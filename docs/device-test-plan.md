@@ -29,7 +29,7 @@
 
 1. iPhone: in Safari auf den Home-Bildschirm legen, starten, Flugmodus, erneut starten.
 2. Android: **App installieren** und dasselbe prüfen.
-3. Link per WhatsApp verschicken: Ist er vollständig antippbar, und öffnet sich der Fragebogen?
+3. **Einladung verschicken** in eine WhatsApp-Gruppe: Ist der Link auch bei vielen Personen vollständig antippbar, auch hinter **Mehr lesen**?
 4. Antworten zurückschicken, Nachricht kopieren, **Antworten einfügen**.
 5. Fragebogen halb ausfüllen, Browser schließen, Link erneut öffnen: Ist der Stand noch da?
 

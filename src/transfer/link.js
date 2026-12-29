@@ -7,16 +7,16 @@ import { snapshot } from '../questions/generator.js';
 /* Nur Buchstaben und Ziffern, damit Messenger den Link nicht an einem Sonderzeichen abschneiden */
 const ESCAPE = { Z: 'Z2', '+': 'Z0', '/': 'Z1', '=': '' };
 const BACK = { Z0: '+', Z1: '/', Z2: 'Z' };
-export function encode(value) {
-  const bytes = new TextEncoder().encode(JSON.stringify(value));
+export function toSafe(bytes) {
   let raw = '';
   for (const x of bytes) raw += String.fromCharCode(x);
   return btoa(raw).replace(/[Z+/=]/g, (c) => ESCAPE[c]);
 }
+export const fromSafe = (code) => Uint8Array.from(atob(code.replace(/Z[012]/g, (c) => BACK[c])), (c) => c.charCodeAt(0));
+export const encode = (value) => toSafe(new TextEncoder().encode(JSON.stringify(value)));
 export function decode(code) {
   try {
-    const raw = atob(code.replace(/Z[012]/g, (c) => BACK[c]));
-    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(raw, (c) => c.charCodeAt(0))));
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(fromSafe(code)));
   } catch { throw new Error('Der Link ist unvollständig. Kopiere ihn noch einmal ganz oder lass ihn dir neu schicken.'); }
 }
 
@@ -98,6 +98,7 @@ export function decodeAnswers(code, event) {
   const [, packageId, assignmentRevision, responseRevision, exportedAt, maxIntensity, excludedCategories, anonymous, custom, answers] = data;
   const a = typeof packageId === 'string' && Object.hasOwn(event.assignments, packageId) ? event.assignments[packageId] : null;
   if (!a) throw new Error('Diese Antworten gehören zu einem anderen Spieleabend oder zu einem alten Fragebogen.');
+  if (a.superseded) throw new Error('Die Antworten gehören zu einem älteren Fragenpaket. Seitdem wurden für diese Person neue Fragen erstellt.');
   if (!Array.isArray(answers) || !Array.isArray(custom) || answers.some((x) => !Array.isArray(x)) || custom.some((x) => !Array.isArray(x))) throw new Error('Die Antworten sind beschädigt.');
   const items = [...a.questions, ...a.replacements];
   const content = {
@@ -121,4 +122,4 @@ export const answerCodes = (text) => [...new Set([...String(text).slice(0, LIMIT
 export const webBase = () => (/^https?:$/.test(globalThis.location?.protocol ?? '') ? location.origin + location.pathname : null);
 export const inviteUrl = (code) => `${webBase()}#f=${code}`;
 export const answerUrl = (code) => `${webBase()}#a=${code}`;
-export const linkInHash = () => { const m = /^#([far])=([A-Za-z0-9]+)/.exec(location.hash); return m && { kind: { f: 'invite', a: 'answer', r: 'round' }[m[1]], code: m[2] }; };
+export const linkInHash = () => { const m = /^#([fagx])=([A-Za-z0-9]+)/.exec(location.hash); return m && { kind: { f: 'invite', a: 'answer', g: 'group', x: 'sealed' }[m[1]], code: m[2] }; };

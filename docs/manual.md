@@ -9,19 +9,12 @@ Du brauchst nur die Datei `ANDERS_ALS_GEDACHT.html` und einen aktuellen Browser.
 
 1. **App auf den Home-Bildschirm legen.** iPhone: Adresse in Safari öffnen, Teilen-Symbol, **Zum Home-Bildschirm**. Android: im Browsermenü **App installieren**. Mach das zuerst, denn auf dem iPhone haben Safari und die App getrennte Speicher.
 2. **Spieleabend anlegen** und Fragen erstellen lassen.
-3. **Einladung verschicken** antippen und den Link in eure WhatsApp-Gruppe schicken. Jede Person tippt ihren Namen an, antwortet und tippt auf **Antworten abschicken**.
-4. **Fertig.** Die Antworten erscheinen von selbst in deinem Spieleabend, sobald die App offen ist. Mit **Alle erinnern** hakst du nach.
+3. **Alle einladen:** Auf **Einladung verschicken** tippen, dann **In WhatsApp öffnen** und eure Gruppe wählen. Es ist ein Link für alle. Jede Person tippt ihren Namen an und beantwortet ihre Fragen.
+4. **Antworten einfügen:** Alle schicken ihre Antworten zurück in die Gruppe. Nachricht gedrückt halten, **Kopieren**, in der App auf **Antworten einfügen** tippen und dem Handy das Einsetzen erlauben. Mehrere Nachrichten auf einmal gehen auch.
 
-Fragen und Antworten liegen dafür verschlüsselt in einem Online-Speicher (Firebase von Google). Die Antworten kann nur dein Gerät öffnen, die Fragen jede Person mit dem Link. Beendest du das Spiel oder löschst du den Spieleabend, löscht die App alles, was online liegt.
+Nach neuen Fragen oder neuen Personen zeigt die App **Neuen Link schicken**. Ist der Link im Chat abgeschnitten, hilft zuerst **Mehr lesen**. Für einzelne Personen gibt es im Menü „…“ weiterhin **Eigenen Link schicken**.
 
-### Ohne Online-Speicher
-
-Ist keiner eingerichtet oder klappt der Weg bei jemandem nicht:
-
-1. **Links verschicken:** Bei jeder Person **Per WhatsApp** antippen, dann **In WhatsApp öffnen** und den Chat wählen. Jede Person hat ihren eigenen Link.
-2. **Antworten einfügen:** Deine Freunde schicken dir ihre Antworten als Nachricht. Nachricht gedrückt halten, **Kopieren**, in der App auf **Antworten einfügen** und **Einfügen** tippen. Mehrere Nachrichten auf einmal gehen auch.
-
-Fragen und Antworten stecken hier vollständig in den Links. Der Webserver bekommt sie nicht zu sehen. Die Links sind nicht verschlüsselt, gib sie also nicht weiter.
+Fragen und Antworten stecken vollständig in den Links, der Webserver bekommt sie nicht zu sehen. Antworten aus der Gruppeneinladung sind verschlüsselt, nur dein Gerät kann sie öffnen. Verlierst du den Spieleabend auf deinem Gerät, brauchst du dafür deine Sicherung. Nicht verschlüsselt sind die Fragen im Einladungslink, einzelne Links und Sicherungen. Im Gruppenlink kann jede Person jeden Namen antippen und damit auch fremde Fragen sehen.
 
 Die folgenden Abschnitte beschreiben alle Funktionen. Wo dort von Dateien die Rede ist, gilt das für die Ausgabe als einzelne HTML-Datei; in der Web-App ersetzt der Link die Datei.
 

@@ -69,6 +69,12 @@ export const PROFILES = {
     prep: { count: 12, distribution: 'mixed', sharedPct: 30, minIntensity: 1, maxIntensity: 3, formats: formats(), categoryWeights: weights({ gefuehle: 25, werte: 22, persoenlichkeit: 15, zukunft: 14, freundschaft: 14, kindheit: 10 }) },
     game: game({ rounds: { classic: 55, dilemma: 10, who: 3, spontaneous: 4 }, actions: ['tell_more', 'common_ground'], actionEvery: 12, ramp: true }),
   },
+  sensual: {
+    name: 'Sinnlicher Abend', claim: 'Heiß und prickelnd, ab 18', icon: 'flame',
+    description: 'Vom Flirt bis zu heißen Fantasien, für zwei oder eine vertraute Runde. Es wird langsam intimer, und jede Person setzt ihre eigene Grenze.',
+    prep: { count: 12, distribution: 'mixed', sharedPct: 40, minIntensity: 1, maxIntensity: 4, formats: formats(), categoryWeights: { sinnlich: 100 } },
+    game: game({ rounds: { classic: 45, dilemma: 22 }, actions: ['all_in', 'mind_reading', 'surprise', 'perspective'], actionEvery: 7, ramp: true }),
+  },
   custom: {
     name: 'Eigene Mischung', claim: 'Du stellst alles selbst ein', icon: 'sliders',
     description: 'Startet mit allen Themen zu gleichen Teilen und öffnet direkt die Experteneinstellungen.',

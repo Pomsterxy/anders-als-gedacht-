@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import { builtinCatalog } from '../../src/questions/builtin-catalog.js';
 import { validateQuestion } from '../../src/core/schemas.js';
 import { normalizeText } from '../../src/core/utils.js';
+import { PROFILES } from '../../src/core/config.js';
+import { checkFeasibility } from '../../src/questions/generator.js';
+import { spontaneousPool } from '../../src/game/cards.js';
+import { applyProfile, createPackages } from '../../src/state/event-store.js';
+import { makeEvent } from '../fixtures/make.mjs';
 import * as L from '../../src/state/library-store.js';
 
 const { questions, categories } = builtinCatalog();
@@ -11,7 +16,7 @@ test('T40 Katalog: Mindestzahl, eindeutige IDs, gültige Datensätze, Vielfalt',
   assert.ok(questions.length >= 1200, `nur ${questions.length}`);
   assert.equal(new Set(questions.map((q) => q.id)).size, questions.length);
   for (const q of questions) assert.deepEqual(validateQuestion(q), [], `${q.id}: ${q.promptSelf}`);
-  assert.equal(categories.length, 12);
+  assert.equal(categories.length, 13);
   for (const c of categories) assert.ok(questions.filter((q) => q.category === c.id).length >= 75, c.id);
   for (const t of ['text', 'single_choice', 'multi_choice', 'dilemma', 'scale', 'number', 'ranking', 'person', 'none']) assert.ok(questions.filter((q) => q.answerType === t).length >= 15, t);
   for (const i of [1, 2, 3, 4]) assert.ok(questions.filter((q) => q.intensity === i).length >= 40, `Stufe ${i}`);
@@ -32,7 +37,7 @@ test('T40 Katalog: keine wortgleichen Fragen, keine Platzhalter, keine sehr ähn
 
 test('T40 Fragenbibliothek aus der Tabelle: vollständig, richtig zugeordnet, ohne mechanische Spieltexte', () => {
   const lib = questions.filter((q) => q.id.startsWith('q_bib_'));
-  assert.equal(lib.length, 1192); assert.equal(questions.length, 2393);
+  assert.equal(lib.length, 1192); assert.equal(questions.length, 2564);
   const subs = new Map(categories.map((c) => [c.id, c.subcategories.map((s) => s.id)]));
   for (const c of categories) { assert.equal(new Set(subs.get(c.id)).size, c.subcategories.length, c.id); assert.equal(new Set(c.subcategories.map((s) => s.name.replace('&', 'und').toLowerCase())).size, c.subcategories.length, c.id); }
   for (const q of lib) { assert.ok(subs.get(q.category).includes(q.subcategory), q.id); assert.doesNotMatch(q.promptGameTemplate, /^Was hat \{person\} geantwortet/); }
@@ -81,4 +86,14 @@ test('T42 Fragenpaket: verlustfreier Roundtrip, ungültige Pakete werden abgewie
   assert.throws(() => L.readPack({ type: 'x' }));
   assert.throws(() => L.readPack({ ...pack, schemaVersion: 9 }));
   assert.throws(() => L.readPack({ ...pack, questions: [lib.question, lib.question] }), /doppelt/);
+});
+
+test('Sinnliche Fragen: nur im eigenen Stil, dort für zwei bis acht Personen genug', () => {
+  for (const profile of Object.keys(PROFILES)) for (const n of [2, 4, 8]) {
+    const e = createPackages(applyProfile(makeEvent(n), profile), questions).event; const used = Object.values(e.questionStore).map((q) => q.category);
+    const all = [...used, ...spontaneousPool(e, questions).map((q) => q.category)];
+    if (profile !== 'sensual') { assert.ok(!all.includes('sinnlich'), profile); continue; }
+    assert.ok(used.every((c) => c === 'sinnlich')); assert.ok(checkFeasibility(questions, e.config, n).ok);
+    for (const p of e.participants) assert.equal(e.assignments[p.packageId].questions.length, 12);
+  }
 });

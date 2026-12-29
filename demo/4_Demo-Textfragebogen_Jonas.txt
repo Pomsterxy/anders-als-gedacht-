@@ -11,55 +11,55 @@ So geht es:
 • Der Text ist nicht verschlüsselt. Behandle ihn vertraulich.
 
 [[AAG-TEXTFRAGEBOGEN 1]]
-[[PAKET: pkg_e969eb70993c233498de4ef8]]
-[[PERSON: pt_e498cfc5f2290e426bebdc71]]
-[[ABEND: evt_4ac9506fb1154d25cd5a83eb]]
+[[PAKET: pkg_4328701b3a3763712324f630]]
+[[PERSON: pt_93055d343f0f3dc47c882d16]]
+[[ABEND: evt_d9bbd52901edcb374966203c]]
 [[PAKETVERSION: 2]]
 [[FASSUNG: 1]]
 
-[[FRAGE 1: inst_6715f96fa7d8817b0ed0f120]]
+[[FRAGE 1: inst_96e6ecf32eb6cea3acda2896]]
 Was ist dein Lieblingsgericht?
 (Freitext: Freitext, höchstens 300 Zeichen · Locker)
 Antwort: 
 Begründung: 
 
-[[FRAGE 2: inst_ca43d971c77a3b6c4480d150]]
+[[FRAGE 2: inst_e5beb5359c02f166d0fe0f5d]]
 Mit welchen Gegenständen sprichst du gelegentlich?
 (Freitext: Freitext, höchstens 300 Zeichen · Locker)
 Antwort: 
 Begründung: 
 
-[[FRAGE 3: inst_d713787784718b8ac81f41eb]]
+[[FRAGE 3: inst_bf2d8747d945347d73796426]]
 Welche Warnung sollte auf deiner Verpackung stehen?
 (Freitext: Freitext, höchstens 300 Zeichen · Locker)
 Antwort: 
 Begründung: 
 
-[[FRAGE 4: inst_4972d68fd177cee5d81409b3]]
+[[FRAGE 4: inst_3d26f9812e1735a6eb79bb2a]]
 Was erledigst du nur dann, wenn Besuch kommt?
 (Freitext: Freitext, höchstens 300 Zeichen · Locker)
 Antwort: 
 Begründung: 
 
-[[FRAGE 5: inst_6af6c58f5506dbf7902f3e2a]]
+[[FRAGE 5: inst_a27410a5b5b5069aa3445bb3]]
 Welchen Gegenstand von heute würdest du Menschen vor fünfhundert Jahren zeigen?
 (Freitext: Freitext, höchstens 300 Zeichen · Locker)
 Antwort: 
 Begründung: 
 
-[[FRAGE 6: inst_2dd38813ee0279196feb84b6]]
+[[FRAGE 6: inst_c856a9761129312bc236afee]]
 Wie pünktlich bist du normalerweise?
 (Skala: Zahl von 1 (Zeit ist nur ein Konzept) bis 10 (Ich warte schon vor der Tür) · Locker)
 Antwort: 
 Begründung: 
 
-[[FRAGE 7: inst_24a045a319e1843031e7df65]]
+[[FRAGE 7: inst_dd149347761155bac7f4e2c3]]
 Wie viele ungelesene Bücher stehen ungefähr bei dir herum?
 (Zahl: Zahl von 0 bis 1000, Einheit: Bücher · Locker)
 Antwort: 
 Begründung: 
 
-[[FRAGE 8: inst_8d5cd07c51ca80c6ceb5e7c5]]
+[[FRAGE 8: inst_901e05b53884331a52ba1813]]
 Was machst du nach dem Aufwachen meistens zuerst?
 (Einfachauswahl: Eine Nummer eintragen · Locker)
   1) Aufs Handy schauen
@@ -70,7 +70,7 @@ Was machst du nach dem Aufwachen meistens zuerst?
 Antwort: 
 Begründung: 
 
-[[FRAGE 9: inst_f90f3fdc5f0ab119e304f264]]
+[[FRAGE 9: inst_8b394e2d1d6234af2be95e02]]
 Welche Jahreszeit magst du am liebsten?
 (Einfachauswahl: Eine Nummer eintragen · Locker)
   1) Frühling
@@ -80,7 +80,7 @@ Welche Jahreszeit magst du am liebsten?
 Antwort: 
 Begründung: 
 
-[[FRAGE 10: inst_c7714903f613355879f11588]]
+[[FRAGE 10: inst_ba70a722dcb0f387c55fbb72]]
 Würdest du lieber nie wieder Wäsche waschen müssen oder nie wieder einkaufen müssen?
 (Entweder-oder: 1 oder 2 eintragen · Locker)
   1) Nie wieder Wäsche waschen müssen
@@ -88,7 +88,7 @@ Würdest du lieber nie wieder Wäsche waschen müssen oder nie wieder einkaufen 
 Antwort: 
 Begründung: 
 
-[[FRAGE 11: inst_1e87e56234a4d0a25ec36a03]]
+[[FRAGE 11: inst_17b26646c937487ba44e5024]]
 Welche Hausarbeit ist am erträglichsten? Beginne mit deinem Favoriten.
 (Rangfolge: Alle Nummern in deiner Reihenfolge, mit Komma getrennt · Locker)
   1) Abwaschen
@@ -98,7 +98,7 @@ Welche Hausarbeit ist am erträglichsten? Beginne mit deinem Favoriten.
 Antwort: 
 Begründung: 
 
-[[FRAGE 12: inst_163b1dd3263bcc2c16f45755]]
+[[FRAGE 12: inst_8b7a0d161b8f1d6c494dd7ab]]
 Wen aus dieser Runde würdest du zum Kapitän eines Raumschiffs machen?
 (Personenwahl: Eine Nummer eintragen · Locker)
   1) Mira

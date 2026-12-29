@@ -11,10 +11,11 @@ import werte from './catalog/werte.js';
 import zukunft from './catalog/zukunft.js';
 import gefuehle from './catalog/gefuehle.js';
 import gruppe from './catalog/gruppe.js';
+import sinnlich from './catalog/sinnlich.js';
 import bibliothek from './catalog/bibliothek.js';
 import { modulesFor } from '../core/schemas.js';
 
-const SOURCES = { alltag, humor, dilemmata, hypothetisch, persoenlichkeit, freundschaft, kindheit, reisen, werte, zukunft, gefuehle, gruppe };
+const SOURCES = { alltag, humor, dilemmata, hypothetisch, persoenlichkeit, freundschaft, kindheit, reisen, werte, zukunft, gefuehle, gruppe, sinnlich };
 
 export const CATEGORY_NAMES = {
   alltag: 'Alltag & Vorlieben',
@@ -29,7 +30,10 @@ export const CATEGORY_NAMES = {
   zukunft: 'Zukunft, Träume & Ziele',
   gefuehle: 'Gefühle & tiefgründige Fragen',
   gruppe: 'Gruppendynamik & Diskussionen',
+  sinnlich: 'Sinnlich & spicy',
 };
+/** Themen nur für Erwachsene: Sie kommen nur vor, wenn man sie bewusst wählt. */
+export const ADULT = ['sinnlich'];
 
 const LINE = /^([TCMSNRPDXWE])([1-4])(!?)(?::(\d))?\s+(.+)$/;
 const OPTION_IDS = 'abcdefghijklmnop';

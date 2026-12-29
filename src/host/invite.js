@@ -2,7 +2,8 @@
 import { h } from '../ui/dom.js';
 import { announce, button, field, guarded, openDialog } from '../ui/components.js';
 import { formatDate, plural } from '../core/utils.js';
-import { builtinCatalog } from '../questions/builtin-catalog.js';
+import { assignmentOf } from '../state/event-store.js';
+import { ADULT, builtinCatalog } from '../questions/builtin-catalog.js';
 import { copyText, sendText } from '../transfer/file-io.js';
 import { groupLink, inviteMark, newInvite, unlockText } from '../invite/group.js';
 import { analyzeBatch, commitImport, pastedEntries } from '../transfer/response-import.js';
@@ -13,11 +14,13 @@ const listOf = (names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} 
 const missing = (ctx) => { const names = ctx.names(); return ctx.event.participants.filter((p) => p.packageId && !ctx.event.responses[p.id]).map((p) => names[p.id]); };
 const outdated = (e) => Boolean(e.invite?.sentAt && e.invite.mark !== inviteMark(e));
 
+const event18 = (e) => e.participants.some((p) => { const a = assignmentOf(e, p.id); return a && [...a.questions, ...a.replacements].some((x) => ADULT.includes(e.questionStore[x.key].category)); });
 const steps = (...list) => h('ol', { class: 'invite-steps' }, list.map((t) => h('li', null, t)));
 function message(ctx) {
   const e = ctx.event; const open = missing(ctx); const who = `Es ${open.length > 1 ? 'fehlen' : 'fehlt'} noch: ${listOf(open)}.`;
   const start = outdated(e) && open.length ? `Neuer Link für „${e.name}“, bitte nur noch diesen benutzen. ${who}` : e.invite.sentAt && open.length ? `Erinnerung an „${e.name}“. ${who}` : `„${e.name}“: Wie gut kennen wir uns wirklich?`;
-  return `${start}\n\n1. Link öffnen\n2. Deinen Namen antippen\n3. Fragen beantworten\n4. Antworten hier in die Gruppe schicken\n\n${e.deadline ? `Bitte bis ${formatDate(e.deadline)}. ` : ''}Deine Antworten sind verschlüsselt. Hier kann sie niemand lesen.`;
+  const adult = event18(e) ? 'Ab 18: Es sind sinnliche Fragen dabei. Überspringen ist immer okay.\n\n' : '';
+  return `${start}\n\n${adult}1. Link öffnen\n2. Deinen Namen antippen\n3. Fragen beantworten\n4. Antworten hier in die Gruppe schicken\n\n${e.deadline ? `Bitte bis ${formatDate(e.deadline)}. ` : ''}Deine Antworten sind verschlüsselt. Hier kann sie niemand lesen.`;
 }
 const inviteDialog = (ctx) => guarded(async () => {
   const id = ctx.event.id;

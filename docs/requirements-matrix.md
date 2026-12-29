@@ -26,7 +26,7 @@ Alle 48 Entscheidungen mit Umsetzung und Nachweis. Pfade gelten ab `src/`, wenn 
 | 20 | Verborgene Antworten | game/cards.js (cardView) | T25, T45 | Ausdrücklich keine Verschlüsselung |
 | 21 | Eigenständiges Design | design/ | Sichtprüfung |  |
 | 22 | Situationsabhängige Animation | design/game.css | T46, Sichtprüfung |  |
-| 23 | Mehr als 1.000 Fragen | questions/catalog/ | T40 | 2.393 Fragen |
+| 23 | Mehr als 1.000 Fragen | questions/catalog/ | T40 | 2.564 Fragen |
 | 24 | Intensität und humorvolle Diskussionsfragen | core/config.js, game/cards.js | T11, „Persönliche Grenzen“ |  |
 | 25 | Anschlussfragen und Begründungen | game/cards.js | T13, T26 | Impulse bei 199 Fragen, bewusst nicht überall |
 | 26 | Gelegentliche Spontanrunden | game/engine.js | T27, T35 |  |

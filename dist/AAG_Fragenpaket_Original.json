@@ -999,6 +999,57 @@
      "name": "Runde zum Abschluss"
     }
    ]
+  },
+  {
+   "id": "sinnlich",
+   "name": "Sinnlich & spicy",
+   "origin": "built_in",
+   "subcategories": [
+    {
+     "id": "flirt",
+     "name": "Flirten & Knistern"
+    },
+    {
+     "id": "anziehung",
+     "name": "Anziehung & Ausstrahlung"
+    },
+    {
+     "id": "kuss",
+     "name": "Küssen"
+    },
+    {
+     "id": "beruehrung",
+     "name": "Berührung & Sinne"
+    },
+    {
+     "id": "stimmung",
+     "name": "Verführung & Atmosphäre"
+    },
+    {
+     "id": "fantasie",
+     "name": "Fantasie & Abenteuer"
+    },
+    {
+     "id": "lust",
+     "name": "Lust & Vorlieben"
+    },
+    {
+     "id": "heiss",
+     "name": "Heiß & hemmungslos"
+    },
+    {
+     "id": "geheimnis",
+     "name": "Geständnisse & Pannen"
+    },
+    {
+     "id": "vertrauen",
+     "name": "Vertrauen & Grenzen"
+    },
+    {
+     "id": "runde",
+     "name": "Knistern in der Runde"
+    }
+   ]
   }
  ],
  "questions": [
@@ -38119,6 +38170,5769 @@
    "active": true,
    "origin": "built_in",
    "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0001",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 1,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Womit flirtest du am liebsten?",
+   "promptGameTemplate": "Womit flirtet {person} am liebsten?",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0001",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Blicke"
+    },
+    {
+     "id": "b",
+     "label": "Humor"
+    },
+    {
+     "id": "c",
+     "label": "Komplimente"
+    },
+    {
+     "id": "d",
+     "label": "Zufällige Berührungen"
+    },
+    {
+     "id": "e",
+     "label": "Freche Nachrichten"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0002",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 1,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Welches Kompliment bringt dich zuverlässig aus dem Konzept?",
+   "promptGameTemplate": "Welches Kompliment bringt {person} aus dem Konzept?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0002",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": false,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0003",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 1,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Wie gut merkst du, wenn jemand mit dir flirtet?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0003",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Man muss es mir schriftlich geben",
+   "maxLabel": "Ich weiß es vor der anderen Person",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0004",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 2,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Welche Nachricht hat bei dir zuletzt für Kribbeln gesorgt?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0004",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0005",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 1,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Wie lange hältst du einem intensiven Blick stand?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0005",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Zwei Sekunden"
+    },
+    {
+     "id": "b",
+     "label": "Bis ich lachen muss"
+    },
+    {
+     "id": "c",
+     "label": "Bis die andere Person wegschaut"
+    },
+    {
+     "id": "d",
+     "label": "Ich blinzle zuerst, aber mit Absicht"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0006",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 2,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Was machst du, wenn du jemanden wirklich gut findest?",
+   "promptGameTemplate": "Woran erkennt man, dass {person} jemanden richtig gut findet?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0006",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0007",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 1,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Was wäre dein bester Flirtspruch, wenn er unbedingt funktionieren müsste?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0007",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": false,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0008",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 2,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Was wirkt beim ersten Date am anziehendsten?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0008",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Eine ruhige Stimme"
+    },
+    {
+     "id": "b",
+     "label": "Ein schiefes Lächeln"
+    },
+    {
+     "id": "c",
+     "label": "Selbstironie"
+    },
+    {
+     "id": "d",
+     "label": "Aufmerksames Zuhören"
+    },
+    {
+     "id": "e",
+     "label": "Ein guter Duft"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0009",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 1,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Wie viele Minuten brauchst du vor einem heißen Date im Bad?",
+   "promptGameTemplate": "",
+   "answerType": "number",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0009",
+   "active": true,
+   "origin": "built_in",
+   "unit": "Minuten",
+   "min": 1,
+   "max": 180,
+   "integer": true,
+   "eligibleModules": [
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0010",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 2,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Welcher Flirt ist dir bis heute in Erinnerung geblieben?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "Was machte ihn so besonders?",
+   "semanticGroup": "q_sinnlich_0010",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0011",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 2,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Wer macht bei dir den ersten Schritt?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0011",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Immer ich"
+    },
+    {
+     "id": "b",
+     "label": "Meistens ich"
+    },
+    {
+     "id": "c",
+     "label": "Meistens die andere Person"
+    },
+    {
+     "id": "d",
+     "label": "Wir umkreisen uns ewig"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0012",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 2,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Wie frech dürfen Flirtnachrichten an dich sein?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0012",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Zart angedeutet",
+   "maxLabel": "Bitte ohne Umwege",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0013",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 2,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Welcher Ort ist für dich überraschend gut zum Flirten?",
+   "promptGameTemplate": "Wo flirtet {person} überraschend gern?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0013",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0014",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "flirt",
+   "intensity": 1,
+   "tags": [
+    "flirt",
+    "knistern"
+   ],
+   "promptSelf": "Welches Emoji setzt du beim Flirten am ehesten ein?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0014",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Das zwinkernde"
+    },
+    {
+     "id": "b",
+     "label": "Die Flamme"
+    },
+    {
+     "id": "c",
+     "label": "Den Affen mit zugehaltenen Augen"
+    },
+    {
+     "id": "d",
+     "label": "Das schiefe Grinsen"
+    },
+    {
+     "id": "e",
+     "label": "Gar keins, ich nehme Worte"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0015",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Welche Kleinigkeit findest du an anderen unwiderstehlich?",
+   "promptGameTemplate": "Welche Kleinigkeit findet {person} unwiderstehlich?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0015",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0016",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Worauf achtest du bei anderen zuerst?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0016",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Augen"
+    },
+    {
+     "id": "b",
+     "label": "Hände"
+    },
+    {
+     "id": "c",
+     "label": "Mund"
+    },
+    {
+     "id": "d",
+     "label": "Stimme"
+    },
+    {
+     "id": "e",
+     "label": "Rücken und Schultern"
+    },
+    {
+     "id": "f",
+     "label": "Gang"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0017",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Ordne, was dich am stärksten anzieht.",
+   "promptGameTemplate": "",
+   "answerType": "ranking",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0017",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Humor"
+    },
+    {
+     "id": "b",
+     "label": "Duft"
+    },
+    {
+     "id": "c",
+     "label": "Stimme"
+    },
+    {
+     "id": "d",
+     "label": "Aussehen"
+    },
+    {
+     "id": "e",
+     "label": "Intelligenz"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0018",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Welche Kleidung findest du an anderen am aufregendsten?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0018",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Weißes Hemd"
+    },
+    {
+     "id": "b",
+     "label": "Schwarzes Kleid"
+    },
+    {
+     "id": "c",
+     "label": "Jeans und T-Shirt"
+    },
+    {
+     "id": "d",
+     "label": "Edle Unterwäsche"
+    },
+    {
+     "id": "e",
+     "label": "Mein geliehener Pullover"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0019",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Worin fühlst du dich selbst am attraktivsten?",
+   "promptGameTemplate": "Worin fühlt sich {person} am attraktivsten?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0019",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0020",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 3,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Welche Stelle an deinem Körper magst du richtig gern?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0020",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0021",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Wie wichtig ist dir der Duft eines Menschen?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0021",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Nehme ich kaum wahr",
+   "maxLabel": "Er entscheidet alles",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0022",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Welche Stimme bringt dich zum Schmelzen?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0022",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Tief und ruhig"
+    },
+    {
+     "id": "b",
+     "label": "Leicht rau"
+    },
+    {
+     "id": "c",
+     "label": "Leise geflüstert"
+    },
+    {
+     "id": "d",
+     "label": "Mit Akzent"
+    },
+    {
+     "id": "e",
+     "label": "Verschlafen am Morgen"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0023",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 3,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Welche Eigenschaft hat dich schon einmal gegen jede Vernunft angezogen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0023",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0024",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Welche völlig alltägliche Tätigkeit sieht bei anderen erstaunlich sexy aus?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "Bei wem in der Runde ist es Kochen?",
+   "semanticGroup": "q_sinnlich_0024",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0025",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 3,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Wie selbstbewusst fühlst du dich ohne Kleidung?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0025",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Licht bitte aus",
+   "maxLabel": "Licht bitte an",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0026",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Was macht einen Menschen für dich sofort reizvoller?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0026",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Er kann über sich lachen"
+    },
+    {
+     "id": "b",
+     "label": "Er tanzt ohne Scham"
+    },
+    {
+     "id": "c",
+     "label": "Er weiß, was er will"
+    },
+    {
+     "id": "d",
+     "label": "Er hört wirklich zu"
+    },
+    {
+     "id": "e",
+     "label": "Er kann kochen"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0027",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 3,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Welcher Typ Mensch ist deine heimliche Schwäche?",
+   "promptGameTemplate": "Welcher Typ Mensch ist die heimliche Schwäche von {person}?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0027",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0028",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "anziehung",
+   "intensity": 2,
+   "tags": [
+    "anziehung",
+    "ausstrahlung"
+   ],
+   "promptSelf": "Würdest du lieber mit einer unwiderstehlichen Stimme sprechen oder einen unwiderstehlichen Duft haben?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Mit einer unwiderstehlichen Stimme sprechen“ oder „Einen unwiderstehlichen Duft haben“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0028",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Mit einer unwiderstehlichen Stimme sprechen"
+    },
+    {
+     "id": "b",
+     "label": "Einen unwiderstehlichen Duft haben"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0029",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Was macht für dich einen richtig guten Kuss aus?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "Seid ihr euch einig?",
+   "semanticGroup": "q_sinnlich_0029",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0030",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Welcher Kuss gefällt dir am besten?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0030",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Langsam und zart"
+    },
+    {
+     "id": "b",
+     "label": "Wild und stürmisch"
+    },
+    {
+     "id": "c",
+     "label": "Lachend zwischendurch"
+    },
+    {
+     "id": "d",
+     "label": "Heimlich im Vorbeigehen"
+    },
+    {
+     "id": "e",
+     "label": "Der kurz vor dem Einschlafen"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0031",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Wo wirst du außer auf den Mund am liebsten geküsst?",
+   "promptGameTemplate": "Wo wird {person} außer auf den Mund am liebsten geküsst?",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0031",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Hals"
+    },
+    {
+     "id": "b",
+     "label": "Nacken"
+    },
+    {
+     "id": "c",
+     "label": "Stirn"
+    },
+    {
+     "id": "d",
+     "label": "Schulter"
+    },
+    {
+     "id": "e",
+     "label": "Handgelenk"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0032",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Wo war dein aufregendster Kuss?",
+   "promptGameTemplate": "Wo erlebte {person} den aufregendsten Kuss?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0032",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0033",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Wie wichtig ist dir Küssen?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0033",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Nett, aber kein Muss",
+   "maxLabel": "Ohne geht gar nichts",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0034",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Wie viele Minuten könntest du am Stück knutschen?",
+   "promptGameTemplate": "",
+   "answerType": "number",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0034",
+   "active": true,
+   "origin": "built_in",
+   "unit": "Minuten",
+   "min": 0,
+   "max": 240,
+   "integer": true,
+   "eligibleModules": [
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0035",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 3,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Welchen Kuss würdest du gern noch einmal erleben?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0035",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0036",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Was ruiniert für dich jeden Kuss?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0036",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Zu viel Hektik"
+    },
+    {
+     "id": "b",
+     "label": "Knoblauch, den nur einer hatte"
+    },
+    {
+     "id": "c",
+     "label": "Ein klingelndes Handy"
+    },
+    {
+     "id": "d",
+     "label": "Offene Augen"
+    },
+    {
+     "id": "e",
+     "label": "Zu viel Zunge"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0037",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Würdest du lieber stundenlang nur küssen dürfen oder alles dürfen außer küssen?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Stundenlang nur küssen dürfen“ oder „Alles dürfen außer küssen“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0037",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Stundenlang nur küssen dürfen"
+    },
+    {
+     "id": "b",
+     "label": "Alles dürfen außer küssen"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0038",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 2,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Würdest du lieber im Regen geküsst werden oder im Aufzug zwischen zwei Etagen geküsst werden?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Im Regen geküsst werden“ oder „Im Aufzug zwischen zwei Etagen geküsst werden“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0038",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Im Regen geküsst werden"
+    },
+    {
+     "id": "b",
+     "label": "Im Aufzug zwischen zwei Etagen geküsst werden"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0039",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 3,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Wie viel verrät dir ein erster Kuss über alles Weitere?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0039",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Gar nichts",
+   "maxLabel": "Danach weiß ich Bescheid",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0040",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "kuss",
+   "intensity": 1,
+   "tags": [
+    "küssen",
+    "nähe"
+   ],
+   "promptSelf": "Welches Lied passt zu einem perfekten Kuss?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0040",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": false,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0041",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 2,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Welche Berührung entspannt dich sofort?",
+   "promptGameTemplate": "Welche Berührung entspannt {person} sofort?",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0041",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Kopf kraulen"
+    },
+    {
+     "id": "b",
+     "label": "Nackenmassage"
+    },
+    {
+     "id": "c",
+     "label": "Rücken streicheln"
+    },
+    {
+     "id": "d",
+     "label": "Hand halten"
+    },
+    {
+     "id": "e",
+     "label": "Füße massieren"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0042",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Wo bist du am empfindlichsten?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0042",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Hals"
+    },
+    {
+     "id": "b",
+     "label": "Ohren"
+    },
+    {
+     "id": "c",
+     "label": "Rücken"
+    },
+    {
+     "id": "d",
+     "label": "Innenseite der Arme"
+    },
+    {
+     "id": "e",
+     "label": "Bauch"
+    },
+    {
+     "id": "f",
+     "label": "Oberschenkel"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0043",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 2,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Wie kitzelig bist du?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0043",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Wie ein Stein",
+   "maxLabel": "Bitte komm nicht näher",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0044",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 2,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Welche beiläufige Berührung kann dir einen Schauer über den Rücken jagen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0044",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0045",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 2,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Womit würdest du dich am liebsten verwöhnen lassen?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0045",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Warmes Massageöl"
+    },
+    {
+     "id": "b",
+     "label": "Eine Feder"
+    },
+    {
+     "id": "c",
+     "label": "Eiswürfel"
+    },
+    {
+     "id": "d",
+     "label": "Seide"
+    },
+    {
+     "id": "e",
+     "label": "Nur mit Händen"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0046",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Ordne die Sinne danach, wie stark sie dich verführen.",
+   "promptGameTemplate": "",
+   "answerType": "ranking",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0046",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Sehen"
+    },
+    {
+     "id": "b",
+     "label": "Hören"
+    },
+    {
+     "id": "c",
+     "label": "Riechen"
+    },
+    {
+     "id": "d",
+     "label": "Schmecken"
+    },
+    {
+     "id": "e",
+     "label": "Fühlen"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0047",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Bei welcher Art von Nähe kannst du völlig loslassen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0047",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0048",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 2,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Wie viele Minuten sollte eine perfekte Massage dauern?",
+   "promptGameTemplate": "",
+   "answerType": "number",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0048",
+   "active": true,
+   "origin": "built_in",
+   "unit": "Minuten",
+   "min": 1,
+   "max": 180,
+   "integer": true,
+   "eligibleModules": [
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0049",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 2,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Würdest du lieber eine Stunde lang massiert werden oder eine Stunde lang jemanden massieren, den du heiß findest?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Eine Stunde lang massiert werden“ oder „Eine Stunde lang jemanden massieren, den du heiß findest“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0049",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Eine Stunde lang massiert werden"
+    },
+    {
+     "id": "b",
+     "label": "Eine Stunde lang jemanden massieren, den du heiß findest"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0050",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Würdest du lieber bei verbundenen Augen berührt werden oder selbst berühren, während die andere Person nichts sieht?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Bei verbundenen Augen berührt werden“ oder „Selbst berühren, während die andere Person nichts sieht“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0050",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Bei verbundenen Augen berührt werden"
+    },
+    {
+     "id": "b",
+     "label": "Selbst berühren, während die andere Person nichts sieht"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0051",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 2,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Welcher Stoff fühlt sich auf nackter Haut am besten an?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0051",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Seide"
+    },
+    {
+     "id": "b",
+     "label": "Frisch gewaschene Baumwolle"
+    },
+    {
+     "id": "c",
+     "label": "Samt"
+    },
+    {
+     "id": "d",
+     "label": "Weiche Wolle"
+    },
+    {
+     "id": "e",
+     "label": "Am liebsten keiner"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0052",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 2,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Welcher Geruch weckt bei dir sofort sinnliche Gedanken?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0052",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0053",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Wie sehr magst du es, wenn jemand die Führung übernimmt?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0053",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Führung übernehme ich selbst",
+   "maxLabel": "Ich lasse mich gern führen",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0054",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "beruehrung",
+   "intensity": 3,
+   "tags": [
+    "berührung",
+    "sinne"
+   ],
+   "promptSelf": "Was flüstert man dir am besten ins Ohr?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0054",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0055",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Was gehört zu einem sinnlichen Abend?",
+   "promptGameTemplate": "",
+   "answerType": "multi_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0055",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Kerzen"
+    },
+    {
+     "id": "b",
+     "label": "Musik"
+    },
+    {
+     "id": "c",
+     "label": "Gutes Essen"
+    },
+    {
+     "id": "d",
+     "label": "Ein Bad zu zweit"
+    },
+    {
+     "id": "e",
+     "label": "Champagner"
+    },
+    {
+     "id": "f",
+     "label": "Viel Zeit"
+    },
+    {
+     "id": "g",
+     "label": "Ausgeschaltete Handys"
+    }
+   ],
+   "minSelect": 1,
+   "maxSelect": 3,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0056",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Wie sieht für dich ein perfekter Abend zu zweit aus?",
+   "promptGameTemplate": "Wie sieht für {person} ein perfekter Abend zu zweit aus?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0056",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0057",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Welches Licht ist genau richtig?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0057",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Kerzenschein"
+    },
+    {
+     "id": "b",
+     "label": "Gedimmte Lampe"
+    },
+    {
+     "id": "c",
+     "label": "Mondlicht"
+    },
+    {
+     "id": "d",
+     "label": "Volles Licht"
+    },
+    {
+     "id": "e",
+     "label": "Völlige Dunkelheit"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0058",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Welches Lied gehört auf jede verführerische Playlist?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0058",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0059",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Womit lässt du dich am ehesten verführen?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0059",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Mit einem selbst gekochten Essen"
+    },
+    {
+     "id": "b",
+     "label": "Mit einem langen Blick"
+    },
+    {
+     "id": "c",
+     "label": "Mit Worten"
+    },
+    {
+     "id": "d",
+     "label": "Mit einer Überraschung"
+    },
+    {
+     "id": "e",
+     "label": "Mit einem Tanz"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0060",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 1,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Welches Essen ist für dich am sinnlichsten?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0060",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Erdbeeren"
+    },
+    {
+     "id": "b",
+     "label": "Dunkle Schokolade"
+    },
+    {
+     "id": "c",
+     "label": "Austern"
+    },
+    {
+     "id": "d",
+     "label": "Pasta mit viel Knoblauch"
+    },
+    {
+     "id": "e",
+     "label": "Reife Mango"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0061",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Wie gern lässt du dich überraschen?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0061",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Bitte mit Ankündigung",
+   "maxLabel": "Verbinde mir ruhig die Augen",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0062",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Wann bist du am ehesten in Stimmung?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0062",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Früh am Morgen"
+    },
+    {
+     "id": "b",
+     "label": "Nachmittags, wenn keiner damit rechnet"
+    },
+    {
+     "id": "c",
+     "label": "Am Abend"
+    },
+    {
+     "id": "d",
+     "label": "Mitten in der Nacht"
+    },
+    {
+     "id": "e",
+     "label": "Das weiß man bei mir nie"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0063",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 3,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Was bringt dich garantiert in Stimmung?",
+   "promptGameTemplate": "Was bringt {person} garantiert in Stimmung?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0063",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0064",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Was zerstört bei dir jede knisternde Stimmung sofort?",
+   "promptGameTemplate": "Was zerstört bei {person} jede knisternde Stimmung?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0064",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0065",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Würdest du lieber ein ausgedehntes Bad zu zweit nehmen oder nachts zu zweit in einen See springen?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Ein ausgedehntes Bad zu zweit nehmen“ oder „Nachts zu zweit in einen See springen“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0065",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Ein ausgedehntes Bad zu zweit nehmen"
+    },
+    {
+     "id": "b",
+     "label": "Nachts zu zweit in einen See springen"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0066",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Würdest du lieber langsam ausgezogen werden oder jemandem beim langsamen Ausziehen zusehen?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Langsam ausgezogen werden“ oder „Jemandem beim langsamen Ausziehen zusehen“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0066",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Langsam ausgezogen werden"
+    },
+    {
+     "id": "b",
+     "label": "Jemandem beim langsamen Ausziehen zusehen"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0067",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Würdest du lieber ein Hotelzimmer mit Whirlpool oder eine einsame Hütte mit Kamin?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Ein Hotelzimmer mit Whirlpool“ oder „Eine einsame Hütte mit Kamin“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0067",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Ein Hotelzimmer mit Whirlpool"
+    },
+    {
+     "id": "b",
+     "label": "Eine einsame Hütte mit Kamin"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0068",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Welcher Tanz bringt am meisten Knistern?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0068",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Tango"
+    },
+    {
+     "id": "b",
+     "label": "Langsamer Klammerblues"
+    },
+    {
+     "id": "c",
+     "label": "Bachata"
+    },
+    {
+     "id": "d",
+     "label": "Wild im Club"
+    },
+    {
+     "id": "e",
+     "label": "Barfuß in der Küche"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0069",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 1,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Welche Filmszene knistert für dich am stärksten?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0069",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": false,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0070",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "stimmung",
+   "intensity": 2,
+   "tags": [
+    "verführung",
+    "atmosphäre"
+   ],
+   "promptSelf": "Was würdest du tragen, um jemanden um den Verstand zu bringen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0070",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0071",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Welche harmlose Fantasie kannst du dieser Runde verraten?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0071",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0072",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Welcher Ort reizt dich für ein heimliches Abenteuer?",
+   "promptGameTemplate": "Welcher Ort reizt {person} für ein heimliches Abenteuer?",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0072",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Strand bei Nacht"
+    },
+    {
+     "id": "b",
+     "label": "Aufzug"
+    },
+    {
+     "id": "c",
+     "label": "Zelt"
+    },
+    {
+     "id": "d",
+     "label": "Hoteldach"
+    },
+    {
+     "id": "e",
+     "label": "Auto mit beschlagenen Scheiben"
+    },
+    {
+     "id": "f",
+     "label": "Das eigene Bett genügt"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0073",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Wie abenteuerlustig bist du in Sachen Lust?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0073",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Bewährtes bleibt bewährt",
+   "maxLabel": "Ich probiere fast alles einmal",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0074",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Was wolltest du schon immer einmal ausprobieren?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "Was hält einen davon ab?",
+   "semanticGroup": "q_sinnlich_0074",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0075",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Welches Rollenspiel wäre am ehesten etwas für dich?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0075",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Zwei Fremde an der Bar"
+    },
+    {
+     "id": "b",
+     "label": "Masseurin und Gast"
+    },
+    {
+     "id": "c",
+     "label": "Filmstar und Fan"
+    },
+    {
+     "id": "d",
+     "label": "Einbrecherin und Polizist"
+    },
+    {
+     "id": "e",
+     "label": "Ich müsste zu sehr lachen"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0076",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Würdest du lieber eine Nacht mit einer geheimnisvollen fremden Person oder eine Nacht mit deinem unerreichbaren Promi-Schwarm?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Eine Nacht mit einer geheimnisvollen fremden Person“ oder „Eine Nacht mit deinem unerreichbaren Promi-Schwarm“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0076",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Eine Nacht mit einer geheimnisvollen fremden Person"
+    },
+    {
+     "id": "b",
+     "label": "Eine Nacht mit deinem unerreichbaren Promi-Schwarm"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0077",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Würdest du lieber deine geheimste Fantasie aufschreiben oder die geheimste Fantasie einer anderen Person lesen?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Deine geheimste Fantasie aufschreiben“ oder „Die geheimste Fantasie einer anderen Person lesen“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0077",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Deine geheimste Fantasie aufschreiben"
+    },
+    {
+     "id": "b",
+     "label": "Die geheimste Fantasie einer anderen Person lesen"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0078",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 2,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Würdest du lieber eine sinnliche Geschichte vorgelesen bekommen oder selbst eine vorlesen müssen?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Eine sinnliche Geschichte vorgelesen bekommen“ oder „Selbst eine vorlesen müssen“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0078",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Eine sinnliche Geschichte vorgelesen bekommen"
+    },
+    {
+     "id": "b",
+     "label": "Selbst eine vorlesen müssen"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0079",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 4,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Welche Fantasie hast du bisher kaum jemandem erzählt?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0079",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0080",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Wie oft träumst du aufregende Dinge, die du morgens lieber für dich behältst?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0080",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Nie",
+   "maxLabel": "Fast jede Nacht",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0081",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Was reizt dich mehr als alles andere?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0081",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Das Verbotene"
+    },
+    {
+     "id": "b",
+     "label": "Das Unbekannte"
+    },
+    {
+     "id": "c",
+     "label": "Das Vertraute"
+    },
+    {
+     "id": "d",
+     "label": "Das Spontane"
+    },
+    {
+     "id": "e",
+     "label": "Das lange Warten"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0082",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Welche prominente Person dürfte dich gern zum Frühstück wecken?",
+   "promptGameTemplate": "Welche prominente Person dürfte {person} gern zum Frühstück wecken?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0082",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0083",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Würdest du lieber beinahe erwischt werden oder die ganze Nacht völlig ungestört sein?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Beinahe erwischt werden“ oder „Die ganze Nacht völlig ungestört sein“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0083",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Beinahe erwischt werden"
+    },
+    {
+     "id": "b",
+     "label": "Die ganze Nacht völlig ungestört sein"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0084",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 3,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Welches Spielzeug für Erwachsene würdest du am ehesten verschenken?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0084",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Eine Augenbinde"
+    },
+    {
+     "id": "b",
+     "label": "Massageöl"
+    },
+    {
+     "id": "c",
+     "label": "Handschellen mit Plüsch"
+    },
+    {
+     "id": "d",
+     "label": "Einen Vibrator"
+    },
+    {
+     "id": "e",
+     "label": "Ein frivoles Würfelspiel"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0085",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "fantasie",
+   "intensity": 2,
+   "tags": [
+    "fantasie",
+    "abenteuer"
+   ],
+   "promptSelf": "Welchen Titel hätte der Liebesroman über dein Leben?",
+   "promptGameTemplate": "Welchen Titel hätte der Liebesroman über {person}?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0085",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0086",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Was ist dir im Bett am wichtigsten?",
+   "promptGameTemplate": "Was ist {person} im Bett am wichtigsten?",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0086",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Vertrauen"
+    },
+    {
+     "id": "b",
+     "label": "Leidenschaft"
+    },
+    {
+     "id": "c",
+     "label": "Humor"
+    },
+    {
+     "id": "d",
+     "label": "Zeit"
+    },
+    {
+     "id": "e",
+     "label": "Abwechslung"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0087",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Würdest du lieber langsam und genussvoll oder spontan und stürmisch?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Langsam und genussvoll“ oder „Spontan und stürmisch“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0087",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Langsam und genussvoll"
+    },
+    {
+     "id": "b",
+     "label": "Spontan und stürmisch"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0088",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Würdest du lieber morgens geweckt werden, weil jemand Lust auf dich hat oder nachts wach gehalten werden?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Morgens geweckt werden, weil jemand Lust auf dich hat“ oder „Nachts wach gehalten werden“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0088",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Morgens geweckt werden, weil jemand Lust auf dich hat"
+    },
+    {
+     "id": "b",
+     "label": "Nachts wach gehalten werden"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0089",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Wie leicht kannst du aussprechen, was dir gefällt?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0089",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Man muss es erraten",
+   "maxLabel": "Ich sage es ganz direkt",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0090",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Wie laut darf es bei dir werden?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0090",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Mucksmäuschenstill",
+   "maxLabel": "Die Nachbarn kennen meinen Namen",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0091",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Woran merkt man, dass du gerade große Lust hast?",
+   "promptGameTemplate": "Woran merkt man, dass {person} gerade große Lust hat?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0091",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0092",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Was findest du beim Vorspiel am schönsten?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0092",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Lange Küsse"
+    },
+    {
+     "id": "b",
+     "label": "Eine Massage"
+    },
+    {
+     "id": "c",
+     "label": "Geflüsterte Worte"
+    },
+    {
+     "id": "d",
+     "label": "Langsames Ausziehen"
+    },
+    {
+     "id": "e",
+     "label": "Dass es kein Ende nimmt"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0093",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Welches Wort oder welcher Satz törnt dich sofort ab?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0093",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0094",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Was passt am besten danach?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0094",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Kuscheln"
+    },
+    {
+     "id": "b",
+     "label": "Reden"
+    },
+    {
+     "id": "c",
+     "label": "Kühlschrank plündern"
+    },
+    {
+     "id": "d",
+     "label": "Sofort einschlafen"
+    },
+    {
+     "id": "e",
+     "label": "Noch einmal"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0095",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 4,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Was hat dir jemand beigebracht, wofür du heute noch dankbar bist?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0095",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0096",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 4,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Wie zufrieden bist du gerade mit deinem Liebesleben?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0096",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Da geht noch viel",
+   "maxLabel": "Es könnte kaum schöner sein",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0097",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 4,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Was möchtest du beim Sex öfter erleben?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0097",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0098",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 4,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Was hat deine Lust im Lauf der Jahre verändert?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0098",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0099",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 4,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Wie viel Macht gibst du gern ab?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0099",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Gar keine"
+    },
+    {
+     "id": "b",
+     "label": "Ein wenig, spielerisch"
+    },
+    {
+     "id": "c",
+     "label": "Eine ganze Menge"
+    },
+    {
+     "id": "d",
+     "label": "Ich nehme lieber welche"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0100",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 3,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Würdest du lieber eine Woche ohne jede Berührung oder eine Woche ohne Handy, Musik und Filme?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Eine Woche ohne jede Berührung“ oder „Eine Woche ohne Handy, Musik und Filme“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0100",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Eine Woche ohne jede Berührung"
+    },
+    {
+     "id": "b",
+     "label": "Eine Woche ohne Handy, Musik und Filme"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0101",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "lust",
+   "intensity": 2,
+   "tags": [
+    "lust",
+    "vorlieben"
+   ],
+   "promptSelf": "Wie schläfst du nach einer leidenschaftlichen Nacht am liebsten ein?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0101",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Eng umschlungen"
+    },
+    {
+     "id": "b",
+     "label": "Hand in Hand"
+    },
+    {
+     "id": "c",
+     "label": "Rücken an Rücken"
+    },
+    {
+     "id": "d",
+     "label": "Quer über das ganze Bett"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0102",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Was macht dich am schnellsten heiß?",
+   "promptGameTemplate": "Was macht {person} am schnellsten heiß?",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0102",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Küsse am Hals"
+    },
+    {
+     "id": "b",
+     "label": "Schmutzige Worte"
+    },
+    {
+     "id": "c",
+     "label": "Hände unter der Kleidung"
+    },
+    {
+     "id": "d",
+     "label": "Ein eindeutiger Blick"
+    },
+    {
+     "id": "e",
+     "label": "Begehrt zu werden"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0103",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Welcher Satz im richtigen Moment lässt dich alles andere vergessen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0103",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0104",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Welche Stellung ist dein Favorit?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0104",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Ich liege oben"
+    },
+    {
+     "id": "b",
+     "label": "Ich liege unten"
+    },
+    {
+     "id": "c",
+     "label": "Von hinten"
+    },
+    {
+     "id": "d",
+     "label": "Seitlich und eng"
+    },
+    {
+     "id": "e",
+     "label": "Im Stehen"
+    },
+    {
+     "id": "f",
+     "label": "Hauptsache Abwechslung"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0105",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 3,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Würdest du lieber beim Sex das Sagen haben oder dich völlig ausliefern?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Beim Sex das Sagen haben“ oder „Dich völlig ausliefern“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0105",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Beim Sex das Sagen haben"
+    },
+    {
+     "id": "b",
+     "label": "Dich völlig ausliefern"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0106",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Würdest du lieber stundenlang bis kurz davor gereizt werden oder sofort und ohne Umwege zur Sache kommen?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Stundenlang bis kurz davor gereizt werden“ oder „Sofort und ohne Umwege zur Sache kommen“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0106",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Stundenlang bis kurz davor gereizt werden"
+    },
+    {
+     "id": "b",
+     "label": "Sofort und ohne Umwege zur Sache kommen"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0107",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wo hattest du deinen gewagtesten Sex?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0107",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Im Freien"
+    },
+    {
+     "id": "b",
+     "label": "Im Auto"
+    },
+    {
+     "id": "c",
+     "label": "Bei der Arbeit"
+    },
+    {
+     "id": "d",
+     "label": "In einer Umkleide"
+    },
+    {
+     "id": "e",
+     "label": "Ganz brav im Bett"
+    },
+    {
+     "id": "f",
+     "label": "Bei anderen zu Hause"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0108",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Was war dein bislang heißestes Erlebnis, in einem Satz?",
+   "promptGameTemplate": "Was war das bislang heißeste Erlebnis von {person}?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0108",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0109",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wie gern magst du schmutzige Worte im Bett?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0109",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Lieber Stille",
+   "maxLabel": "Je schmutziger, desto besser",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0110",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 3,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wie oft hast du an einem normalen Tag Lust?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0110",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "So gut wie nie",
+   "maxLabel": "Frag lieber, wann nicht",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0111",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Was würdest du heute Nacht am liebsten erleben?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0111",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Eine lange Massage mit offenem Ende"
+    },
+    {
+     "id": "b",
+     "label": "Wilden Sex"
+    },
+    {
+     "id": "c",
+     "label": "Zärtlichen Sex"
+    },
+    {
+     "id": "d",
+     "label": "Ein Spiel mit Augenbinde"
+    },
+    {
+     "id": "e",
+     "label": "Nur zuschauen dürfen"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0112",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wo möchtest du viel öfter berührt werden?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0112",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0113",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Würdest du lieber mit Augenbinde verwöhnt werden oder mit gefesselten Händen verwöhnt werden?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Mit Augenbinde verwöhnt werden“ oder „Mit gefesselten Händen verwöhnt werden“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0113",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Mit Augenbinde verwöhnt werden"
+    },
+    {
+     "id": "b",
+     "label": "Mit gefesselten Händen verwöhnt werden"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0114",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Würdest du lieber jemandem beim Lustempfinden zusehen oder selbst dabei beobachtet werden?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Jemandem beim Lustempfinden zusehen“ oder „Selbst dabei beobachtet werden“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0114",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Jemandem beim Lustempfinden zusehen"
+    },
+    {
+     "id": "b",
+     "label": "Selbst dabei beobachtet werden"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0115",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Was turnt dich beim Zusehen am meisten an?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0115",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Langsames Ausziehen"
+    },
+    {
+     "id": "b",
+     "label": "Ein lustvolles Gesicht"
+    },
+    {
+     "id": "c",
+     "label": "Schwerer Atem"
+    },
+    {
+     "id": "d",
+     "label": "Selbstbewusste Bewegungen"
+    },
+    {
+     "id": "e",
+     "label": "Wenn mir jemand dabei in die Augen sieht"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0116",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wie wichtig ist dir ein Orgasmus für guten Sex?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0116",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Schöner Bonus",
+   "maxLabel": "Ohne fehlt etwas",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0117",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wie magst du es am liebsten?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0117",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Zärtlich und langsam"
+    },
+    {
+     "id": "b",
+     "label": "Fordernd und fest"
+    },
+    {
+     "id": "c",
+     "label": "Verspielt"
+    },
+    {
+     "id": "d",
+     "label": "Jedes Mal anders"
+    },
+    {
+     "id": "e",
+     "label": "Erst zärtlich, dann fordernd"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0118",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Welche Nachricht würdest du verschicken, damit jemand sofort zu dir kommt?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0118",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0119",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 3,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Würdest du lieber heiße Fotos bekommen oder heiße Sprachnachrichten bekommen?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Heiße Fotos bekommen“ oder „Heiße Sprachnachrichten bekommen“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0119",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Heiße Fotos bekommen"
+    },
+    {
+     "id": "b",
+     "label": "Heiße Sprachnachrichten bekommen"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0120",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Was hast du schon einmal beim Sex benutzt?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0120",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Eine Augenbinde"
+    },
+    {
+     "id": "b",
+     "label": "Spielzeug"
+    },
+    {
+     "id": "c",
+     "label": "Etwas aus dem Kühlschrank"
+    },
+    {
+     "id": "d",
+     "label": "Einen Spiegel"
+    },
+    {
+     "id": "e",
+     "label": "Nur uns beide"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0121",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Womit könnte man dich heute Abend um den Verstand bringen?",
+   "promptGameTemplate": "Womit könnte man {person} heute Abend um den Verstand bringen?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0121",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0122",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Ordne, was dich am stärksten erregt.",
+   "promptGameTemplate": "",
+   "answerType": "ranking",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0122",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Worte"
+    },
+    {
+     "id": "b",
+     "label": "Blicke"
+    },
+    {
+     "id": "c",
+     "label": "Berührungen"
+    },
+    {
+     "id": "d",
+     "label": "Fantasien"
+    },
+    {
+     "id": "e",
+     "label": "Vorfreude"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0123",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Welche Fantasie reizt dich am ehesten?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0123",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Zu dritt"
+    },
+    {
+     "id": "b",
+     "label": "An einem verbotenen Ort"
+    },
+    {
+     "id": "c",
+     "label": "Mit Rollenspiel"
+    },
+    {
+     "id": "d",
+     "label": "Sanft gefesselt sein"
+    },
+    {
+     "id": "e",
+     "label": "Beim Sex beobachtet werden"
+    },
+    {
+     "id": "f",
+     "label": "Ich bleibe bei Klassikern"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0124",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 3,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Würdest du lieber ein Quickie zwischendurch oder eine ganze Nacht ohne Schlaf?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Ein Quickie zwischendurch“ oder „Eine ganze Nacht ohne Schlaf“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0124",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Ein Quickie zwischendurch"
+    },
+    {
+     "id": "b",
+     "label": "Eine ganze Nacht ohne Schlaf"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0125",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 3,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wo liegt ihr lieber?",
+   "promptGameTemplate": "",
+   "answerType": "dilemma",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0125",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Oben"
+    },
+    {
+     "id": "b",
+     "label": "Unten"
+    }
+   ],
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0126",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wie darf es heute sein?",
+   "promptGameTemplate": "",
+   "answerType": "dilemma",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0126",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Sanft"
+    },
+    {
+     "id": "b",
+     "label": "Hart"
+    }
+   ],
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0127",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Was hört ihr lieber?",
+   "promptGameTemplate": "",
+   "answerType": "dilemma",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0127",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Reden dabei"
+    },
+    {
+     "id": "b",
+     "label": "Nur stöhnen"
+    }
+   ],
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0128",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 3,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wer würde eher mitten im Restaurant unter dem Tisch füßeln?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0128",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0129",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wer würde eher einen Dreier vorschlagen?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0129",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0130",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Wer würde eher Spielzeug für den Abend im Gepäck haben?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0130",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0131",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "heiss",
+   "intensity": 4,
+   "tags": [
+    "heiß",
+    "verlangen"
+   ],
+   "promptSelf": "Was macht guten Sex zu unvergesslichem Sex?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0131",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0132",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 2,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Was war deine lustigste Panne bei einem Date?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0132",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0133",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 3,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Welche Panne in einem intimen Moment bringt dich heute noch zum Lachen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "Was ist das beste Mittel gegen Peinlichkeit?",
+   "semanticGroup": "q_sinnlich_0133",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0134",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 2,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Hast du schon einmal eine heiße Nachricht an die falsche Person geschickt?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0134",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Nein, nie"
+    },
+    {
+     "id": "b",
+     "label": "Beinahe"
+    },
+    {
+     "id": "c",
+     "label": "Ja, und sie wurde gelesen"
+    },
+    {
+     "id": "d",
+     "label": "Ja, an die Familie"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0135",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 3,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Hattest du schon einmal etwas mit jemandem aus deinem Job?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0135",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Nein"
+    },
+    {
+     "id": "b",
+     "label": "Nein, aber daran gedacht"
+    },
+    {
+     "id": "c",
+     "label": "Ein Kuss"
+    },
+    {
+     "id": "d",
+     "label": "Ja"
+    },
+    {
+     "id": "e",
+     "label": "Darüber schweige ich"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0136",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 3,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Was ist das Gewagteste, das du für einen Flirt getan hast?",
+   "promptGameTemplate": "Was ist das Gewagteste, das {person} für einen Flirt getan hat?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0136",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0137",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 2,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Wie schnell wirst du bei heiklen Themen rot?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0137",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Nie",
+   "maxLabel": "Ich bin es schon",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0138",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 2,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Bei welchem Lied kommen dir eindeutig zweideutige Erinnerungen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0138",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 300,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0139",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 2,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Wo wurdest du schon einmal beim Knutschen erwischt?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0139",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Im Auto"
+    },
+    {
+     "id": "b",
+     "label": "Auf einer Party"
+    },
+    {
+     "id": "c",
+     "label": "Zu Hause"
+    },
+    {
+     "id": "d",
+     "label": "In der Öffentlichkeit"
+    },
+    {
+     "id": "e",
+     "label": "Noch nie"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0140",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 4,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Welches prickelnde Geheimnis darf diese Runde heute erfahren?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0140",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0141",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 2,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Was liegt am ehesten in deiner Nachttischschublade?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0141",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Ein Buch"
+    },
+    {
+     "id": "b",
+     "label": "Kondome"
+    },
+    {
+     "id": "c",
+     "label": "Schokolade"
+    },
+    {
+     "id": "d",
+     "label": "Etwas mit Batterien"
+    },
+    {
+     "id": "e",
+     "label": "Das bleibt zu"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0142",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "geheimnis",
+   "intensity": 3,
+   "tags": [
+    "geständnis",
+    "humor"
+   ],
+   "promptSelf": "Wie viele Dates in deinem Leben hatten ein Happy End?",
+   "promptGameTemplate": "",
+   "answerType": "number",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0142",
+   "active": true,
+   "origin": "built_in",
+   "unit": "Dates",
+   "min": 0,
+   "max": 200,
+   "integer": true,
+   "eligibleModules": [
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0143",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 3,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Was brauchst du, um dich fallen lassen zu können?",
+   "promptGameTemplate": "Was braucht {person}, um sich fallen lassen zu können?",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0143",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0144",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 3,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Wie sagst du am liebsten Nein, ohne dass die Stimmung kippt?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "Wie wünscht ihr euch ein Nein?",
+   "semanticGroup": "q_sinnlich_0144",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0145",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 3,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Wie fragst du, ob dem anderen etwas gefällt?",
+   "promptGameTemplate": "",
+   "answerType": "single_choice",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0145",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Ganz direkt"
+    },
+    {
+     "id": "b",
+     "label": "Geflüstert"
+    },
+    {
+     "id": "c",
+     "label": "Mit einem Blick"
+    },
+    {
+     "id": "d",
+     "label": "Ich achte auf den Atem"
+    },
+    {
+     "id": "e",
+     "label": "Das übe ich noch"
+    }
+   ],
+   "eligibleModules": [
+    "classic",
+    "anonymous",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0146",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 3,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Wie wichtig sind dir klare Absprachen vor etwas Neuem?",
+   "promptGameTemplate": "",
+   "answerType": "scale",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0146",
+   "active": true,
+   "origin": "built_in",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "minLabel": "Wir schauen einfach",
+   "maxLabel": "Erst reden, dann spielen",
+   "eligibleModules": [
+    "estimate",
+    "classic",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0147",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 3,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Was macht Nähe für dich erst richtig sinnlich?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0147",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0148",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 4,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Welche Unsicherheit verschwindet, wenn du jemandem wirklich vertraust?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0148",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0149",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 3,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Würdest du lieber jemandem deine Wünsche ins Ohr flüstern oder sie in einem Brief schreiben?",
+   "promptGameTemplate": "{person} musste sich entscheiden: „Jemandem deine Wünsche ins Ohr flüstern“ oder „Sie in einem Brief schreiben“?",
+   "answerType": "dilemma",
+   "context": "both",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0149",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Jemandem deine Wünsche ins Ohr flüstern"
+    },
+    {
+     "id": "b",
+     "label": "Sie in einem Brief schreiben"
+    }
+   ],
+   "eligibleModules": [
+    "dilemma",
+    "anonymous",
+    "compare",
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0150",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "vertrauen",
+   "intensity": 3,
+   "tags": [
+    "vertrauen",
+    "grenzen"
+   ],
+   "promptSelf": "Welches Kompliment zu deinem Körper hast du nie vergessen?",
+   "promptGameTemplate": "",
+   "answerType": "text",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0150",
+   "active": true,
+   "origin": "built_in",
+   "maxLength": 800,
+   "multiline": true,
+   "eligibleModules": [
+    "classic",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0151",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer aus der Runde flirtet am besten, ohne es zu merken?",
+   "promptGameTemplate": "Wer flirtet laut {person} am besten, ohne es zu merken?",
+   "answerType": "person",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0151",
+   "active": true,
+   "origin": "built_in",
+   "eligibleModules": [
+    "who",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0152",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wem aus der Runde traust du die gewagteste Liebesgeschichte zu?",
+   "promptGameTemplate": "Wem traut {person} die gewagteste Liebesgeschichte zu?",
+   "answerType": "person",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0152",
+   "active": true,
+   "origin": "built_in",
+   "eligibleModules": [
+    "who",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0153",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer aus der Runde gäbe die besten Tipps für ein heißes Date?",
+   "promptGameTemplate": "Wer gäbe laut {person} die besten Tipps für ein heißes Date?",
+   "answerType": "person",
+   "context": "prepared",
+   "allowReason": true,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0153",
+   "active": true,
+   "origin": "built_in",
+   "eligibleModules": [
+    "who",
+    "compare"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0154",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer würde eher auf einem Tisch verführerisch tanzen?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0154",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0155",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer würde eher eine Liebesnacht im Zelt vorschlagen?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0155",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0156",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer würde eher beim Strip-Poker absichtlich verlieren?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0156",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0157",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 1,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer würde eher einen Liebesbrief mit Parfüm besprühen?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0157",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0158",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer würde eher nackt baden gehen, ohne lange zu überlegen?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0158",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0159",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer würde eher aus Versehen im Schlafzimmer einen Lachanfall bekommen?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0159",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0160",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Wer würde eher ein ganzes Wochenende im Bett verbringen, und nicht zum Schlafen?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0160",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "who",
+   "eligibleModules": [
+    "who"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0161",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 1,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Was macht einen Menschen auf den ersten Blick verführerisch?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0161",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0162",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Was unterscheidet sinnlich von sexy?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0162",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0163",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Welche Regel sollte bei jedem ersten Date gelten?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0163",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0164",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Was wird beim Thema Verführung völlig überschätzt?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0164",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0165",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Was hält die Leidenschaft über viele Jahre lebendig?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0165",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0166",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Worüber sollten Menschen, die sich begehren, viel öfter reden?",
+   "promptGameTemplate": "",
+   "answerType": "none",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0166",
+   "active": true,
+   "origin": "built_in",
+   "spontaneousKind": "open",
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0167",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 1,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Welches Licht verführt mehr?",
+   "promptGameTemplate": "",
+   "answerType": "dilemma",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0167",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Kerzenschein"
+    },
+    {
+     "id": "b",
+     "label": "Mondlicht"
+    }
+   ],
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0168",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Was ist schlimmer?",
+   "promptGameTemplate": "",
+   "answerType": "dilemma",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0168",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Vorspiel ohne Ende"
+    },
+    {
+     "id": "b",
+     "label": "Ende ohne Vorspiel"
+    }
+   ],
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0169",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Was fühlt sich besser an?",
+   "promptGameTemplate": "",
+   "answerType": "dilemma",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0169",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Seide"
+    },
+    {
+     "id": "b",
+     "label": "Nackte Haut"
+    }
+   ],
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0170",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 2,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Was ist aufregender?",
+   "promptGameTemplate": "",
+   "answerType": "dilemma",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0170",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Verführen"
+    },
+    {
+     "id": "b",
+     "label": "Verführt werden"
+    }
+   ],
+   "eligibleModules": [
+    "spontaneous"
+   ]
+  },
+  {
+   "id": "q_sinnlich_0171",
+   "revision": 1,
+   "category": "sinnlich",
+   "subcategory": "runde",
+   "intensity": 3,
+   "tags": [
+    "runde",
+    "spontan"
+   ],
+   "promptSelf": "Was reizt mehr?",
+   "promptGameTemplate": "",
+   "answerType": "dilemma",
+   "context": "spontaneous",
+   "allowReason": false,
+   "discussionPrompt": "",
+   "semanticGroup": "q_sinnlich_0171",
+   "active": true,
+   "origin": "built_in",
+   "options": [
+    {
+     "id": "a",
+     "label": "Augen verbunden"
+    },
+    {
+     "id": "b",
+     "label": "Hände gebunden"
+    }
+   ],
    "eligibleModules": [
     "spontaneous"
    ]

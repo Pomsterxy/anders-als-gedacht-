@@ -116,7 +116,7 @@ function openInvite(code) {
 
 /** Antwort-Link: Liegt der Spieleabend auf diesem Gerät, direkt übernehmen. Sonst den Weg in die App erklären. */
 async function openAnswer({ kind, code }) {
-  let packageId = null; const sealed = kind === 'sealed'; const text = `#${sealed ? 'x' : 'a'}=${code}`;
+  let packageId = null; const sealed = kind === 'sealed'; const text = `#${sealed ? 'y' : 'a'}=${code}`;
   if (!sealed) try { packageId = decode(code)[1]; } catch { /* der Import meldet beschädigte Links verständlich */ }
   const event = sealed ? await findEvent(ctx.events(), code) : ctx.events().find((e) => typeof packageId === 'string' && Object.hasOwn(e.assignments, packageId));
   if (event) {
@@ -135,15 +135,15 @@ const opened = linkInHash();
 if (opened?.kind === 'invite') {
   openInvite(opened.code);
   window.addEventListener('hashchange', () => location.reload());
-} else if (opened?.kind === 'group') {
-  openGuest(root, opened.code, createStorage());
+} else if (['group', 'short'].includes(opened?.kind)) {
+  openGuest(root, opened, createStorage());
   window.addEventListener('hashchange', () => location.reload());
 } else startHost();
 if (webBase()) setupWeb(() => ctx);
 
 function startHost() {
   ctx = createContext(safeRender);
-  window.addEventListener('hashchange', () => { const l = linkInHash(); if (l?.kind === 'invite' || l?.kind === 'group') { location.reload(); return; } document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (l) openAnswer(l); else safeRender(true); });
+  window.addEventListener('hashchange', () => { const l = linkInHash(); if (['invite', 'group', 'short'].includes(l?.kind)) { location.reload(); return; } document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (l) openAnswer(l); else safeRender(true); });
   ctx.storage.onStatus(() => { const el = root.querySelector('.save-status'); if (el) el.replaceWith(saveStatus(ctx.storage.status)); });
   // Dateien, die neben der Ablagefläche landen, sollen die App nicht verlassen
   window.addEventListener('dragover', (e) => e.preventDefault());

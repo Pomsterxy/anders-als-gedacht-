@@ -12,7 +12,7 @@ Du brauchst nur die Datei `ANDERS_ALS_GEDACHT.html` und einen aktuellen Browser.
 3. **Alle einladen:** Auf **Einladung verschicken** tippen, dann **In WhatsApp öffnen** und eure Gruppe wählen. Es ist ein Link für alle. Jede Person tippt ihren Namen an und beantwortet ihre Fragen.
 4. **Antworten einfügen:** Alle schicken ihre Antworten zurück in die Gruppe. Nachricht gedrückt halten, **Kopieren**, in der App auf **Antworten einfügen** tippen und dem Handy das Einsetzen erlauben. Mehrere Nachrichten auf einmal gehen auch.
 
-Nach neuen Fragen oder neuen Personen zeigt die App **Neuen Link schicken**. Ist der Link im Chat abgeschnitten, hilft zuerst **Mehr lesen**. Für einzelne Personen gibt es im Menü „…“ weiterhin **Eigenen Link schicken**.
+Nach neuen Fragen oder neuen Personen zeigt die App **Neuen Link schicken**. Für einzelne Personen gibt es im Menü „…“ weiterhin **Eigenen Link schicken**.
 
 Fragen und Antworten stecken vollständig in den Links, der Webserver bekommt sie nicht zu sehen. Antworten aus der Gruppeneinladung sind verschlüsselt, nur dein Gerät kann sie öffnen. Verlierst du den Spieleabend auf deinem Gerät, brauchst du dafür deine Sicherung. Nicht verschlüsselt sind die Fragen im Einladungslink, einzelne Links und Sicherungen. Im Gruppenlink kann jede Person jeden Namen antippen und damit auch fremde Fragen sehen.
 

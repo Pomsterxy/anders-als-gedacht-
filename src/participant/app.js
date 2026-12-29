@@ -211,7 +211,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
     dirtyExport = !exported.ok;
     go('done');
   }
-  const answerMessage = async (response) => { const code = encodeAnswers(response); return seal ? `${pkg.participantName}: Hier sind meine Antworten für „${pkg.eventName}“, verschlüsselt.\n\n${await seal(code)}` : `Hier sind meine Antworten für „${pkg.eventName}“. Nicht spicken!\n\n${answerUrl(code)}`; };
+  const answerMessage = async (response) => { const code = encodeAnswers(response); return seal ? `${pkg.participantName} hat für „${pkg.eventName}“ geantwortet (verschlüsselt).\nWer eingeladen hat: Nachricht kopieren und in der App auf „Antworten einfügen“ tippen.\n\n${await seal(code)}` : `Hier sind meine Antworten für „${pkg.eventName}“. Nicht spicken!\n\n${answerUrl(code)}`; };
   function finishView() {
     const p = D.progress(draft);
     return shell([
@@ -229,7 +229,7 @@ export function createParticipantApp(root, pkg, { storage, mode = 'file', initia
   function done() {
     if (link) {
       return shell([
-        h('div', { class: 'p-hero done' }, h('h1', null, 'Jetzt nur noch abschicken'), h('p', null, seal ? 'Tippe auf den Knopf und wähle in WhatsApp eure Gruppe. Lesen kann deine Antworten dort niemand.' : 'Tippe auf den Knopf und wähle in WhatsApp die Person, die dich eingeladen hat.')),
+        h('div', { class: 'p-hero done' }, h('h1', null, 'Jetzt nur noch abschicken'), h('p', null, seal ? 'Tippe auf den Knopf und wähle eure Gruppe. Dort kann niemand deine Antworten lesen.' : 'Tippe auf den Knopf und wähle in WhatsApp die Person, die dich eingeladen hat.')),
         h('div', { class: 'stack' }, button('Antworten per WhatsApp senden', guarded(async () => { if ((await sendText(exported.message)) === 'copied') announce('Deine Antworten sind lang und wurden kopiert. Füge sie im Chat ein.'); }), { kind: 'primary', size: 'lg', icon: 'chat' }),
           button('Nachricht kopieren', async () => { if (await copyText(exported.message)) announce('Kopiert. Füge die Nachricht in den Chat ein.'); else textDialog(exported.message); }, { icon: 'copy' })),
         h('p', { class: 'hint' }, 'Du willst doch etwas ändern oder zurückziehen? Passe deine Antworten an und schick sie danach noch einmal. Die neue Fassung ersetzt die alte.'),

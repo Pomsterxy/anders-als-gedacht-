@@ -4,10 +4,11 @@ import { digest } from '../core/utils.js';
 import { isText, LIMITS } from '../core/schemas.js';
 import { assignmentOf, packageFor } from '../state/event-store.js';
 import { contentIndex, decode, decodeInvite, encode, encodeInvite, fromSafe, toSafe, webBase } from '../transfer/link.js';
-import { createKeys, openAnswer, sealAnswer } from './crypto.js';
+import { createKeys, openAnswer, openOldAnswer, sealAnswer } from './crypto.js';
+import { decodeShort, encodeShort } from './short.js';
 
 const VERSION = 1; const KEY = 6; const NONE = '-'.repeat(KEY); const OWN = 0xffffff; const CONTEXT = 'aag-antwort-1'; const PACKAGE = /^pkg_[0-9a-f]{24}$/;
-const broken = () => new Error('Der Link ist abgeschnitten. Tippe in WhatsApp zuerst auf „Mehr lesen“ und dann auf den Link. Hilft das nicht, lass ihn dir noch einmal schicken.');
+const broken = () => new Error('Der Link ist nicht vollständig. Lass ihn dir noch einmal schicken.');
 /** Frage als 3 Byte. Mehrdeutige stehen auf null und reisen im Wortlaut; eine Prüfsumme über die vollen Kennungen schließt Verwechslungen aus. */
 const short = (key) => parseInt(key, 36) % OWN;
 const tables = new WeakMap();
@@ -22,7 +23,7 @@ export async function newInvite() { const { priv, pub } = await createKeys(); re
 export const inviteMark = (event) => digest(event.participants.filter((p) => p.packageId).map((p) => p.packageId).sort());
 
 /** Aufbau: 2 Byte Länge, JSON mit Namen und Rahmen, 4 Byte Prüfsumme, dann je Person 12 Byte Paketkennung und 3 Byte pro Frage */
-export function encodeGroup(event, builtin, categoryNames) {
+function encodeLong(event, builtin, categoryNames) {
   const table = tableOf(builtin); const index = contentIndex(builtin); const tail = []; let all = '';
   const members = event.participants.filter((p) => p.packageId).map((p) => { const pkg = packageFor(event, p.id, categoryNames); return { pkg, data: decode(encodeInvite(pkg, assignmentOf(event, p.id), builtin)) }; });
   const names = members.map((m) => m.pkg.participantName);
@@ -48,7 +49,7 @@ export function encodeGroup(event, builtin, categoryNames) {
   return toSafe(bytes);
 }
 
-export function decodeGroup(code, builtin, categoryNames) {
+function decodeLong(code, builtin, categoryNames) {
   let data; let tail; let sum;
   try {
     const bytes = fromSafe(code); const view = new DataView(bytes.buffer); const end = 2 + view.getUint16(0);
@@ -71,18 +72,37 @@ export function decodeGroup(code, builtin, categoryNames) {
   // Der gemeinsame Weg prüft jede Angabe, bevor sie verwendet wird
   return { name, pub, people: parts.map((p) => decodeInvite(encode(p), builtin, categoryNames)) };
 }
-export const groupUrl = (code) => `${webBase()}#g=${code}`;
+/** Kurzer Link, wo es geht; mit vielen eigenen Fragen ist der ausführliche der kürzere. */
+export function groupLink(event, builtin, categoryNames) {
+  const short = encodeShort(event, builtin, categoryNames); let long = null;
+  if (!short || short.length > 600) { try { long = encodeLong(event, builtin, categoryNames); } catch (e) { if (!short) throw e; } }
+  return `${webBase()}#${short && (!long || short.length <= long.length) ? `e=${short}` : `g=${long}`}`;
+}
+export const readGroup = ({ kind, code }, builtin, categoryNames) => (kind === 'short' ? decodeShort(code, builtin, categoryNames, broken) : decodeLong(code, builtin, categoryNames));
 
 /* ---------- Antworten ---------- */
-export const sealedUrl = async (pub, answerCode) => `${webBase()}#x=${toSafe(await sealAnswer(pub, CONTEXT, decode(answerCode)))}`;
-export const sealedCodes = (text) => [...new Set([...String(text).slice(0, LIMITS.backupBytes).matchAll(/#x=([A-Za-z0-9]+)/g)].map((m) => m[1]))];
-async function unlock(invite, code) { try { return encode(await openAnswer(invite.priv, CONTEXT, fromSafe(code))); } catch { return null; } }
+/** Kürzel des Fragebogens statt der ganzen Kennung; Antworten in der Reihenfolge der Fragen ohne Platznummer */
+export async function sealedUrl(pub, answerCode) {
+  const [, id, , revision, at, limit, topics, anonymous, own, answers] = decode(answerCode); let last = -1;
+  const list = answers.map(([i, value, extra]) => { const bare = i === last + 1 && extra === undefined && ['string', 'number'].includes(typeof value); last = i; return bare ? value : extra === undefined ? [i, value] : [i, value, extra]; });
+  return `${webBase()}#y=${toSafe(await sealAnswer(pub, CONTEXT, [id.slice(4).split('-')[0], revision, Math.floor(Date.parse(at) / 1000), limit, topics, anonymous, own, list]))}`;
+}
+function expand(event, [tag, revision, at, limit, topics, anonymous, own, list]) {
+  const id = Object.keys(event.assignments).find((x) => tag.length >= 4 && x.slice(4).startsWith(tag)) || 'pkg_unbekannt'; let last = -1;
+  return [1, id, event.assignments[id]?.revision, revision, new Date(at * 1000).toISOString(), limit, topics, anonymous, own, list.map((x) => { const full = Array.isArray(x) ? x : [last + 1, x]; [last] = full; return full; })];
+}
+const SEALED = /#[xy]=([A-Za-z0-9]+)/g;
+export const sealedCodes = (text) => [...new Set([...String(text).slice(0, LIMITS.backupBytes).matchAll(SEALED)].map((m) => m[1]))];
+async function unlock(event, code) {
+  try { return encode(expand(event, await openAnswer(event.invite.priv, CONTEXT, fromSafe(code)))); } catch { /* vielleicht noch die alte Form */ }
+  try { return encode(await openOldAnswer(event.invite.priv, CONTEXT, fromSafe(code))); } catch { return null; }
+}
 
 /** Ersetzt verschlüsselte Antwort-Links durch lesbare; foreign zählt solche, die nicht zu diesem Spieleabend gehören. */
 export async function unlockText(event, text) {
   const codes = sealedCodes(text); let out = String(text); let foreign = 0;
-  for (const code of codes) { const plain = event.invite && await unlock(event.invite, code); if (plain) out = out.split(`#x=${code}`).join(`#a=${plain}`); else foreign += 1; }
+  for (const code of codes) { const plain = event.invite && await unlock(event, code); if (plain) out = out.replace(SEALED, (all, c) => (c === code ? `#a=${plain}` : all)); else foreign += 1; }
   return { text: out, sealed: codes.length, foreign };
 }
 /** Findet den Spieleabend, dessen Schlüssel passt */
-export async function findEvent(events, code) { for (const e of events) if (e.invite && await unlock(e.invite, code)) return e; return null; }
+export async function findEvent(events, code) { for (const e of events) if (e.invite && await unlock(e, code)) return e; return null; }
